@@ -645,7 +645,7 @@ footer.inner-footer { padding-top: 0; }
 }
 .home-services .section-heading { margin-bottom: clamp(30px, 4.8vw, 66px); }
 .home-services .eyebrow { color: #f3c69a; }
-.home-services h2 { font-size: clamp(3.25rem, 8.15vw, 7.8rem); line-height: .96; }
+.home-services h2 { font-size: clamp(2.45rem, 5.5vw, 5.3rem); line-height: 1.04; }
 .home-services h2 em { display: block; color: #f3c69a; font-family: "Instrument Serif", var(--serif); }
 .services-cta { flex: none; background: var(--paper); color: #0c2131; }
 .services-cta:hover { background: #f3c69a; }
@@ -712,7 +712,7 @@ footer.inner-footer { padding-top: 0; }
 .service-copy { max-width: 46ch; }
 .service-copy .text-link { margin-top: 18px; }
 @media (max-width: 700px) {
-  .home-services h2 { font-size: clamp(2rem, 8.2vw, 3.15rem); }
+  .home-services h2 { font-size: clamp(2rem, 7.5vw, 3.15rem); }
   .home-service[open] { min-height: 0; }
   .home-service summary, .home-service[open] summary { grid-template-columns: 2rem minmax(0, 1fr) 18px; column-gap: 12px; }
   .home-service[open] .service-name { grid-column: 2; }
