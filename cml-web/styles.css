@@ -639,14 +639,14 @@ footer.inner-footer { padding-top: 0; }
 }
 
 .home-services {
-  background: #0c2131;
+  background: var(--hero-accent);
   color: var(--paper);
   font-family: Manrope, Inter, var(--sans);
 }
 .home-services .section-heading { margin-bottom: clamp(30px, 4.8vw, 66px); }
-.home-services .eyebrow { color: #f3c69a; }
+.home-services .eyebrow { color: var(--paper); }
 .home-services h2 { font-size: clamp(2.45rem, 5.5vw, 5.3rem); line-height: 1.04; }
-.home-services h2 em { display: block; color: #f3c69a; font-family: "Instrument Serif", var(--serif); }
+.home-services h2 em { display: block; color: var(--paper); font-family: "Instrument Serif", var(--serif); }
 .services-cta { flex: none; background: var(--paper); color: #0c2131; }
 .services-cta:hover { background: #f3c69a; }
 .home-service {
@@ -663,7 +663,7 @@ footer.inner-footer { padding-top: 0; }
   min-height: calc(var(--service-image) + 2 * var(--service-padding));
   border-bottom-color: transparent;
   border-radius: 22px;
-  background: #f3c69a;
+  background: #fff;
   color: #0c2131;
 }
 .home-service summary {
@@ -699,7 +699,7 @@ footer.inner-footer { padding-top: 0; }
 .home-service[open] .service-name { grid-column: 3; }
 .home-service[open] summary::after { align-self: center; background-size: 100% 2px, 0 0; }
 .service-index { font-variant-numeric: tabular-nums; }
-.home-service[open] .service-index { color: #773513; }
+.home-service[open] .service-index { color: var(--hero-accent); }
 .service-content { padding: 16px var(--service-padding) var(--service-padding) var(--service-copy-start); }
 .service-content img {
   position: absolute;
@@ -709,8 +709,20 @@ footer.inner-footer { padding-top: 0; }
   height: var(--service-image);
   border-radius: 14px;
 }
-.service-copy { max-width: 46ch; }
-.service-copy .text-link { margin-top: 18px; }
+.service-copy { max-width: none; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.service-tags li {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 5px 16px;
+  border: 1px solid var(--hero-accent);
+  border-radius: 999px;
+  color: #14282b;
+  font-size: .9rem;
+  line-height: 1.25;
+}
+.service-tags li:first-child { border-color: #f5dfce; background: #f5dfce; }
 @media (max-width: 700px) {
   .home-services h2 { font-size: clamp(2rem, 7.5vw, 3.15rem); }
   .home-service[open] { min-height: 0; }
