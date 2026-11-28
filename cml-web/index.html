@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#151518">
   <title>Torres del Mall | Tu casa, tu ciudad</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@600&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=intro-scroll-2">
+  <link rel="stylesheet" href="./styles.css?v=trayectoria-scroll-1">
   <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
-  <script src="./main.js?v=intro-scroll-2" defer></script>
+  <script src="./main.js?v=trayectoria-scroll-1" defer></script>
 </head>
 <body>
   <a href="#contenido" class="skip">Saltar al contenido</a>
@@ -91,24 +91,24 @@
     </section>
 
     <section id="experiencia" class="section home-history" aria-labelledby="historia-titulo">
-      <div class="wrap">
-        <div class="home-history-grid">
-          <div data-reveal>
+      <div class="history-scene">
+        <figure class="history-image">
+          <img src="./assets/entregados/torre-varcarcel.jpg" width="900" height="556" alt="Fachada de la Torre Varcárcel" loading="lazy">
+          <figcaption>Torre Varcárcel · Urb. Primavera, Trujillo</figcaption>
+        </figure>
+        <div class="history-panel">
+          <div class="history-copy">
             <p class="eyebrow">MORENO LINCH</p>
             <h2 id="historia-titulo">Construimos <em>en Trujillo.</em></h2>
             <p>Desde 2003 desarrollamos viviendas, obras comerciales e infraestructura pública. Acompañamos a nuestros clientes desde la compra hasta la posventa.</p>
             <a class="text-link" href="./nosotros.html">Conoce nuestra historia ↗</a>
           </div>
-          <figure data-reveal="photo">
-            <img src="./assets/entregados/torre-varcarcel.jpg" alt="Torre Varcárcel" loading="lazy">
-            <figcaption>Torre Varcárcel · Urb. Primavera, Trujillo</figcaption>
-          </figure>
+          <dl class="home-facts">
+            <div><dt>Obras ejecutadas</dt><dd><span class="history-count-label">44</span><span data-history-count aria-hidden="true">44</span></dd></div>
+            <div><dt>Año de fundación</dt><dd>2003</dd></div>
+            <div><dt>Sede</dt><dd>Trujillo</dd></div>
+          </dl>
         </div>
-        <dl class="home-facts home-stagger">
-          <div data-reveal><dt>Año de fundación</dt><dd>2003</dd></div>
-          <div data-reveal><dt>Obras ejecutadas</dt><dd>44</dd></div>
-          <div data-reveal><dt>Sede</dt><dd>Trujillo</dd></div>
-        </dl>
       </div>
     </section>
 

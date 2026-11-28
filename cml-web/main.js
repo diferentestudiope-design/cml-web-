@@ -46,6 +46,48 @@ if (introTitle) {
   updateReadingProgress();
 }
 
+const historyImage = document.querySelector(".history-image");
+if (historyImage) {
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const count = document.querySelector("[data-history-count]");
+  const total = Number(count.textContent);
+  let scrollFrame = 0;
+
+  function updateHistoryImage() {
+    scrollFrame = 0;
+    if (motionPreference.matches) return;
+    const { top, height } = historyImage.getBoundingClientRect();
+    const progress = (innerHeight - top) / (innerHeight + height);
+    const shift = Math.max(0, Math.min(1, progress)) * 28 - 14;
+    historyImage.style.setProperty("--history-shift", shift.toFixed(2) + "%");
+  }
+
+  function scheduleHistoryImage() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHistoryImage);
+  }
+
+  window.addEventListener("scroll", scheduleHistoryImage, { passive: true });
+  window.addEventListener("resize", scheduleHistoryImage);
+  window.addEventListener("pageshow", scheduleHistoryImage);
+  motionPreference.addEventListener("change", scheduleHistoryImage);
+  updateHistoryImage();
+
+  if ("IntersectionObserver" in window && !motionPreference.matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      function advanceCount(now) {
+        const progress = motionPreference.matches ? 1 : Math.min(1, (now - start) / 850);
+        count.textContent = Math.round(total * (1 - (1 - progress) ** 3));
+        if (progress < 1) requestAnimationFrame(advanceCount);
+      }
+      requestAnimationFrame(advanceCount);
+    }, { rootMargin: "0px 0px -10% 0px" });
+    observer.observe(count);
+  }
+}
+
 if (hero) {
   function updateHeader() {
     header.classList.toggle("is-past-hero", hero.getBoundingClientRect().bottom <= header.offsetHeight);
