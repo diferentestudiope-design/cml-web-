@@ -49,18 +49,49 @@ if (introTitle) {
 const historyImage = document.querySelector(".history-image");
 if (historyImage) {
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const touchPointer = matchMedia("(pointer: coarse)");
   const scene = historyImage.closest(".history-scene");
   const count = document.querySelector("[data-history-count]");
   const total = Number(count.textContent);
+  const imageScrollRatio = .2;
+  let sceneOffset = 0;
+  let renderedScroll = window.scrollY;
   let scrollFrame = 0;
+  let previousFrame = 0;
 
-  function updateHistoryImage() {
+  function updateHistoryImage(now) {
     scrollFrame = 0;
-    if (motionPreference.matches) return;
-    const { top, height } = historyImage.getBoundingClientRect();
+    if (motionPreference.matches) {
+      scene.classList.remove("has-history-motion");
+      renderedScroll = window.scrollY;
+      sceneOffset = previousFrame = 0;
+      return;
+    }
+
+    const actualScroll = window.scrollY;
     const viewportHeight = window.innerHeight;
-    const progress = (viewportHeight - top) / (viewportHeight + height);
-    scene.style.setProperty("--history-progress", Math.max(0, Math.min(1, progress)));
+    const bounds = scene.getBoundingClientRect();
+    const top = bounds.top - sceneOffset;
+    const inView = top < viewportHeight && bounds.bottom - sceneOffset > 0;
+    const pendingScroll = actualScroll - renderedScroll;
+    const elapsed = previousFrame ? now - previousFrame : 16;
+    const smoothing = touchPointer.matches ? 25 : 64;
+    // Keep the easing inside this section, including on a fast wheel or trackpad gesture.
+    const lagLimit = viewportHeight * .25;
+    const lag = Math.max(-lagLimit, Math.min(lagLimit, pendingScroll)) * Math.exp(-elapsed / smoothing);
+    sceneOffset = inView && Math.abs(pendingScroll) < viewportHeight && Math.abs(lag) > .25 ? lag : 0;
+    renderedScroll = actualScroll - sceneOffset;
+
+    // The photo moves at one fifth of the speed of the frame and panel.
+    const frameTop = top + sceneOffset;
+    const imageHeight = (1 - imageScrollRatio) * viewportHeight + imageScrollRatio * historyImage.offsetHeight;
+    scene.style.setProperty("--history-scene-offset", sceneOffset + "px");
+    scene.style.setProperty("--history-image-height", imageHeight + "px");
+    scene.style.setProperty("--history-image-offset", (imageScrollRatio - 1) * frameTop + "px");
+    scene.classList.add("has-history-motion");
+
+    previousFrame = sceneOffset ? now : 0;
+    if (sceneOffset) scheduleHistoryImage();
   }
 
   function scheduleHistoryImage() {
@@ -71,7 +102,7 @@ if (historyImage) {
   window.addEventListener("resize", scheduleHistoryImage);
   window.addEventListener("pageshow", scheduleHistoryImage);
   motionPreference.addEventListener("change", scheduleHistoryImage);
-  updateHistoryImage();
+  scheduleHistoryImage();
 
   if ("IntersectionObserver" in window && !motionPreference.matches) {
     const observer = new IntersectionObserver(([entry]) => {

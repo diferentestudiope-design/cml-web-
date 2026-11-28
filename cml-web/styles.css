@@ -74,7 +74,18 @@ em { font-family: var(--serif); font-weight: 400; }
 .hero-caption { display: flex; align-items: center; gap: clamp(12px, 2vw, 48px); width: 40vw; margin-left: var(--hero-gutter); padding-bottom: clamp(20px, 1.75vw, 45px); color: #fffd; font-size: clamp(.875rem, 1.05vw, 1.65rem); font-weight: 600; }
 .hero-caption::before { content: ''; order: 1; flex: 1; height: 1px; background: #fff6; }
 .hero-caption span:last-child { order: 2; }
-#proyecto { background: white; font-family: Manrope, Inter, var(--sans); }
+#proyecto { position: relative; isolation: isolate; background: white; font-family: Manrope, Inter, var(--sans); }
+#proyecto::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(72%, 960px);
+  background: url("./assets/fondo-arquitectonico.jpg") right bottom / 100% auto no-repeat;
+  opacity: .13;
+  pointer-events: none;
+}
+#experiencia { background: white; overflow: clip; }
 .slide-controls { position: absolute; inset: 43% 2.5vw auto auto; display: grid; }
 .slide-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; }
 .slide-controls button[aria-pressed]::after { content: ''; width: 15px; height: 15px; border: 2px solid white; border-radius: 50%; }
@@ -299,7 +310,6 @@ footer.inner-footer { padding-top: 0; }
 .history-scene {
   --image-height: clamp(500px, 43vw, 930px);
   --overlap: calc(var(--image-height) * .51);
-  --panel-lift: clamp(42px, 5vw, 80px);
   width: min(86%, 1860px);
   margin-inline: auto;
 }
@@ -361,10 +371,10 @@ footer.inner-footer { padding-top: 0; }
   .history-panel { width: 100%; min-height: calc(var(--image-height) * .72); }
 }
 @media (max-width: 767px) {
+  #proyecto::before { width: 100%; opacity: .09; }
   .history-scene {
     --image-height: clamp(310px, 86vw, 470px);
     --overlap: calc(var(--image-height) * .29);
-    --panel-lift: 44px;
   }
   .history-panel {
     grid-template-columns: 1fr;
@@ -377,14 +387,14 @@ footer.inner-footer { padding-top: 0; }
   .home-facts { padding-top: 20px; border-top: 1px solid #f9f7f05c; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .history-image img {
-    --photo-travel: calc(var(--image-height) * .6);
+  .history-scene.has-history-motion { translate: 0 var(--history-scene-offset); }
+  .history-scene.has-history-motion img {
     position: absolute;
-    inset: calc(-1 * var(--photo-travel)) 0 auto;
-    height: calc(100% + var(--photo-travel));
-    transform: translateY(calc(var(--history-progress, .5) * var(--photo-travel)));
+    inset: 0 0 auto;
+    height: var(--history-image-height);
+    object-position: center;
+    transform: translateY(var(--history-image-offset));
   }
-  .history-panel { translate: 0 calc((1 - var(--history-progress, 1)) * var(--panel-lift)); }
 }
 
 .home-portfolio { background: #103e63; color: var(--paper); }
