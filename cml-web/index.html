@@ -7,13 +7,14 @@
   <meta name="theme-color" content="#151518">
   <title>Torres del Mall | Tu casa, tu ciudad</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@600&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=servicios-cml-7">
+  <link rel="stylesheet" href="./styles.css?v=trayectoria-cml-1">
   <script>
     if (["#proyecto", "#experiencia"].includes(location.hash)) {
       location.replace("./nosotros.html" + location.hash);
     }
   </script>
   <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
+  <script src="./trayectoria.js?v=trayectoria-cml-1" defer></script>
   <script src="./main.js?v=collage-cml-1" defer></script>
 </head>
 <body>
@@ -184,6 +185,18 @@
             </div>
           </details>
         </div>
+      </div>
+    </section>
+
+    <section class="home-trajectory section" aria-labelledby="trayectoria-obras-titulo">
+      <div class="wrap trajectory-heading" data-reveal>
+        <p class="eyebrow">NUESTRA TRAYECTORIA · 2005—2026</p>
+        <h2 id="trayectoria-obras-titulo">Obras que construyen <em>confianza.</em></h2>
+        <p>Un recorrido por proyectos residenciales, comerciales y públicos de Moreno Linch.</p>
+      </div>
+      <div class="trajectory-canvas">
+        <p class="trajectory-watermark" aria-hidden="true">2005 — 2026</p>
+        <div class="trajectory-cards" id="trajectory-cards" aria-label="Proyectos de la trayectoria de Constructora Moreno Linch"></div>
       </div>
     </section>
 
