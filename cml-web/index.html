@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#151518">
   <title>Torres del Mall | Tu casa, tu ciudad</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@600&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=entregados-breves-1">
+  <link rel="stylesheet" href="./styles.css?v=inicio-cml-1">
   <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
   <script src="./main.js?v=entregados-breves-1" defer></script>
 </head>
@@ -90,6 +90,51 @@
       </div>
     </section>
 
+    <section id="experiencia" class="section home-history" aria-labelledby="historia-titulo">
+      <div class="wrap">
+        <div class="home-history-grid">
+          <div>
+            <p class="eyebrow">MORENO LINCH</p>
+            <h2 id="historia-titulo">Construimos <em>en Trujillo.</em></h2>
+            <p>Desde 2003 desarrollamos viviendas, obras comerciales e infraestructura pública. Acompañamos a nuestros clientes desde la compra hasta la posventa.</p>
+            <a class="text-link" href="./nosotros.html">Conoce nuestra historia ↗</a>
+          </div>
+          <figure>
+            <img src="./assets/entregados/torre-varcarcel.jpg" alt="Torre Varcárcel" loading="lazy">
+            <figcaption>Torre Varcárcel · Urb. Primavera, Trujillo</figcaption>
+          </figure>
+        </div>
+        <dl class="home-facts">
+          <div><dt>Año de fundación</dt><dd>2003</dd></div>
+          <div><dt>Obras ejecutadas</dt><dd>44</dd></div>
+          <div><dt>Sede</dt><dd>Trujillo</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="beneficios" class="section home-portfolio" aria-labelledby="trayectoria-titulo">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">NUESTRA TRAYECTORIA</p><h2 id="trayectoria-titulo">Obras que <em>ya entregamos.</em></h2></div>
+          <a class="pill outline" href="./proyectos-entregados.html">Explora las obras entregadas ↗</a>
+        </div>
+        <div class="home-portfolio-grid">
+          <a href="./proyectos-entregados.html#edificacion-entregada">
+            <img src="./assets/entregados/condominio-bicentenario.jpg" alt="" loading="lazy">
+            <span>Edificación residencial <b aria-hidden="true">↗</b></span>
+          </a>
+          <a href="./proyectos-entregados.html#comerciales-entregados">
+            <img src="./assets/entregados/mall-aventura-plaza.jpg" alt="" loading="lazy">
+            <span>Obras comerciales <b aria-hidden="true">↗</b></span>
+          </a>
+          <a href="./proyectos-entregados.html#publicas-entregadas">
+            <img src="./assets/entregados/gran-biblioteca-publica.jpg" alt="" loading="lazy">
+            <span>Obras públicas <b aria-hidden="true">↗</b></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="catalog section" aria-labelledby="proyectos-inicio">
       <div class="wrap">
         <div class="section-heading">
@@ -97,17 +142,6 @@
           <a class="text-link" href="./proyectos-actuales.html">Ver todos los proyectos ↗</a>
         </div>
         <div class="cards" id="project-catalog" data-limit="3"></div>
-      </div>
-    </section>
-
-    <section id="experiencia" class="dark section">
-      <div class="wrap">
-        <div class="section-heading" data-reveal><div><p class="eyebrow">LA EXPERIENCIA</p><h2>Bien pensado,<br><em>bien vivido.</em></h2></div><a class="pill outline" href="#contacto">Consulta el proyecto <span aria-hidden="true">↗</span></a></div>
-        <div class="accordion" data-reveal>
-          <details name="experiencia" open><summary><span>Diseño residencial</span></summary><div class="detail-body"><img src="./assets/interior.jpg" alt="Sala referencial con ventanales" loading="lazy"><p>Ambientes pensados para aprovechar la luz natural y adaptar cada rincón a tu rutina.</p></div></details>
-          <details name="experiencia"><summary><span>Áreas para compartir</span></summary><div class="detail-body"><img src="./assets/terraza.jpg" alt="Terraza referencial en la azotea" loading="lazy"><p>Una propuesta de espacios comunes para conversar, descansar y cambiar de aire sin salir de casa.</p></div></details>
-          <details name="experiencia"><summary><span>Orientación comercial</span></summary><div class="detail-body"><img src="./assets/equipo.jpg" alt="Equipo referencial revisando planos" loading="lazy"><p>Explora las tipologías y prepara tus preguntas sobre distribución, disponibilidad y próximos pasos.</p></div></details>
-        </div>
       </div>
     </section>
 
@@ -120,10 +154,30 @@
       </div>
     </section>
 
-    <section id="beneficios" class="benefits section">
-      <div class="wrap benefit-content">
-        <div data-reveal><p class="eyebrow">CALIDAD DE VIDA</p><h2>La ciudad,<br><em>a tu ritmo.</em></h2></div>
-        <div class="benefit-cards" data-reveal><article><h3>Tu rutina</h3><p>Un hogar flexible para trabajar, descansar o compartir.</p></article><article><h3>Tu comunidad</h3><p>Espacios para encontrarte con quienes viven cerca.</p></article></div>
+    <section class="section home-questions" aria-labelledby="preguntas-titulo">
+      <div class="wrap home-questions-grid">
+        <div>
+          <h2 id="preguntas-titulo">Preguntas <em>frecuentes.</em></h2>
+          <a class="text-link" href="#contacto">Habla con un asesor ↗</a>
+        </div>
+        <div class="accordion">
+          <details name="preguntas" open>
+            <summary>¿Dónde veo los proyectos y sus precios?</summary>
+            <p>En <a href="./proyectos-actuales.html">Proyectos actuales</a> encontrarás el estado de cada proyecto y los precios de partida publicados.</p>
+          </details>
+          <details name="preguntas">
+            <summary>¿Cómo comparo los tipos de departamento?</summary>
+            <p>Abre la ficha del proyecto para consultar las áreas, los dormitorios y los planos disponibles.</p>
+          </details>
+          <details name="preguntas">
+            <summary>¿Cómo puedo coordinar una visita?</summary>
+            <p>Usa los datos de contacto de la ficha del proyecto. Para Torres del Mall, puedes escribirnos desde el <a href="#contacto">formulario de contacto</a>.</p>
+          </details>
+          <details name="preguntas">
+            <summary>¿Dónde queda la oficina de Moreno Linch?</summary>
+            <p>En Calle Juan Julio Ganoza 475, oficina 1701, urbanización California, Trujillo.</p>
+          </details>
+        </div>
       </div>
     </section>
 
