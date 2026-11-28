@@ -378,7 +378,7 @@ footer.inner-footer { padding-top: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .history-image img {
-    transform: translateY(calc(var(--history-progress, .5) * 32% - 16%)) scale(1.36);
+    transform: translateY(calc(var(--history-progress, .5) * 38% - 19%)) scale(1.4);
   }
   .history-panel { translate: 0 calc((1 - var(--history-progress, 1)) * var(--panel-lift)); }
 }

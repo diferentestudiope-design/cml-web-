@@ -58,9 +58,12 @@ if (historyImage) {
     scrollFrame = 0;
     if (motionPreference.matches) return;
     const { top, height } = historyImage.getBoundingClientRect();
-    const midpoint = innerHeight * .24;
-    const progress = .5 + (midpoint - top) / (height * .64);
-    scene.style.setProperty("--history-progress", Math.max(0, Math.min(1, progress)));
+    const viewportHeight = window.innerHeight;
+    const visibleRange = (viewportHeight - top) / (viewportHeight + height);
+    const continuousProgress = Math.max(0, Math.min(1, visibleRange));
+    const distanceToCenter = viewportHeight * .2 - top;
+    const quickProgress = .5 + Math.atan(distanceToCenter / (height * .06)) / Math.PI;
+    scene.style.setProperty("--history-progress", continuousProgress * .25 + quickProgress * .75);
   }
 
   function scheduleHistoryImage() {
