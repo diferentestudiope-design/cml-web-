@@ -723,7 +723,6 @@ footer.inner-footer { padding-top: 0; }
   font-size: .9rem;
   line-height: 1.25;
 }
-.service-tags li:first-child { border-color: #f5dfce; background: #f5dfce; }
 .service-tags li:hover { border-color: var(--hero-accent); background: var(--hero-accent); color: white; }
 @media (max-width: 700px) {
   .home-services h2 { font-size: clamp(2rem, 7.5vw, 3.15rem); }
