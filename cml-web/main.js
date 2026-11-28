@@ -49,6 +49,7 @@ if (introTitle) {
 const historyImage = document.querySelector(".history-image");
 if (historyImage) {
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const scene = historyImage.closest(".history-scene");
   const count = document.querySelector("[data-history-count]");
   const total = Number(count.textContent);
   let scrollFrame = 0;
@@ -57,10 +58,9 @@ if (historyImage) {
     scrollFrame = 0;
     if (motionPreference.matches) return;
     const { top, height } = historyImage.getBoundingClientRect();
-    const start = innerHeight * .8;
-    const progress = (start - top) / (start + height * .25);
-    const shift = Math.max(0, Math.min(1, progress)) * 32 - 16;
-    historyImage.style.setProperty("--history-shift", shift.toFixed(2) + "%");
+    const midpoint = innerHeight * .24;
+    const progress = .5 + (midpoint - top) / (height * .64);
+    scene.style.setProperty("--history-progress", Math.max(0, Math.min(1, progress)));
   }
 
   function scheduleHistoryImage() {
@@ -79,7 +79,7 @@ if (historyImage) {
       observer.disconnect();
       const start = performance.now();
       function advanceCount(now) {
-        const progress = motionPreference.matches ? 1 : Math.min(1, (now - start) / 550);
+        const progress = motionPreference.matches ? 1 : Math.min(1, (now - start) / 420);
         count.textContent = Math.round(total * (1 - (1 - progress) ** 3));
         if (progress < 1) requestAnimationFrame(advanceCount);
       }
