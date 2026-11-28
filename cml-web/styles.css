@@ -579,6 +579,20 @@ footer.inner-footer { padding-top: 0; }
   letter-spacing: -.075em;
   padding-inline-end: .075em;
 }
+.project-collage-heading {
+  position: absolute;
+  z-index: 1;
+  top: 47%;
+  left: 20%;
+  translate: 0 -50%;
+  width: 60%;
+  font: 700 clamp(2.7rem, 5.6vw, 6.4rem)/1.03 Manrope, Inter, var(--sans);
+  text-wrap: balance;
+}
+.project-collage-heading em {
+  font-family: "Instrument Serif", var(--serif);
+  color: var(--hero-accent);
+}
 .project-collage-photo {
   position: absolute;
   display: block;
@@ -591,20 +605,23 @@ footer.inner-footer { padding-top: 0; }
 .project-collage-photo:nth-of-type(1) { top: 4%; left: 7%; --depth: .8; }
 .project-collage-photo:nth-of-type(2) { top: 1%; right: 34%; --depth: 1.2; aspect-ratio: 1.15; }
 .project-collage-photo:nth-of-type(3) { top: 36%; right: 5%; --depth: .62; }
-.project-collage-photo:nth-of-type(4) { bottom: 13%; left: 18%; --depth: 1.1; }
+.project-collage-photo:nth-of-type(4) { bottom: 8%; left: 17%; --depth: 1.1; }
 .project-collage-photo:nth-of-type(5) { bottom: 3%; right: 27%; --depth: .92; }
+.project-collage-photo:nth-of-type(6) { top: 43%; left: 1%; --depth: .72; }
 @media (max-width: 670px) {
   .project-collage-scene {
-    --photo-width: clamp(82px, 25vw, 146px);
+    --photo-width: clamp(76px, 24vw, 140px);
     width: 92%;
     min-height: clamp(455px, 126vw, 675px);
   }
   .project-collage-mark { width: 84%; font-size: clamp(5rem, 26vw, 10rem); }
-  .project-collage-photo:nth-of-type(1) { left: 4%; }
-  .project-collage-photo:nth-of-type(2) { top: 10%; right: 13%; }
-  .project-collage-photo:nth-of-type(3) { top: 55%; right: 3%; }
-  .project-collage-photo:nth-of-type(4) { bottom: 11%; left: 8%; }
-  .project-collage-photo:nth-of-type(5) { bottom: 2%; right: 26%; }
+  .project-collage-heading { top: 50%; left: 4%; width: 92%; font-size: clamp(2.1rem, 7.6vw, 3.75rem); }
+  .project-collage-photo:nth-of-type(1) { top: 6%; left: 2%; }
+  .project-collage-photo:nth-of-type(2) { top: 2%; left: calc(50% - var(--photo-width) / 2); right: auto; }
+  .project-collage-photo:nth-of-type(3) { top: 9%; right: 2%; }
+  .project-collage-photo:nth-of-type(4) { bottom: 10%; left: 2%; }
+  .project-collage-photo:nth-of-type(5) { bottom: 2%; left: calc(50% - var(--photo-width) / 2); right: auto; }
+  .project-collage-photo:nth-of-type(6) { top: auto; bottom: 8%; right: 2%; left: auto; }
 }
 @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-collage-photo {
