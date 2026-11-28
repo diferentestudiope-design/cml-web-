@@ -638,6 +638,88 @@ footer.inner-footer { padding-top: 0; }
   }
 }
 
+.home-services {
+  background: #0c2131;
+  color: var(--paper);
+  font-family: Manrope, Inter, var(--sans);
+}
+.home-services .section-heading { margin-bottom: clamp(30px, 4.8vw, 66px); }
+.home-services .eyebrow { color: #f3c69a; }
+.home-services h2 { font-size: clamp(2.45rem, 5.5vw, 5.3rem); line-height: 1.04; }
+.home-services h2 em { display: block; color: #f3c69a; font-family: "Instrument Serif", var(--serif); }
+.services-cta { flex: none; background: var(--paper); color: #0c2131; }
+.services-cta:hover { background: #f3c69a; }
+.home-service {
+  --service-padding: clamp(18px, 3.3vw, 44px);
+  --service-number: clamp(36px, 5.5vw, 78px);
+  --service-image: clamp(148px, 20vw, 260px);
+  --service-gap: clamp(16px, 3.2vw, 42px);
+  --service-image-start: calc(var(--service-padding) + var(--service-number) + var(--service-gap));
+  --service-copy-start: calc(var(--service-image-start) + var(--service-image) + var(--service-gap));
+  position: relative;
+  border-bottom: 1px solid #f9f7f044;
+}
+.home-service[open] {
+  min-height: calc(var(--service-image) + 2 * var(--service-padding));
+  border-bottom-color: transparent;
+  border-radius: 22px;
+  background: #f3c69a;
+  color: #0c2131;
+}
+.home-service summary {
+  display: grid;
+  grid-template-columns: minmax(32px, .85fr) minmax(0, 1fr) 20px;
+  align-items: center;
+  column-gap: var(--service-gap);
+  padding: clamp(18px, 2.4vw, 32px) var(--service-padding);
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(1rem, 2.15vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.17;
+  letter-spacing: -.035em;
+}
+.home-service summary::-webkit-details-marker { display: none; }
+.home-service summary::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  justify-self: end;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+.home-service[open] summary {
+  grid-template-columns: var(--service-number) var(--service-image) minmax(0, 1fr) 20px;
+  align-items: start;
+  padding-block: var(--service-padding) 0;
+  font-size: clamp(1.65rem, 3.5vw, 3rem);
+  font-weight: 650;
+}
+.home-service[open] .service-name { grid-column: 3; }
+.home-service[open] summary::after { align-self: center; background-size: 100% 2px, 0 0; }
+.service-index { font-variant-numeric: tabular-nums; }
+.home-service[open] .service-index { color: #773513; }
+.service-content { padding: 16px var(--service-padding) var(--service-padding) var(--service-copy-start); }
+.service-content img {
+  position: absolute;
+  inset-block-start: var(--service-padding);
+  inset-inline-start: var(--service-image-start);
+  width: var(--service-image);
+  height: var(--service-image);
+  border-radius: 14px;
+}
+.service-copy { max-width: 46ch; }
+.service-copy .text-link { margin-top: 18px; }
+@media (max-width: 700px) {
+  .home-service[open] { min-height: 0; }
+  .home-service summary, .home-service[open] summary { grid-template-columns: 2rem minmax(0, 1fr) 18px; column-gap: 12px; }
+  .home-service[open] .service-name { grid-column: 2; }
+  .home-service[open] .service-index { font-size: 1.05rem; line-height: 1.8; }
+  .service-content { padding-inline: var(--service-padding); }
+  .service-content img { position: static; width: 100%; height: auto; aspect-ratio: 1.65; margin-bottom: 16px; }
+}
+
 .home-questions { background: var(--sand); }
 .home-questions-grid { align-items: start; }
 .home-questions h2 { margin-bottom: 24px; }
@@ -659,6 +741,7 @@ footer.inner-footer { padding-top: 0; }
   .portfolio-feature-arrow, .home-questions summary::after { transition: transform .25s ease; }
   .portfolio-feature:focus-visible img { transform: scale(1.04); }
   .portfolio-feature:focus-visible .portfolio-feature-arrow { transform: translate(3px, -3px); }
+  .home-service[open] .service-copy { animation: home-answer-in .3s ease-out both; }
   .home-questions details[open] summary::after { transform: rotate(180deg); }
   .home-questions details[open] > p { animation: home-answer-in .3s ease-out both; }
 }
