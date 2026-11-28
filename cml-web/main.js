@@ -28,6 +28,21 @@ if (interest) {
 const header = document.querySelector(".header");
 const hero = document.querySelector(".hero");
 
+const introTitle = document.querySelector("#proyecto-titulo");
+if (introTitle) {
+  const wordCount = introTitle.querySelectorAll("span").length;
+  function updateReadingProgress() {
+    const height = window.innerHeight;
+    const top = introTitle.getBoundingClientRect().top;
+    const progress = (height * .90 - top) / (height * .55);
+    introTitle.style.setProperty("--lectura", Math.max(0, Math.min(1, progress)) * wordCount);
+  }
+  window.addEventListener("scroll", updateReadingProgress, { passive: true });
+  window.addEventListener("resize", updateReadingProgress);
+  window.addEventListener("pageshow", updateReadingProgress);
+  updateReadingProgress();
+}
+
 if (hero) {
   function updateHeader() {
     header.classList.toggle("is-past-hero", hero.getBoundingClientRect().bottom <= header.offsetHeight);
