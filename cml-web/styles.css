@@ -556,6 +556,63 @@ footer.inner-footer { padding-top: 0; }
   .portfolio-feature { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 }
 
+.project-collage { background: white; overflow: hidden; }
+.project-collage-scene {
+  --photo-width: clamp(118px, 11.5vw, 234px);
+  position: relative;
+  width: min(90%, 1840px);
+  min-height: clamp(520px, 52vw, 1040px);
+  margin-inline: auto;
+}
+.project-collage-mark {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: min(58%, 900px);
+  aspect-ratio: 1;
+  border: 1px solid #e8ebed;
+  border-radius: 50%;
+  color: #edf0f2;
+  font: 800 clamp(7rem, 20vw, 23rem)/1 Manrope, Inter, var(--sans);
+  letter-spacing: -.075em;
+  padding-inline-end: .075em;
+}
+.project-collage-photo {
+  position: absolute;
+  display: block;
+  width: var(--photo-width);
+  height: auto;
+  aspect-ratio: 1 / 1.08;
+  object-fit: cover;
+  border-radius: clamp(12px, 1.5vw, 22px);
+}
+.project-collage-photo:nth-of-type(1) { top: 4%; left: 7%; --depth: .8; }
+.project-collage-photo:nth-of-type(2) { top: 1%; right: 34%; --depth: 1.2; aspect-ratio: 1.15; }
+.project-collage-photo:nth-of-type(3) { top: 36%; right: 5%; --depth: .62; }
+.project-collage-photo:nth-of-type(4) { bottom: 13%; left: 18%; --depth: 1.1; }
+.project-collage-photo:nth-of-type(5) { bottom: 3%; right: 27%; --depth: .92; }
+@media (max-width: 670px) {
+  .project-collage-scene {
+    --photo-width: clamp(82px, 25vw, 146px);
+    width: 92%;
+    min-height: clamp(455px, 126vw, 675px);
+  }
+  .project-collage-mark { width: 84%; font-size: clamp(5rem, 26vw, 10rem); }
+  .project-collage-photo:nth-of-type(1) { left: 4%; }
+  .project-collage-photo:nth-of-type(2) { top: 10%; right: 13%; }
+  .project-collage-photo:nth-of-type(3) { top: 55%; right: 3%; }
+  .project-collage-photo:nth-of-type(4) { bottom: 11%; left: 8%; }
+  .project-collage-photo:nth-of-type(5) { bottom: 2%; right: 26%; }
+}
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-collage-photo {
+    translate: calc(var(--collage-x, 0px) * var(--depth));
+    transition: translate .18s ease-out;
+  }
+}
+
 .home-questions { background: var(--sand); }
 .home-questions-grid { align-items: start; }
 .home-questions h2 { margin-bottom: 24px; }

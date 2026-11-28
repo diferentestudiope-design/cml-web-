@@ -121,6 +121,21 @@ if (historyImage) {
   }
 }
 
+const projectCollage = document.querySelector(".project-collage");
+if (projectCollage) {
+  const pointerMotion = matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+  projectCollage.addEventListener("pointermove", (event) => {
+    if (!pointerMotion.matches || event.pointerType !== "mouse") return;
+    const { left, width } = projectCollage.getBoundingClientRect();
+    const position = (event.clientX - left) / width * 2 - 1;
+    const distance = Math.min(70, width * .055);
+    projectCollage.style.setProperty("--collage-x", position * distance + "px");
+  }, { passive: true });
+  projectCollage.addEventListener("pointerleave", () => {
+    projectCollage.style.removeProperty("--collage-x");
+  });
+}
+
 if (cover) {
   function updateHeader() {
     header.classList.toggle("is-past-hero", cover.getBoundingClientRect().bottom <= header.offsetHeight);
