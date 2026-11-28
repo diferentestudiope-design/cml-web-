@@ -30,12 +30,15 @@ const hero = document.querySelector(".hero");
 
 const introTitle = document.querySelector("#proyecto-titulo");
 if (introTitle) {
-  const wordCount = introTitle.querySelectorAll("span").length;
+  const words = [...introTitle.querySelectorAll("span")];
   function updateReadingProgress() {
     const height = window.innerHeight;
     const top = introTitle.getBoundingClientRect().top;
-    const progress = (height * .90 - top) / (height * .55);
-    introTitle.style.setProperty("--lectura", Math.max(0, Math.min(1, progress)) * wordCount);
+    const progress = (height * .85 - top) / (height * .60);
+    words.forEach((word, index) => {
+      const reveal = Math.max(0, Math.min(1, progress * (words.length + 1) - index));
+      word.style.setProperty("--reveal", reveal.toFixed(3));
+    });
   }
   window.addEventListener("scroll", updateReadingProgress, { passive: true });
   window.addEventListener("resize", updateReadingProgress);

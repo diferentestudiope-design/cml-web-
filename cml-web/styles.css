@@ -354,6 +354,8 @@ footer.inner-footer { padding-top: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #proyecto-titulo span {
-    opacity: clamp(.2, calc(var(--lectura, 14) - var(--paso)), 1);
+    display: inline-block;
+    opacity: calc(.18 + .82 * var(--reveal, 1));
+    transform: translateY(calc(.48em * (1 - var(--reveal, 1))));
   }
 }
