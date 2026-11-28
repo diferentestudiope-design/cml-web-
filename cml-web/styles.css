@@ -74,6 +74,48 @@ em { font-family: var(--serif); font-weight: 400; }
 .hero-caption { display: flex; align-items: center; gap: clamp(12px, 2vw, 48px); width: 40vw; margin-left: var(--hero-gutter); padding-bottom: clamp(20px, 1.75vw, 45px); color: #fffd; font-size: clamp(.875rem, 1.05vw, 1.65rem); font-weight: 600; }
 .hero-caption::before { content: ''; order: 1; flex: 1; height: 1px; background: #fff6; }
 .hero-caption span:last-child { order: 2; }
+.about-cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 500px;
+  margin-top: calc(-1 * var(--header-height));
+  overflow: hidden;
+  background: #14282b;
+  color: white;
+}
+.about-cover-image, .about-cover::before { position: absolute; inset: 0; }
+.about-cover-image { z-index: -2; object-position: center 57%; }
+.about-cover::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #141a22cf, #14282b80 52%, #15151857);
+}
+.about-cover-content {
+  width: 100%;
+  padding: 32px var(--hero-gutter) 52px;
+  font-family: Manrope, Inter, var(--sans);
+}
+.about-cover-content::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 0 calc(var(--header-gutter) - var(--hero-gutter)) 32px;
+  background: #ffffff55;
+}
+.about-breadcrumb { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.about-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.about-cover h1 { font-size: clamp(3.125rem, 5.5vw, 5rem); font-weight: 700; }
+@media (max-width: 991px) {
+  .about-cover { min-height: 430px; }
+}
+@media (max-width: 767px) {
+  .about-cover { min-height: 350px; }
+  .about-cover-content { padding-bottom: 36px; }
+  .about-cover-content::before { margin: 0 0 20px; }
+  .about-cover-image { object-position: 65% center; }
+}
 #proyecto { position: relative; isolation: isolate; background: white; font-family: Manrope, Inter, var(--sans); }
 #proyecto::before {
   content: "";
@@ -297,7 +339,7 @@ footer.section { padding-bottom: 35px; }
 }
 
 .inner-page { min-height: 65vh; }
-.inner-page .section-heading h1 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: 1.05; }
+.inner-page .section-heading h1, #equipo .section-heading h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: 1.05; }
 footer.inner-footer { padding-top: 0; }
 .inner-footer .footer-bottom { margin-top: 0; }
 .header nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }

@@ -27,6 +27,7 @@ if (interest) {
 
 const header = document.querySelector(".header");
 const hero = document.querySelector(".hero");
+const cover = hero || document.querySelector(".about-cover");
 
 const introTitle = document.querySelector("#proyecto-titulo");
 if (introTitle) {
@@ -120,9 +121,9 @@ if (historyImage) {
   }
 }
 
-if (hero) {
+if (cover) {
   function updateHeader() {
-    header.classList.toggle("is-past-hero", hero.getBoundingClientRect().bottom <= header.offsetHeight);
+    header.classList.toggle("is-past-hero", cover.getBoundingClientRect().bottom <= header.offsetHeight);
   }
 
   window.addEventListener("scroll", updateHeader, { passive: true });
