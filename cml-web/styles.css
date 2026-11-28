@@ -378,7 +378,11 @@ footer.inner-footer { padding-top: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .history-image img {
-    transform: translateY(calc(var(--history-progress, .5) * 38% - 19%)) scale(1.4);
+    --photo-travel: calc(var(--image-height) * .6);
+    position: absolute;
+    inset: calc(-1 * var(--photo-travel)) 0 auto;
+    height: calc(100% + var(--photo-travel));
+    transform: translateY(calc(var(--history-progress, .5) * var(--photo-travel)));
   }
   .history-panel { translate: 0 calc((1 - var(--history-progress, 1)) * var(--panel-lift)); }
 }
