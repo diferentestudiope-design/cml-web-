@@ -719,10 +719,12 @@ footer.inner-footer { padding-top: 0; }
   border: 1px solid var(--hero-accent);
   border-radius: 999px;
   color: #14282b;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
   font-size: .9rem;
   line-height: 1.25;
 }
 .service-tags li:first-child { border-color: #f5dfce; background: #f5dfce; }
+.service-tags li:hover { border-color: var(--hero-accent); background: var(--hero-accent); color: white; }
 @media (max-width: 700px) {
   .home-services h2 { font-size: clamp(2rem, 7.5vw, 3.15rem); }
   .home-service[open] { min-height: 0; }
