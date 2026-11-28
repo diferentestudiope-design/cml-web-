@@ -297,18 +297,19 @@ footer.inner-footer { padding-top: 0; }
 .home-questions em { color: var(--hero-accent); }
 
 .history-scene {
-  --overlap: clamp(48px, 15vw, 222px);
-  width: min(94%, 1510px);
+  --image-height: clamp(360px, 42vw, 770px);
+  --overlap: calc(var(--image-height) * .51);
+  width: min(86%, 1660px);
   margin-inline: auto;
 }
 .history-image {
   position: relative;
-  height: clamp(330px, 48vw, 690px);
+  height: var(--image-height);
   overflow: hidden;
   border-radius: 20px;
   background: var(--sand);
 }
-.history-image img { object-position: center 18%; }
+.history-image img { object-position: center 57%; }
 .history-image figcaption {
   position: absolute;
   inset: 16px auto auto 16px;
@@ -322,39 +323,67 @@ footer.inner-footer { padding-top: 0; }
 .history-panel {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 75px);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  grid-template-areas: "copy heading" "copy facts";
+  grid-template-rows: auto 1fr;
+  width: 57%;
+  min-height: calc(var(--image-height) * .64);
+  margin-inline-start: auto;
   margin-top: calc(-1 * var(--overlap));
-  padding: clamp(24px, 5vw, 76px);
+  padding: clamp(24px, 3.2vw, 60px);
   border-radius: 20px;
   background: #103e63;
   color: var(--paper);
 }
-.history-copy h2 { font-size: clamp(2.4rem, 5.5vw, 5.6rem); }
-.history-copy h2 em, .home-facts dd { color: #ffb685; }
-.history-copy p:not(.eyebrow) { margin-top: 22px; max-width: 48ch; font-size: clamp(1rem, 1.25vw, 1.15rem); }
+.history-panel h2 { grid-area: heading; font-size: clamp(1.75rem, 2.45vw, 2.9rem); line-height: 1.08; }
+.history-panel h2 em, .home-facts dd { color: #ffb685; }
+.history-copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline-end: clamp(18px, 2.6vw, 48px);
+  border-inline-end: 1px solid #f9f7f05c;
+}
+.history-copy .eyebrow { margin: 0; }
+.history-copy p:not(.eyebrow) { max-width: 34ch; line-height: 1.55; }
+.history-panel h2, .home-facts { margin-inline-start: clamp(18px, 2.6vw, 48px); }
 .history-panel a:focus-visible { outline-color: #ffb685; }
 .home-facts {
+  grid-area: facts;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: center;
-  gap: 24px;
-  margin: 0;
-  padding-inline-start: clamp(24px, 5vw, 75px);
-  border-inline-start: 1px solid #f9f7f05c;
+  align-content: end;
+  gap: 12px;
+  margin-block: 24px 0;
+  margin-inline-end: 0;
 }
 .home-facts > div { display: flex; flex-direction: column-reverse; }
 .home-facts > div:first-child { grid-column: 1 / -1; }
-.home-facts dd { margin: 0; font-size: clamp(1.75rem, 4vw, 4rem); font-weight: 700; line-height: 1.03; }
-.home-facts > div:first-child dd { font-size: clamp(3.6rem, 9vw, 8rem); }
-.home-facts dt { margin-top: 6px; }
+.home-facts dd { margin: 0; font-size: clamp(1.2rem, 1.8vw, 2rem); font-weight: 700; line-height: 1.03; }
+.home-facts > div:first-child dd { font-size: clamp(3.6rem, 7vw, 8rem); font-variant-numeric: tabular-nums; }
+.home-facts dt { margin-top: 5px; font-size: .875rem; }
 .history-count-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 800px) {
-  .history-panel { grid-template-columns: 1fr; }
-  .home-facts { padding: 24px 0 0; border-inline-start: 0; border-top: 1px solid #f9f7f05c; }
+@media (max-width: 1140px) {
+  .history-scene { width: min(92%, 1510px); }
+  .history-panel { width: 72%; }
+}
+@media (max-width: 760px) {
+  .history-scene { --image-height: clamp(240px, 68vw, 430px); --overlap: clamp(24px, 7vw, 50px); }
+  .history-panel {
+    width: 100%;
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "copy" "facts";
+    grid-template-rows: auto;
+    gap: 18px;
+  }
+  .history-copy { padding: 0; border: 0; gap: 8px; }
+  .history-panel h2, .home-facts { margin: 0; }
+  .home-facts { padding-top: 20px; border-top: 1px solid #f9f7f05c; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .history-image img { transform: translateY(var(--history-shift, 0%)) scale(1.32); }
+  .history-image img { transform: translateY(var(--history-shift, 0%)) scale(1.36); }
 }
 
 .home-portfolio { background: #103e63; color: var(--paper); }

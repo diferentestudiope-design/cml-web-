@@ -57,8 +57,9 @@ if (historyImage) {
     scrollFrame = 0;
     if (motionPreference.matches) return;
     const { top, height } = historyImage.getBoundingClientRect();
-    const progress = (innerHeight - top) / (innerHeight + height);
-    const shift = Math.max(0, Math.min(1, progress)) * 28 - 14;
+    const start = innerHeight * .8;
+    const progress = (start - top) / (start + height * .25);
+    const shift = Math.max(0, Math.min(1, progress)) * 32 - 16;
     historyImage.style.setProperty("--history-shift", shift.toFixed(2) + "%");
   }
 
@@ -78,7 +79,7 @@ if (historyImage) {
       observer.disconnect();
       const start = performance.now();
       function advanceCount(now) {
-        const progress = motionPreference.matches ? 1 : Math.min(1, (now - start) / 850);
+        const progress = motionPreference.matches ? 1 : Math.min(1, (now - start) / 550);
         count.textContent = Math.round(total * (1 - (1 - progress) ** 3));
         if (progress < 1) requestAnimationFrame(advanceCount);
       }
