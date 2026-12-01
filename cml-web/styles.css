@@ -1071,7 +1071,7 @@ footer.inner-footer { padding-top: 0; }
 }
 
 .home-footer {
-  padding: clamp(28px, 5.5vw, 82px) 0 24px;
+  padding: clamp(28px, 5.5vw, 82px) 0 0;
   background: transparent;
   color: var(--paper);
 }
@@ -1214,7 +1214,7 @@ footer.inner-footer { padding-top: 0; }
   .home-footer-form { grid-column: 1 / -1; }
 }
 @media (max-width: 620px) {
-  .home-footer { padding-block: 25px 15px; }
+  .home-footer { padding-block: 25px 0; }
   .home-footer-shell { width: calc(100% - 20px); border-radius: 22px; }
   .home-footer-hero { padding: 42px 24px 48px; }
   .home-footer-title h2 { font-size: clamp(3.6rem, 16vw, 5.3rem); }
