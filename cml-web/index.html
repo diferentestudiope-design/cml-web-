@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#151518">
   <title>Torres del Mall | Tu casa, tu ciudad</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@600&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=trayectoria-cml-1">
+  <link rel="stylesheet" href="./styles.css?v=equipo-inicio-1">
   <script>
     if (["#proyecto", "#experiencia"].includes(location.hash)) {
       location.replace("./nosotros.html" + location.hash);
@@ -16,6 +16,7 @@
   <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
   <script src="./trayectoria.js?v=trayectoria-cml-1" defer></script>
   <script src="./main.js?v=collage-cml-1" defer></script>
+  <script src="./equipo-inicio.js?v=equipo-inicio-1" defer></script>
 </head>
 <body>
   <a href="#contenido" class="skip">Saltar al contenido</a>
@@ -197,6 +198,42 @@
       <div class="trajectory-canvas">
         <p class="trajectory-watermark" aria-hidden="true">2005 — 2026</p>
         <div class="trajectory-cards" id="trajectory-cards" aria-label="Proyectos de la trayectoria de Constructora Moreno Linch"></div>
+      </div>
+    </section>
+
+    <section class="home-team section" aria-labelledby="equipo-inicio-titulo">
+      <div class="wrap">
+        <div class="home-team-heading" data-reveal>
+          <div>
+            <p class="team-eyebrow">Los miembros de nuestro equipo</p>
+            <h2 id="equipo-inicio-titulo">Combinamos creatividad e innovación para preparar espacios para el futuro de nuestras <em>comunidades.</em></h2>
+          </div>
+          <a class="pill team-cta" href="./nosotros.html#equipo">Ver todos los miembros <span aria-hidden="true">●</span></a>
+        </div>
+
+        <div class="team-carousel" role="region" aria-roledescription="carrusel" aria-label="Fotografías referenciales del equipo" tabindex="0">
+          <div class="team-carousel-stage">
+            <figure class="team-portrait" data-position="left" role="group" aria-label="Retrato referencial 1 de 3">
+              <div class="team-portrait-photo"><img src="./assets/equipo-referencial/retrato-01.jpg" width="152" height="202" alt="Fotografía referencial de una profesional revisando planos en un estudio de arquitectura" loading="lazy" decoding="async"></div>
+              <figcaption><span>01 / 03</span><span>Imagen referencial</span></figcaption>
+            </figure>
+            <figure class="team-portrait is-active" data-position="center" role="group" aria-label="Retrato referencial 2 de 3">
+              <div class="team-portrait-photo"><img src="./assets/equipo-referencial/retrato-02.jpg" width="161" height="214" alt="Fotografía referencial de un profesional trabajando con planos" loading="lazy" decoding="async"></div>
+              <figcaption><span>02 / 03</span><span>Imagen referencial</span></figcaption>
+            </figure>
+            <figure class="team-portrait" data-position="right" role="group" aria-label="Retrato referencial 3 de 3">
+              <div class="team-portrait-photo"><img src="./assets/equipo-referencial/retrato-03.jpg" width="177" height="236" alt="Fotografía referencial de un profesional en un estudio de arquitectura" loading="lazy" decoding="async"></div>
+              <figcaption><span>03 / 03</span><span>Imagen referencial</span></figcaption>
+            </figure>
+          </div>
+          <div class="team-carousel-controls" role="group" aria-label="Controles del carrusel">
+            <button class="team-control" type="button" data-team-previous aria-label="Fotografía anterior">←</button>
+            <p data-team-status aria-live="polite" aria-atomic="true">Retrato referencial 2 de 3</p>
+            <button class="team-control" type="button" data-team-next aria-label="Fotografía siguiente">→</button>
+            <button class="team-control team-playback" type="button" data-team-playback aria-label="Pausar carrusel" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+          </div>
+          <p class="team-disclaimer">Las fotografías son referenciales y no identifican a integrantes específicos de Moreno Linch.</p>
+        </div>
       </div>
     </section>
 
