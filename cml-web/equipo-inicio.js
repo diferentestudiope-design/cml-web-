@@ -7,7 +7,6 @@ if (teamCarousel) {
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   let activeIndex = 1;
   let manualPaused = motionPreference.matches;
-  let hovered = false;
   let focused = false;
   let inView = true;
   let timer;
@@ -29,9 +28,12 @@ if (teamCarousel) {
   }
 
   function syncTimer() {
-    clearInterval(timer);
-    if (!manualPaused && !motionPreference.matches && inView && !hovered && !focused && !document.hidden) {
-      timer = setInterval(() => move(1), 3200);
+    clearTimeout(timer);
+    if (!manualPaused && !motionPreference.matches && inView && !focused && !document.hidden) {
+      timer = setTimeout(() => {
+        move(1);
+        syncTimer();
+      }, 3200);
     }
   }
 
@@ -46,16 +48,6 @@ if (teamCarousel) {
     syncTimer();
   }
 
-  teamCarousel.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse") return;
-    hovered = true;
-    syncTimer();
-  });
-  teamCarousel.addEventListener("pointerleave", (event) => {
-    if (event.pointerType !== "mouse") return;
-    hovered = false;
-    syncTimer();
-  });
   teamCarousel.addEventListener("focusin", () => {
     focused = true;
     syncTimer();
