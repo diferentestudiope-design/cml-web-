@@ -735,6 +735,7 @@ footer.inner-footer { padding-top: 0; }
   background: #fff;
   color: var(--ink);
 }
+.home-trajectory.section { padding-bottom: clamp(40px, 4vw, 56px); }
 .trajectory-heading {
   width: min(82%, 1340px);
   margin-bottom: clamp(22px, 4vw, 56px);
@@ -756,7 +757,7 @@ footer.inner-footer { padding-top: 0; }
   position: relative;
   width: min(100%, 1860px);
   margin-inline: auto;
-  padding: clamp(18px, 3vw, 44px) clamp(24px, 8vw, 150px) clamp(55px, 8vw, 130px);
+  padding: clamp(18px, 3vw, 44px) clamp(24px, 8vw, 150px) clamp(28px, 3vw, 48px);
 }
 .trajectory-canvas::before {
   position: absolute;
@@ -870,9 +871,11 @@ footer.inner-footer { padding-top: 0; }
   .trajectory-card:hover { translate: 0 -5px; box-shadow: 0 24px 56px #14282b1c; }
 }
 @media (max-width: 700px) {
+  .home-trajectory.section { padding-bottom: 20px; }
+  .home-team.section { padding-top: 34px; }
   .trajectory-heading { width: calc(100% - 40px); }
   .trajectory-heading h2 { font-size: clamp(2rem, 8vw, 3.15rem); }
-  .trajectory-canvas { padding: 12px 20px 45px; }
+  .trajectory-canvas { padding: 12px 20px 26px; }
   .trajectory-canvas::before {
     top: 3%;
     right: auto;
@@ -902,6 +905,7 @@ footer.inner-footer { padding-top: 0; }
   background: #fff;
   color: var(--ink);
 }
+.home-team.section { padding-top: clamp(48px, 4vw, 64px); }
 .home-team-heading {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) auto;
