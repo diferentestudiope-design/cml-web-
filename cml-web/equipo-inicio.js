@@ -3,6 +3,7 @@ const teamCarousel = document.querySelector(".team-carousel");
 if (teamCarousel) {
   const cards = [...teamCarousel.querySelectorAll(".team-portrait")];
   const status = teamCarousel.querySelector("[data-team-status]");
+  const dots = [...teamCarousel.querySelectorAll("[data-team-goto]")];
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   let activeIndex = 1;
   let manualPaused = motionPreference.matches;
@@ -17,6 +18,12 @@ if (teamCarousel) {
       const position = relativePosition === 0 ? "center" : relativePosition === 1 ? "right" : "left";
       card.dataset.position = position;
       card.classList.toggle("is-active", position === "center");
+    });
+    dots.forEach((dot, index) => {
+      const active = index === activeIndex;
+      dot.classList.toggle("is-active", active);
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
     });
     if (announce) status.textContent = `Retrato referencial ${activeIndex + 1} de ${cards.length}`;
   }
@@ -70,6 +77,14 @@ if (teamCarousel) {
       event.preventDefault();
       setPaused(!manualPaused);
     }
+  });
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      manualPaused = true;
+      activeIndex = Number(dot.dataset.teamGoto);
+      render(true);
+      syncTimer();
+    });
   });
   document.addEventListener("visibilitychange", syncTimer);
   motionPreference.addEventListener("change", () => {

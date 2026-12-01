@@ -7,9 +7,10 @@
   <meta name="theme-color" content="#151518">
   <title>Nosotros | Constructora Moreno Linch</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@600&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=footer-icon-1">
+  <link rel="stylesheet" href="./styles.css?v=nosotros-legado-equipo-1">
   <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
   <script src="./main.js?v=nosotros-portada-1" defer></script>
+  <script src="./equipo-inicio.js?v=equipo-carrusel-controles-1" defer></script>
 </head>
 <body>
   <a href="#contenido" class="skip">Saltar al contenido</a>
@@ -100,11 +101,62 @@
       </div>
     </section>
 
-    <section id="equipo" class="wrap section">
-      <div class="section-heading" data-reveal><div><p class="eyebrow">NOSOTROS</p><h2>Constructora <em>Moreno Linch.</em></h2></div><p>Constructora Moreno Linch S.A.C. nació en Trujillo en 2003 y ha ejecutado 44 obras inmobiliarias, comerciales y públicas.</p></div>
-      <div class="team" data-reveal>
-        <figure class="photo"><img src="./assets/equipo.jpg" alt="Imagen referencial de profesionales de arquitectura colaborando" loading="lazy"></figure>
-        <div class="team-roles"><article><h3>Edificación residencial</h3><p>Diseño y construcción de edificios multifamiliares y viviendas.</p></article><article><h3>Obras comerciales y públicas</h3><p>Experiencia en proyectos para empresas e instituciones.</p></article><article><h3>Nuestra misión</h3><p>Entregar viviendas, comercios e infraestructura con diseños innovadores, construcciones seguras y buenos acabados. Acompañamos a nuestros clientes durante la venta y después de la entrega.</p></article></div>
+    <section id="legado" class="about-heritage section" aria-labelledby="legado-titulo">
+      <div class="wrap about-heritage-grid">
+        <div class="about-heritage-copy" data-reveal>
+          <p class="eyebrow">NOSOTROS · TRUJILLO DESDE 2003</p>
+          <h2 id="legado-titulo">Legado</h2>
+          <p>Constructora Moreno Linch nació en Trujillo y ha ejecutado 44 obras residenciales, comerciales y públicas. Diseñamos y construimos espacios con calidad, seguridad y atención cercana en cada etapa.</p>
+        </div>
+        <figure class="about-heritage-card about-heritage-card--one" data-reveal>
+          <img src="./assets/torre-residencial-trayectoria.jpg" alt="Edificio residencial rodeado de árboles en Trujillo" loading="lazy" decoding="async">
+          <figcaption>Edificación residencial</figcaption>
+        </figure>
+        <figure class="about-heritage-card about-heritage-card--two" data-reveal>
+          <img src="./assets/equipo.jpg" alt="Equipo de profesionales revisando juntos un proyecto arquitectónico" loading="lazy" decoding="async">
+          <figcaption>Experiencia que crece en equipo</figcaption>
+        </figure>
+        <figure class="about-heritage-card about-heritage-card--three" data-reveal>
+          <img src="./assets/proyecto-cml.jpg" alt="Profesional de construcción frente a un edificio residencial" loading="lazy" decoding="async">
+          <figcaption>Diseño y construcción</figcaption>
+        </figure>
+        <figure class="about-heritage-card about-heritage-card--four" data-reveal>
+          <img src="./assets/torres-del-mall/08.jpg" alt="Área común interior de Torres del Mall" loading="lazy" decoding="async">
+          <figcaption>Espacios para compartir</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="equipo" class="about-team section" aria-labelledby="equipo-titulo">
+      <div class="wrap">
+        <header class="about-team-heading" data-reveal>
+          <p class="team-eyebrow">Los miembros de nuestro equipo</p>
+          <h2 id="equipo-titulo">Conoce el talento y la visión de nuestro <em>equipo.</em></h2>
+        </header>
+        <div class="team-carousel about-team-carousel" role="region" aria-roledescription="carrusel" aria-label="Carrusel de retratos referenciales. Usa los puntos para cambiar de retrato; la barra espaciadora pausa o reanuda." tabindex="0">
+          <div class="team-carousel-stage">
+            <figure class="team-portrait" data-position="left" role="group" aria-roledescription="diapositiva" aria-label="Retrato referencial 1 de 3">
+              <div class="team-portrait-photo"><img src="./assets/equipo-referencial/retrato-01.jpg" width="152" height="202" alt="Retrato referencial de un profesional de arquitectura" loading="lazy" decoding="async"></div>
+            </figure>
+            <figure class="team-portrait is-active" data-position="center" role="group" aria-roledescription="diapositiva" aria-label="Retrato referencial 2 de 3">
+              <div class="team-portrait-photo"><img src="./assets/equipo-referencial/retrato-02.jpg" width="161" height="214" alt="Retrato referencial de una profesional de arquitectura" loading="lazy" decoding="async"></div>
+            </figure>
+            <figure class="team-portrait" data-position="right" role="group" aria-roledescription="diapositiva" aria-label="Retrato referencial 3 de 3">
+              <div class="team-portrait-photo"><img src="./assets/equipo-referencial/retrato-03.jpg" width="177" height="236" alt="Retrato referencial de un profesional de construcción" loading="lazy" decoding="async"></div>
+            </figure>
+          </div>
+          <div class="about-team-controls">
+            <a class="pill about-team-history" href="#legado">Conoce nuestra historia <span aria-hidden="true">↗</span></a>
+            <div class="about-team-dots" role="group" aria-label="Seleccionar retrato">
+              <button type="button" data-team-goto="0" aria-label="Mostrar retrato 1 de 3"></button>
+              <button type="button" data-team-goto="1" aria-label="Mostrar retrato 2 de 3"></button>
+              <button type="button" data-team-goto="2" aria-label="Mostrar retrato 3 de 3"></button>
+            </div>
+            <a class="pill about-team-contact" href="./index.html#contacto">Conversemos <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="team-carousel-status" data-team-status aria-live="polite" aria-atomic="true">Retrato referencial 2 de 3</p>
+          <p class="team-disclaimer">Las fotografías son referenciales y no identifican a integrantes específicos de Moreno Linch.</p>
+        </div>
       </div>
     </section>
     <section class="statement section" aria-labelledby="vision-title">
