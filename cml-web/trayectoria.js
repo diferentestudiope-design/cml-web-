@@ -46,9 +46,12 @@ const trajectoryWorks = [
 const trajectoryCards = document.querySelector("#trajectory-cards");
 
 if (trajectoryCards) {
-  for (const work of trajectoryWorks) {
+  trajectoryWorks.forEach((work, index) => {
     const card = document.createElement("article");
     card.className = "trajectory-card";
+    card.dataset.startYear = work.year.split("—")[0];
+    card.dataset.motionSide = index % 2 === 0 ? "left" : "right";
+    card.style.setProperty("--trajectory-delay", `${(index % 2) * 120}ms`);
 
     const image = document.createElement("img");
     image.src = "./assets/" + work.image;
@@ -80,5 +83,42 @@ if (trajectoryCards) {
     footer.append(copy, year);
     card.append(photo, footer);
     trajectoryCards.append(card);
+  });
+
+  const cards = [...trajectoryCards.children];
+  const canvas = trajectoryCards.closest(".trajectory-canvas");
+  const watermark = canvas?.querySelector(".trajectory-watermark");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    cards.forEach((card) => card.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+        if (entry.isIntersecting) entry.target.classList.add("is-visible");
+      });
+
+      const visibleCards = cards.filter((card) => card.classList.contains("is-in-view"));
+      const activeCard = visibleCards
+        .sort((a, b) => {
+          const aRect = a.getBoundingClientRect();
+          const bRect = b.getBoundingClientRect();
+          const viewportCenter = window.innerHeight / 2;
+          return Math.abs(aRect.top + aRect.height / 2 - viewportCenter)
+            - Math.abs(bRect.top + bRect.height / 2 - viewportCenter);
+        })[0];
+
+      canvas?.classList.toggle("is-in-view", Boolean(activeCard));
+      cards.forEach((card) => card.classList.toggle("is-current", card === activeCard));
+
+      if (activeCard && watermark && watermark.textContent !== activeCard.dataset.startYear) {
+        watermark.textContent = activeCard.dataset.startYear;
+        watermark.classList.remove("is-changing");
+        requestAnimationFrame(() => watermark.classList.add("is-changing"));
+      }
+    }, { threshold: [0, 0.2, 0.45, 0.7], rootMargin: "-14% 0px -14% 0px" });
+
+    cards.forEach((card) => observer.observe(card));
   }
 }
