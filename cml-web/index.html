@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#151518">
   <title>Torres del Mall | Tu casa, tu ciudad</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@600&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=equipo-inicio-1">
+  <link rel="stylesheet" href="./styles.css?v=footer-cml-1">
   <script>
     if (["#proyecto", "#experiencia"].includes(location.hash)) {
       location.replace("./nosotros.html" + location.hash);
@@ -285,21 +285,57 @@
 
   </main>
 
-  <footer id="contacto" class="section">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div data-reveal><p class="eyebrow">CONTACTO</p><h2>Hablemos<br><em>de tu hogar.</em></h2><p>Sala de ventas de Torres del Mall, junto a Mallplaza Trujillo.</p><p><a href="tel:+51987819822">987 819 822</a> · <a href="tel:+51977893919">977 893 919</a><br><a href="mailto:torresdelmall@morenolinch.com">torresdelmall@morenolinch.com</a></p><p>Oficina CML: Calle Juan Julio Ganoza 475, oficina 1701, Urb. California, Trujillo.</p></div>
-        <form id="contact-form" data-reveal>
-          <p id="contact-mode">Abre tu aplicación de correo para revisar y enviar la consulta.</p>
+  <footer id="contacto" class="home-footer section">
+    <div class="home-footer-shell">
+      <div class="home-footer-hero">
+        <div class="home-footer-title" data-reveal>
+          <p class="eyebrow">CONSTRUCTORA MORENO LINCH</p>
+          <h2>Construyamos<br><em>juntos.</em></h2>
+        </div>
+        <div class="home-footer-intro" data-reveal>
+          <p>Desarrollamos viviendas, proyectos comerciales y obras públicas. Acompañamos cada proyecto con experiencia, cercanía y compromiso.</p>
+          <a class="pill home-footer-cta" href="#contact-form">Hablemos de tu proyecto <span aria-hidden="true">●</span></a>
+        </div>
+      </div>
+
+      <div class="home-footer-lower">
+        <div class="home-footer-contact">
+          <h3>Contacto</h3>
+          <a href="tel:+51987819822">987 819 822</a>
+          <a href="tel:+51977893919">977 893 919</a>
+          <a href="mailto:torresdelmall@morenolinch.com">torresdelmall@morenolinch.com</a>
+          <p>Sala de ventas de Torres del Mall, junto a Mallplaza Trujillo.<br>Oficina CML: Calle Juan Julio Ganoza 475, oficina 1701, Urb. California, Trujillo.</p>
+        </div>
+
+        <nav class="home-footer-links" aria-label="Enlaces del pie de página">
+          <div>
+            <h3>Nosotros</h3>
+            <a href="./nosotros.html">Conócenos</a>
+            <a href="./nosotros.html#equipo">Nuestro equipo</a>
+          </div>
+          <div>
+            <h3>Proyectos</h3>
+            <a href="./proyectos-actuales.html">Proyectos actuales</a>
+            <a href="./proyectos-entregados.html">Proyectos entregados</a>
+          </div>
+        </nav>
+
+        <form id="contact-form" class="home-footer-form">
+          <h3>Cuéntanos qué necesitas</h3>
+          <p id="contact-mode">Completa tus datos y revisa la consulta en tu aplicación de correo.</p>
           <label for="nombre">Nombre</label><input id="nombre" name="nombre" required maxlength="100" autocomplete="name">
           <label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" required maxlength="150" autocomplete="email">
-          <label for="interes">Departamento de interés</label><select id="interes" name="interes"><option value="">Aún estoy explorando</option></select>
-          <label for="mensaje">Consulta</label><textarea id="mensaje" name="mensaje" rows="3" maxlength="800"></textarea>
+          <label for="interes">Proyecto de interés</label><select id="interes" name="interes"><option value="">Aún estoy explorando</option></select>
+          <label for="mensaje">Consulta</label><textarea id="mensaje" name="mensaje" rows="2" maxlength="800"></textarea>
           <button id="contact-submit" class="pill primary" type="submit">Abrir correo <span aria-hidden="true">↗</span></button>
           <p id="contact-status" role="status"></p>
         </form>
       </div>
-      <div class="footer-bottom"><a class="brand" href="./index.html"><img class="brand-logo" src="./assets/cml-logo-blanco.png" width="1500" height="363" alt="Constructora Moreno Linch"></a><small>Imágenes y tipologías referenciales.</small><a href="#contenido">Volver arriba ↑</a></div>
+
+      <div class="home-footer-brand">
+        <a class="brand" href="./index.html" aria-label="Constructora Moreno Linch, Inicio"><img class="home-footer-logo" src="./assets/cml-logo.png" width="1850" height="443" alt="Constructora Moreno Linch"></a>
+        <div class="home-footer-meta"><small>Imágenes y tipologías referenciales.</small><a href="#contenido">Volver arriba ↑</a></div>
+      </div>
     </div>
   </footer>
 </body>
