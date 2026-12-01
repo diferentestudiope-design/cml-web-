@@ -4,9 +4,8 @@ if (teamCarousel) {
   const cards = [...teamCarousel.querySelectorAll(".team-portrait")];
   const status = teamCarousel.querySelector("[data-team-status]");
   const dots = [...teamCarousel.querySelectorAll("[data-team-goto]")];
-  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   let activeIndex = 1;
-  let manualPaused = motionPreference.matches;
+  let manualPaused = false;
   let focused = false;
   let inView = true;
   let timer;
@@ -29,7 +28,7 @@ if (teamCarousel) {
 
   function syncTimer() {
     clearTimeout(timer);
-    if (!manualPaused && !motionPreference.matches && inView && !focused && !document.hidden) {
+    if (!manualPaused && inView && !focused && !document.hidden) {
       timer = setTimeout(() => {
         move(1);
         syncTimer();
@@ -79,11 +78,6 @@ if (teamCarousel) {
     });
   });
   document.addEventListener("visibilitychange", syncTimer);
-  motionPreference.addEventListener("change", () => {
-    manualPaused = motionPreference.matches;
-    syncTimer();
-  });
-
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;

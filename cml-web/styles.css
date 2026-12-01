@@ -630,12 +630,6 @@ footer.inner-footer { padding-top: 0; }
   .about-team-controls .pill { flex: 1 1 calc(50% - 8px); font-size: .82rem; }
   .about-team-carousel .team-disclaimer { max-width: 36ch; margin: 20px auto 0; text-align: center; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .about-team-carousel .team-portrait,
-  .about-team-carousel .team-portrait-photo img,
-  .about-team-dots button { transition: none; }
-}
-
 .home-portfolio { background: white; color: var(--ink); }
 .portfolio-heading {
   width: min(80%, 1340px);
@@ -1237,7 +1231,7 @@ footer.inner-footer { padding-top: 0; }
   .team-disclaimer { max-width: 38ch; margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .team-portrait { transition: none; }
+  .home-team .team-portrait { transition: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
