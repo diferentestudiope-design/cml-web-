@@ -554,10 +554,17 @@ footer.inner-footer { padding-top: 0; }
 .about-team-carousel .team-portrait[data-position="left"] .team-portrait-photo img,
 .about-team-carousel .team-portrait[data-position="right"] .team-portrait-photo img { transform: scale(.98); }
 .about-team-carousel .team-hover-card {
-  inset: 8%;
-  display: grid;
-  align-content: center;
-  justify-items: center;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  display: flex;
+  width: 84%;
+  height: 84%;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 9px;
   padding: 16px;
   border-radius: 50%;
@@ -565,11 +572,13 @@ footer.inner-footer { padding-top: 0; }
   color: #fff;
   text-align: center;
   opacity: 0;
-  transform: scale(.84);
+  transform: translate(-50%, -50%) scale(.84);
   transition: opacity .35s ease, transform .45s cubic-bezier(.2,.72,.2,1);
   backdrop-filter: blur(5px);
   pointer-events: none;
 }
+.about-team-carousel .team-hover-name,
+.about-team-carousel .team-hover-role { width: 100%; text-align: center; }
 .about-team-carousel .team-hover-name { font-size: clamp(1.2rem, 2vw, 2rem); font-weight: 650; line-height: 1.1; }
 .about-team-carousel .team-hover-role { font-size: clamp(.95rem, 1.35vw, 1.35rem); font-weight: 500; }
 .about-team-carousel .team-hover-plus {
@@ -586,7 +595,7 @@ footer.inner-footer { padding-top: 0; }
   line-height: 1;
 }
 .about-team-carousel .team-portrait:is(:hover, :focus-visible) .team-hover-card,
-.about-team-carousel .team-portrait:focus-within .team-hover-card { opacity: 1; transform: scale(1); }
+.about-team-carousel .team-portrait:focus-within .team-hover-card { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .about-team-carousel .team-portrait:is(:hover, :focus-visible) .team-portrait-photo img,
 .about-team-carousel .team-portrait:focus-within .team-portrait-photo img { filter: grayscale(0); transform: scale(1.08); }
 .about-team-carousel .team-portrait:focus-visible { outline: 3px solid var(--hero-accent); outline-offset: 5px; }
