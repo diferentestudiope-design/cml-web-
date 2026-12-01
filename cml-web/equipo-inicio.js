@@ -2,10 +2,12 @@ const teamCarousel = document.querySelector(".team-carousel");
 
 if (teamCarousel) {
   const cards = [...teamCarousel.querySelectorAll(".team-portrait")];
+  const stage = teamCarousel.querySelector(".team-carousel-stage");
   const status = teamCarousel.querySelector("[data-team-status]");
   const dots = [...teamCarousel.querySelectorAll("[data-team-goto]")];
   let activeIndex = 1;
   let manualPaused = false;
+  let hovered = false;
   let focused = false;
   let inView = true;
   let timer;
@@ -28,7 +30,7 @@ if (teamCarousel) {
 
   function syncTimer() {
     clearTimeout(timer);
-    if (!manualPaused && inView && !focused && !document.hidden) {
+    if (!manualPaused && !hovered && inView && !focused && !document.hidden) {
       timer = setTimeout(() => {
         move(1);
         syncTimer();
@@ -47,6 +49,16 @@ if (teamCarousel) {
     syncTimer();
   }
 
+  stage?.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovered = true;
+    syncTimer();
+  });
+  stage?.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovered = false;
+    syncTimer();
+  });
   teamCarousel.addEventListener("focusin", () => {
     focused = true;
     syncTimer();
