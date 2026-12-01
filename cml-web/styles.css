@@ -1103,25 +1103,20 @@ footer.inner-footer { padding-top: 0; }
 }
 .home-footer-title h2 em { color: #ff9a5a; }
 .home-footer-intro { max-width: 570px; }
-.home-footer-intro > p {
-  max-width: 34ch;
-  color: #f5f7f8;
-  font-size: clamp(1.1rem, 1.65vw, 1.7rem);
-  line-height: 1.55;
-}
 .home-footer-cta {
-  margin-top: clamp(24px, 3vw, 46px);
-  border-color: #ff8a44;
-  background: #f36f21;
-  color: #082d47;
+  margin-top: 0;
+  border-color: var(--hero-accent);
+  background: var(--hero-accent);
+  color: #fff;
 }
-.home-footer-cta:hover { background: #ff9a5a; color: #082d47; }
+.home-footer-cta:hover { background: #d96a31; border-color: #d96a31; color: #fff; }
 .home-footer-lower {
   display: grid;
   grid-template-columns: minmax(200px, 1fr) minmax(250px, 1.08fr) minmax(270px, 1.2fr);
   gap: clamp(24px, 4vw, 70px);
   padding: clamp(38px, 5vw, 78px) clamp(28px, 7.5vw, 140px) clamp(46px, 6vw, 90px);
   background: #0b3550;
+  background-image: none;
 }
 .home-footer-lower h3 {
   margin-bottom: 19px;
@@ -1157,26 +1152,26 @@ footer.inner-footer { padding-top: 0; }
 #contact-form.home-footer-form input:focus,
 #contact-form.home-footer-form select:focus,
 #contact-form.home-footer-form textarea:focus { border-color: #ff9a5a; }
-.home-footer-form button.primary { margin-top: 8px; background: #f36f21; color: #082d47; }
-.home-footer-form button.primary:hover { background: #ff9a5a; }
+.home-footer-form button.primary { margin-top: 8px; background: var(--hero-accent); color: #fff; }
+.home-footer-form button.primary:hover { background: #d96a31; }
 .home-footer-form #contact-mode,
 .home-footer-form #contact-status { color: #f6ae7a; font-size: .8rem; }
 .home-footer-form #contact-status { min-height: 1.5em; }
 .home-footer-brand {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: 24px;
-  min-height: 190px;
+  justify-items: center;
+  min-height: 220px;
   padding: clamp(24px, 4vw, 56px) clamp(26px, 7vw, 128px);
   background: #f36f21;
+  background-image: none;
   color: #075d96;
 }
-.home-footer-brand .brand { width: min(100%, 800px); }
+.home-footer-brand .brand { width: min(80%, 960px); margin-inline: auto; }
 .home-footer-logo { width: 100%; height: auto; object-fit: contain; }
-.home-footer-meta { display: grid; justify-items: end; gap: 18px; color: #073f68; font-size: .82rem; text-align: right; }
-.home-footer-meta a { font-weight: 700; }
-.home-footer-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-footer-meta { position: absolute; top: 50%; right: clamp(24px, 5vw, 80px); display: grid; justify-items: end; transform: translateY(-50%); }
 .footer-top-button {
   display: grid;
   place-items: center;
@@ -1200,20 +1195,20 @@ footer.inner-footer { padding-top: 0; }
 @media (max-width: 1000px) {
   .home-footer-hero { grid-template-columns: 1fr; gap: 26px; min-height: 0; }
   .home-footer-title h2 { max-width: 9ch; font-size: clamp(4rem, 9vw, 6.5rem); }
-  .home-footer-intro > p { max-width: 48ch; }
   .home-footer-lower { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .home-footer-brand .brand { width: min(72%, 760px); }
+  .home-footer-meta { right: clamp(20px, 3vw, 32px); }
   .home-footer-form { grid-column: 1 / -1; }
 }
 @media (max-width: 620px) {
   .home-footer { padding-block: 25px 15px; }
   .home-footer-shell { width: calc(100% - 20px); border-radius: 22px; }
-  .home-footer-hero { padding: 42px 24px 48px; background-position: 60% center; }
+  .home-footer-hero { padding: 42px 24px 48px; }
   .home-footer-title h2 { font-size: clamp(3.6rem, 16vw, 5.3rem); }
-  .home-footer-intro > p { font-size: 1.05rem; }
   .home-footer-lower { grid-template-columns: 1fr; gap: 38px; padding: 38px 24px 48px; }
   .home-footer-links { gap: 16px; }
-  .home-footer-brand { grid-template-columns: 1fr; justify-items: start; gap: 20px; padding: 30px 24px; }
+  .home-footer-brand { min-height: 0; padding: 30px 20px 94px; }
   .home-footer-brand .brand { width: min(100%, 520px); }
-  .home-footer-meta { justify-items: start; text-align: left; }
+  .home-footer-meta { top: auto; right: 18px; bottom: 16px; transform: none; }
   .footer-top-button { width: 58px; }
 }
