@@ -2,9 +2,6 @@ const teamCarousel = document.querySelector(".team-carousel");
 
 if (teamCarousel) {
   const cards = [...teamCarousel.querySelectorAll(".team-portrait")];
-  const previous = teamCarousel.querySelector("[data-team-previous]");
-  const next = teamCarousel.querySelector("[data-team-next]");
-  const playback = teamCarousel.querySelector("[data-team-playback]");
   const status = teamCarousel.querySelector("[data-team-status]");
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   let activeIndex = 1;
@@ -14,45 +11,33 @@ if (teamCarousel) {
   let inView = true;
   let timer;
 
-  function render() {
+  function render(announce = false) {
     cards.forEach((card, index) => {
       const relativePosition = (index - activeIndex + cards.length) % cards.length;
       const position = relativePosition === 0 ? "center" : relativePosition === 1 ? "right" : "left";
       card.dataset.position = position;
       card.classList.toggle("is-active", position === "center");
     });
-    status.textContent = `Retrato referencial ${activeIndex + 1} de ${cards.length}`;
+    if (announce) status.textContent = `Retrato referencial ${activeIndex + 1} de ${cards.length}`;
   }
 
   function syncTimer() {
     clearInterval(timer);
     if (!manualPaused && !motionPreference.matches && inView && !hovered && !focused && !document.hidden) {
-      timer = setInterval(() => move(1), 5200);
+      timer = setInterval(() => move(1), 3200);
     }
   }
 
-  function move(direction) {
+  function move(direction, announce = false) {
     activeIndex = (activeIndex + direction + cards.length) % cards.length;
-    render();
+    render(announce);
   }
 
   function setPaused(paused) {
     manualPaused = paused;
-    playback.setAttribute("aria-pressed", String(paused));
-    playback.setAttribute("aria-label", paused ? "Reanudar carrusel" : "Pausar carrusel");
-    playback.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
+    status.textContent = paused ? "Carrusel pausado. Presiona la barra espaciadora para reanudar." : "Carrusel reanudado.";
     syncTimer();
   }
-
-  previous.addEventListener("click", () => {
-    setPaused(true);
-    move(-1);
-  });
-  next.addEventListener("click", () => {
-    setPaused(true);
-    move(1);
-  });
-  playback.addEventListener("click", () => setPaused(!manualPaused));
 
   teamCarousel.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "mouse") return;
@@ -74,17 +59,21 @@ if (teamCarousel) {
     syncTimer();
   });
   teamCarousel.addEventListener("keydown", (event) => {
-    if (event.target.closest("button")) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      setPaused(true);
-      move(event.key === "ArrowLeft" ? -1 : 1);
+      manualPaused = true;
+      move(event.key === "ArrowLeft" ? -1 : 1, true);
+      syncTimer();
+      return;
+    }
+    if (event.key === " ") {
+      event.preventDefault();
+      setPaused(!manualPaused);
     }
   });
   document.addEventListener("visibilitychange", syncTimer);
   motionPreference.addEventListener("change", () => {
-    if (motionPreference.matches) setPaused(true);
-    playback.hidden = motionPreference.matches;
+    manualPaused = motionPreference.matches;
     syncTimer();
   });
 
@@ -96,7 +85,6 @@ if (teamCarousel) {
     observer.observe(teamCarousel);
   }
 
-  playback.hidden = motionPreference.matches;
   render();
-  setPaused(manualPaused);
+  syncTimer();
 }
