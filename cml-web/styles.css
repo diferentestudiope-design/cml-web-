@@ -1071,15 +1071,24 @@ footer.inner-footer { padding-top: 0; }
 }
 
 .home-footer {
-  padding: clamp(28px, 5.5vw, 82px) 0 48px;
-  background: #f36f21;
+  padding: clamp(28px, 5.5vw, 82px) 0 0;
+  background: transparent;
   color: var(--paper);
+}
+.home-footer::after {
+  content: "";
+  display: block;
+  width: calc(100% - 16px);
+  height: 48px;
+  margin-inline: auto;
+  border-radius: 0 0 clamp(22px, 3vw, 38px) clamp(22px, 3vw, 38px);
+  background: #f36f21;
 }
 .home-footer-shell {
   width: calc(100% - 16px);
   margin-inline: auto;
   overflow: hidden;
-  border-radius: clamp(22px, 3vw, 38px);
+  border-radius: clamp(22px, 3vw, 38px) clamp(22px, 3vw, 38px) 0 0;
   background: #0b3550;
   box-shadow: 0 22px 65px #14282b18;
 }
@@ -1214,8 +1223,9 @@ footer.inner-footer { padding-top: 0; }
   .home-footer-form { grid-column: 1 / -1; }
 }
 @media (max-width: 620px) {
-  .home-footer { padding-block: 25px 32px; }
-  .home-footer-shell { width: calc(100% - 20px); border-radius: 22px; }
+  .home-footer { padding-block: 25px 0; }
+  .home-footer::after { width: calc(100% - 20px); height: 32px; border-radius: 0 0 22px 22px; }
+  .home-footer-shell { width: calc(100% - 20px); border-radius: 22px 22px 0 0; }
   .home-footer-hero { padding: 42px 24px 48px; }
   .home-footer-title h2 { font-size: clamp(3.6rem, 16vw, 5.3rem); }
   .home-footer-lower { grid-template-columns: 1fr; gap: 38px; padding: 38px 24px 48px; }
