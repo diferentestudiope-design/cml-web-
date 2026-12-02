@@ -1336,14 +1336,14 @@ footer.inner-footer { padding-top: 0; }
 .about-faq .wrap { width: min(84%, 1880px); }
 .about-faq-grid {
   display: grid;
-  grid-template-columns: minmax(240px, .78fr) minmax(0, 1.7fr);
+  grid-template-columns: minmax(240px, .8fr) minmax(0, 1.7fr);
   align-items: start;
-  gap: clamp(36px, 6vw, 94px);
+  gap: clamp(36px, 3vw, 67px);
 }
 .about-faq-label {
   display: inline-flex;
   align-items: center;
-  margin-bottom: clamp(24px, 2vw, 44px);
+  margin-bottom: clamp(24px, 1.8vw, 40px);
   padding: 5px clamp(16px, 1.1vw, 24px);
   border: 1px solid #d8d9d4;
   border-radius: 999px;
@@ -1384,10 +1384,10 @@ footer.inner-footer { padding-top: 0; }
 }
 .about-faq-item summary {
   display: grid;
-  grid-template-columns: 3.2rem minmax(0, 1fr) clamp(44px, 2.7vw, 60px);
+  grid-template-columns: clamp(1.5rem, 2vw, 2.8rem) minmax(0, 1fr) clamp(44px, 2.7vw, 60px);
   align-items: center;
-  gap: clamp(10px, .8vw, 18px);
-  min-height: clamp(88px, 6.25vw, 140px);
+  gap: clamp(6px, .35vw, 8px);
+  min-height: clamp(80px, 6.25vw, 140px);
   padding: 16px clamp(18px, 2.7vw, 60px);
   cursor: pointer;
   list-style: none;
