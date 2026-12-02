@@ -1676,12 +1676,15 @@ footer.inner-footer { padding-top: 0; }
 }
 
 @media (min-width: 900px) {
-  .about-faq.section { min-height: 0; }
+  .about-faq.section { min-height: 0; padding-bottom: clamp(18px, 2vw, 24px); }
+}
+@media (max-width: 899px) {
+  .about-faq.section { padding-bottom: 28px; }
 }
 
 /* Footer exclusivo de la página Nosotros */
 .nosotros-footer.section {
-  padding: clamp(26px, 4vw, 58px) 0 clamp(12px, 2vw, 24px);
+  padding: 0 0 clamp(12px, 2vw, 24px);
   background: transparent;
   color: var(--paper);
   font-family: Manrope, Inter, var(--sans);
@@ -1815,7 +1818,7 @@ footer.inner-footer { padding-top: 0; }
   .nosotros-footer-bottom { margin-top: 68px; }
 }
 @media (max-width: 650px) {
-  .nosotros-footer.section { padding: 20px 0 12px; }
+  .nosotros-footer.section { padding: 0 0 12px; }
   .nosotros-footer-shell { width: calc(100% - 16px); border-radius: 24px; background-size: 105% auto; background-position: 46% 70%; }
   .nosotros-footer-glow {
     background:
