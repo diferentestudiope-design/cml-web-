@@ -322,7 +322,9 @@
   display: flex;
   width: 100%;
   aspect-ratio: 1;
+  align-items: flex-start;
   justify-content: center;
+  padding-top: 10%;
   border-radius: 50%;
   background: #f3f3f3;
   color: #080808;
@@ -342,16 +344,26 @@
   gap: 8px;
   border-radius: 50%;
   background: var(--lime);
-  color: #080808;
+  color: var(--ink);
 }
-.awards-count-disc strong {
+.awards-count-disc .awards-count-number {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .035em;
   font-size: clamp(7rem, 9vw, 11rem);
   font-weight: 700;
   line-height: .9;
   letter-spacing: -.07em;
   font-variant-numeric: tabular-nums;
 }
-.awards-count-disc span { font-size: clamp(1.2rem, 1.55vw, 1.7rem); line-height: 1.25; }
+.awards-count-plus {
+  margin-top: .16em;
+  color: var(--hero-accent);
+  font-size: .42em;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.awards-count-disc > span { font-size: clamp(1.2rem, 1.55vw, 1.7rem); line-height: 1.25; }
 .awards-timeline-list { border-top: 1px solid #d6d6d3; }
 .awards-timeline-row {
   display: grid;
