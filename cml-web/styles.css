@@ -1409,6 +1409,8 @@ footer.inner-footer { padding-top: 0; }
   letter-spacing: -.025em;
   line-height: 1.25;
 }
+.about-faq-item .faq-question,
+.about-faq-item .faq-number { font-weight: 700; }
 .about-faq-item[open] > summary { padding-top: 28px; padding-bottom: 10px; }
 .about-faq-item summary::-webkit-details-marker { display: none; }
 .faq-number { font-size: .9em; font-variant-numeric: tabular-nums; }
@@ -1452,7 +1454,9 @@ footer.inner-footer { padding-top: 0; }
   margin: 0 clamp(20px, 1.8vw, 28px) 0 clamp(56px, 4vw, 72px);
   overflow: hidden;
   color: #666;
+  font-family: Manrope, Inter, var(--sans);
   font-size: clamp(.95rem, 1vw, 1.05rem);
+  font-weight: 400;
   line-height: 1.7;
 }
 .about-faq-item[open] .faq-answer {
