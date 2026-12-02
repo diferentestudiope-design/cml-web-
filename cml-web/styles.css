@@ -1675,6 +1675,10 @@ footer.inner-footer { padding-top: 0; }
   .home-footer .footer-top-button svg { width: 18px; height: 18px; }
 }
 
+@media (min-width: 900px) {
+  .about-faq.section { min-height: 0; }
+}
+
 /* Footer exclusivo de la página Nosotros */
 .nosotros-footer.section {
   padding: clamp(26px, 4vw, 58px) 0 clamp(12px, 2vw, 24px);
