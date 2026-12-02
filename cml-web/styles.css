@@ -1371,13 +1371,13 @@ footer.inner-footer { padding-top: 0; }
   line-height: 1.1;
 }
 .about-faq-cta {
-  min-height: clamp(52px, 3.56vw, 66px);
-  margin-top: 48px;
+  min-height: clamp(54px, 3.8vw, 68px);
+  margin-top: 40px;
   padding-inline: clamp(20px, 1.92vw, 32px);
   gap: clamp(22px, 2.55vw, 42px);
   background: var(--hero-accent);
   color: #fff;
-  font-size: clamp(.9rem, 1.06vw, 1.1rem);
+  font-size: clamp(1rem, 1.1vw, 1.15rem);
 }
 .about-faq-cta:hover { background: #9e3d11; }
 .about-faq-cta span { font-size: 1.2rem; }
