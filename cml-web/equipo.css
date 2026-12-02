@@ -123,7 +123,7 @@
   min-width: 0;
   overflow: hidden;
   border: 0;
-  border-radius: clamp(24px, 3vw, 40px);
+  border-radius: clamp(36px, 4vw, 52px);
   background: #fff;
   box-shadow: 0 16px 44px #14282b0a;
   transition: background-color .45s ease, border-radius .45s ease, box-shadow .4s ease, translate .4s cubic-bezier(.2,.72,.2,1);
@@ -151,7 +151,7 @@
   top: 4%;
   left: 5%;
   display: grid;
-  width: clamp(66px, 11vw, 84px);
+  width: clamp(72px, 14vw, 110px);
   aspect-ratio: 1;
   padding: 0;
   place-items: center;
@@ -239,7 +239,7 @@
   left: 40%;
   width: auto;
   height: auto;
-  border-radius: clamp(22px, 3.5vw, 34px);
+  border-radius: clamp(28px, 4vw, 44px);
 }
 .team-page-card.is-expanded .team-page-photo img { filter: grayscale(0); }
 .team-page-card.is-expanded .team-page-toggle-mark i + i { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
