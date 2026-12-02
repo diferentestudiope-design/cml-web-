@@ -1423,7 +1423,8 @@ footer.inner-footer { padding-top: 0; }
 .faq-answer { padding: 0 clamp(20px, 3.6vw, 56px) 24px clamp(54px, 5vw, 88px); color: var(--muted); }
 .faq-answer p { max-width: 66ch; font-size: clamp(.95rem, 1.05vw, 1.08rem); line-height: 1.65; }
 @media (min-width: 1600px) {
-  .about-faq.section { padding-block: 96px; }
+  .about-team.section { padding-bottom: 48px; }
+  .about-faq.section { padding-block: 48px 96px; }
   .about-faq .wrap { width: min(84%, 1880px); }
   .about-faq-grid { gap: clamp(36px, 2vw, 48px); }
   .about-faq-label {
