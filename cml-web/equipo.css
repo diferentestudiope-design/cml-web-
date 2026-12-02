@@ -72,7 +72,7 @@
   font-family: Manrope, Inter, var(--sans);
   padding-block: clamp(88px, 10vw, 152px);
 }
-.team-page .wrap { width: min(84vw, 1880px); }
+.team-page .wrap { width: min(92vw, 2050px); }
 .team-page-heading {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(270px, .65fr);
