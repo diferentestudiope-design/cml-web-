@@ -607,23 +607,27 @@ footer.inner-footer { padding-top: 0; }
 .about-team-carousel .team-portrait:focus-within .team-portrait-photo img { filter: grayscale(0); transform: scale(1.08); }
 .about-team-carousel .team-portrait:focus-visible { outline: 3px solid var(--hero-accent); outline-offset: 5px; }
 .about-team-controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: flex;
   align-items: center;
-  gap: 16px;
-  width: min(100%, 1040px);
+  justify-content: center;
+  gap: clamp(16px, 2.7vw, 36px);
+  width: 100%;
   margin: 36px auto 0;
 }
 .about-team-controls .pill {
-  min-width: 230px;
+  width: clamp(190px, 20vw, 260px);
+  min-width: 0;
+  flex: 0 0 auto;
   justify-content: center;
+  gap: 0;
+  text-align: center;
   border-color: var(--ink);
   background: transparent;
   color: var(--ink);
 }
-.about-team-history { justify-self: start; }
+.about-team-history { justify-self: auto; }
 .about-team-controls .about-team-contact {
-  justify-self: end;
+  justify-self: auto;
   border-color: var(--hero-accent);
   background: var(--hero-accent);
   color: #fff;
