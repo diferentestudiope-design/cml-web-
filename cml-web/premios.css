@@ -2,8 +2,8 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 110vh;
+  min-height: max(110svh, 900px);
   align-items: end;
   overflow: hidden;
   background: #14282b;
@@ -82,14 +82,22 @@
 .awards-header .brand { grid-column: 1; grid-row: 1; }
 .awards-header .header-contact { grid-column: 2; grid-row: 1; }
 .awards-header .menu { grid-column: 3; grid-row: 1; }
-.awards-header .header-cta { display: none; }
+.awards-header .header-cta {
+  display: inline-flex;
+  min-height: clamp(58px, 4.8vw, 96px);
+  padding-inline: clamp(22px, 2.8vw, 52px);
+  background: var(--lime);
+  color: var(--ink);
+  font-size: clamp(.95rem, 1vw, 1.35rem);
+}
 .awards-header .header-phone {
   display: grid;
-  width: clamp(58px, 5vw, 104px);
+  width: clamp(58px, 4.8vw, 104px);
   border: 0;
   background: #fff;
   color: #111;
 }
+.awards-header-phone-number { color: #fff; font-size: clamp(.9rem, 1vw, 1.2rem); font-weight: 650; white-space: nowrap; }
 .awards-header .menu {
   display: grid;
   width: clamp(58px, 4.4vw, 82px);
@@ -128,6 +136,39 @@
 .awards-header.is-past-hero .header-phone { background: var(--lime); }
 .awards-header.is-past-hero .menu { background: #fff; }
 .awards-header:has(.menu[aria-expanded="true"])::after { display: none; }
+@media (min-width: 1280px) {
+  .awards-header nav {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 2;
+    inset: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(13px, 1.45vw, 30px);
+    padding: clamp(11px, .75vw, 17px) clamp(18px, 1.6vw, 38px);
+    border-radius: 999px;
+    background: #ffffff26;
+    backdrop-filter: blur(12px);
+    font-family: Manrope, Inter, var(--sans);
+    font-size: clamp(.85rem, .77vw, 1.1rem);
+    font-weight: 600;
+  }
+  .awards-header .header-contact { grid-column: 3; }
+  .awards-header .menu { display: none; }
+  .awards-header nav .projects-menu > a {
+    position: relative;
+    top: 10px;
+    width: 220px;
+    margin-top: 0;
+  }
+}
+@media (max-width: 1279px) {
+  .awards-header .header-cta,
+  .awards-header-phone-number { display: none; }
+}
 .awards-highlights { background: var(--paper); color: var(--ink); }
 .awards-section-heading,
 .awards-history-heading {
