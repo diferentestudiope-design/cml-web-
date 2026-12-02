@@ -137,12 +137,25 @@ if (projectCollage) {
 }
 
 if (cover) {
+  function measureHeaderHeight() {
+    const wasCompact = header.classList.contains("is-past-hero");
+    header.classList.remove("is-past-hero");
+    const height = header.offsetHeight;
+    if (wasCompact) header.classList.add("is-past-hero");
+    return height;
+  }
+
+  let headerHeight = measureHeaderHeight();
+
   function updateHeader() {
-    header.classList.toggle("is-past-hero", cover.getBoundingClientRect().bottom <= header.offsetHeight);
+    header.classList.toggle("is-past-hero", cover.getBoundingClientRect().bottom <= headerHeight);
   }
 
   window.addEventListener("scroll", updateHeader, { passive: true });
-  window.addEventListener("resize", updateHeader);
+  window.addEventListener("resize", () => {
+    headerHeight = measureHeaderHeight();
+    updateHeader();
+  });
   updateHeader();
 }
 
@@ -189,11 +202,17 @@ deliveredMenu.addEventListener("toggle", loadDeliveredMenu);
 
 function closeMenu() {
   menu.setAttribute("aria-expanded", "false");
+  menu.setAttribute("aria-label", "Abrir menú");
+  document.body.classList.remove("menu-open");
   for (const dropdown of projectMenus) dropdown.open = false;
 }
 menu.addEventListener("click", () => {
   if (menu.getAttribute("aria-expanded") === "true") closeMenu();
-  else menu.setAttribute("aria-expanded", "true");
+  else {
+    menu.setAttribute("aria-expanded", "true");
+    menu.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("menu-open");
+  }
 });
 nav.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMenu();
