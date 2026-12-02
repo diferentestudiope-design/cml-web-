@@ -347,12 +347,23 @@
   color: #080808;
 }
 .awards-count-disc .awards-count-number {
-  display: block;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0;
   font-size: clamp(7rem, 9vw, 11rem);
   font-weight: 700;
   line-height: .9;
   letter-spacing: -.07em;
   font-variant-numeric: tabular-nums;
+}
+.awards-count-plus {
+  position: relative;
+  top: -.12em;
+  margin-right: -.22em;
+  color: currentColor;
+  font-size: .3em;
+  line-height: 1;
+  letter-spacing: -.03em;
 }
 .awards-count-disc > span { font-size: clamp(1.2rem, 1.55vw, 1.7rem); line-height: 1.25; }
 .awards-timeline-list { border-top: 1px solid #d6d6d3; }
