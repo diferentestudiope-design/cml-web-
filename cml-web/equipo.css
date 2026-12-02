@@ -72,7 +72,7 @@
   font-family: Manrope, Inter, var(--sans);
   padding-block: clamp(56px, 6.8vw, 104px);
 }
-.team-page .wrap { width: min(92vw, 1900px); max-width: 100%; }
+.team-page .wrap { width: min(92vw, 1360px); max-width: 100%; }
 .team-page-grid {
   display: grid;
   align-items: start;
@@ -145,8 +145,7 @@
   top: 4%;
   left: 5%;
   display: grid;
-  width: clamp(52px, 10vw, 80px);
-  width: clamp(52px, 13.7cqw, 80px);
+  width: clamp(42px, 15.5cqw, 66px);
   aspect-ratio: 1;
   padding: 0;
   place-items: center;
