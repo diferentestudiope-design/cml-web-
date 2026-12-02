@@ -1336,9 +1336,9 @@ footer.inner-footer { padding-top: 0; }
 .about-faq .wrap { width: min(94%, 1060px); }
 .about-faq-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
   align-items: start;
-  gap: clamp(32px, 3vw, 48px);
+  gap: clamp(20px, 2vw, 32px);
 }
 .about-faq-label {
   display: inline-flex;
