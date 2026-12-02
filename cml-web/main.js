@@ -27,7 +27,7 @@ if (interest) {
 
 const header = document.querySelector(".header");
 const hero = document.querySelector(".hero");
-const cover = hero || document.querySelector(".about-cover");
+const cover = hero || document.querySelector(".about-cover, .awards-cover");
 
 const introTitle = document.querySelector("#proyecto-titulo");
 if (introTitle) {
