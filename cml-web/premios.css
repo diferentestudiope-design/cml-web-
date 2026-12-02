@@ -2,8 +2,7 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 110vh;
-  min-height: max(110svh, 900px);
+  min-height: 500px;
   align-items: end;
   overflow: hidden;
   background: #14282b;
@@ -333,8 +332,13 @@
   .awards-section-heading,
   .awards-history-heading { grid-template-columns: minmax(0, 1fr) minmax(190px, .6fr); }
 }
+@media (max-width: 991px) {
+  .awards-cover { min-height: 430px; }
+}
+@media (max-width: 767px) {
+  .awards-cover { min-height: 350px; }
+}
 @media (max-width: 650px) {
-  .awards-cover { min-height: 100vh; min-height: 100svh; }
   .awards-cover-image { object-position: 56% center; }
   .awards-cover-shape { clip-path: polygon(56% 0, 91% 0, 56% 100%, 21% 100%); opacity: .38; }
   .awards-cover-content { --awards-copy-gutter: 24px; margin-inline: 24px; padding-bottom: 54px; }
