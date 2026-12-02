@@ -324,12 +324,12 @@
   aspect-ratio: 1;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 10%;
+  padding-top: 34%;
   border-radius: 50%;
   background: #f3f3f3;
   color: #080808;
 }
-.awards-medal-icon { width: 29%; height: auto; }
+.awards-medal-icon { width: 34%; height: auto; }
 .awards-count-disc {
   position: absolute;
   z-index: 1;
@@ -349,7 +349,7 @@
 .awards-count-disc .awards-count-number {
   display: inline-flex;
   align-items: flex-start;
-  gap: .035em;
+  gap: 0;
   font-size: clamp(7rem, 9vw, 11rem);
   font-weight: 700;
   line-height: .9;
@@ -357,9 +357,11 @@
   font-variant-numeric: tabular-nums;
 }
 .awards-count-plus {
-  margin-top: .16em;
+  position: relative;
+  top: -.04em;
+  margin-right: -.12em;
   color: var(--hero-accent);
-  font-size: .42em;
+  font-size: .36em;
   line-height: 1;
   letter-spacing: -.04em;
 }
