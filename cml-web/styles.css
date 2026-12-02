@@ -1333,12 +1333,12 @@ footer.inner-footer { padding-top: 0; }
   font-family: Manrope, Inter, var(--sans);
 }
 .about-faq.section { padding-block: clamp(56px, 6vw, 88px); }
-.about-faq .wrap { width: min(94%, 1060px); }
+.about-faq .wrap { width: min(84%, 1060px); }
 .about-faq-grid {
   display: grid;
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   align-items: start;
-  gap: clamp(20px, 2vw, 32px);
+  gap: clamp(20px, 2vw, 24px);
 }
 .about-faq-label {
   display: inline-flex;
@@ -1353,7 +1353,7 @@ footer.inner-footer { padding-top: 0; }
 }
 .about-faq-intro h2 {
   max-width: none;
-  font-size: clamp(2.55rem, 3vw, 3.25rem);
+  font-size: clamp(2.55rem, 3vw, 3rem);
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -.03em;
@@ -1473,7 +1473,10 @@ footer.inner-footer { padding-top: 0; }
     min-height: 100svh;
     padding-block: 48px;
   }
-  .about-faq .wrap { width: min(94%, 1060px); }
+  .about-faq .wrap { width: min(84%, 1060px); }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .about-faq-intro h2 { font-size: clamp(2rem, 3.8vw, 2.55rem); }
 }
 @media (min-width: 1600px) {
   .about-team.section { padding-bottom: 16px; }
