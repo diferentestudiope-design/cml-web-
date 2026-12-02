@@ -1333,7 +1333,7 @@ footer.inner-footer { padding-top: 0; }
   font-family: Manrope, Inter, var(--sans);
 }
 .about-faq.section { padding-block: clamp(56px, 6vw, 88px); }
-.about-faq .wrap { width: min(90%, 1000px); }
+.about-faq .wrap { width: min(94%, 1060px); }
 .about-faq-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1395,16 +1395,16 @@ footer.inner-footer { padding-top: 0; }
 }
 .about-faq-item summary {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) 28px;
+  grid-template-columns: 24px minmax(0, 1fr) 30px;
   align-items: center;
   gap: clamp(8px, .75vw, 12px);
-  min-height: clamp(60px, 4.4vw, 70px);
+  min-height: clamp(68px, 4.6vw, 78px);
   padding: 12px clamp(18px, 1.8vw, 28px);
   transition: padding .3s ease;
   cursor: pointer;
   list-style: none;
   font-family: Manrope, Inter, var(--sans);
-  font-size: clamp(1rem, 1.08vw, 1.125rem);
+  font-size: clamp(1.125rem, 1.2vw, 1.25rem);
   font-weight: 600;
   letter-spacing: -.025em;
   line-height: 1.25;
@@ -1417,7 +1417,7 @@ footer.inner-footer { padding-top: 0; }
 .faq-toggle {
   position: relative;
   display: grid;
-  width: 28px;
+  width: 30px;
   aspect-ratio: 1;
   place-items: center;
   border: 1.5px solid currentColor;
@@ -1427,7 +1427,7 @@ footer.inner-footer { padding-top: 0; }
 .faq-toggle::before,
 .faq-toggle::after {
   position: absolute;
-  width: 11px;
+  width: 12px;
   height: 1.5px;
   border-radius: 2px;
   background: currentColor;
@@ -1455,7 +1455,7 @@ footer.inner-footer { padding-top: 0; }
   overflow: hidden;
   color: #666;
   font-family: Manrope, Inter, var(--sans);
-  font-size: clamp(.95rem, 1vw, 1.05rem);
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
   font-weight: 400;
   line-height: 1.7;
 }
@@ -1473,7 +1473,7 @@ footer.inner-footer { padding-top: 0; }
     min-height: 100svh;
     padding-block: 48px;
   }
-  .about-faq .wrap { width: min(90%, 1000px); }
+  .about-faq .wrap { width: min(94%, 1060px); }
 }
 @media (min-width: 1600px) {
   .about-team.section { padding-bottom: 16px; }
