@@ -8,8 +8,9 @@
   <title>Equipo | Constructora Moreno Linch</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@1,700&display=swap">
   <link rel="stylesheet" href="./styles.css?v=equipo-page-1">
-  <link rel="stylesheet" href="./equipo.css?v=equipo-page-1">
+  <link rel="stylesheet" href="./equipo.css?v=team-card-interaction-2">
   <script src="./main.js?v=equipo-page-1" defer></script>
+  <script src="./equipo.js?v=team-card-toggle-1" defer></script>
 </head>
 <body>
   <a href="#contenido" class="skip">Saltar al contenido</a>
@@ -54,35 +55,35 @@
         </header>
 
         <div class="team-page-grid" aria-label="Áreas que trabajan en nuestros proyectos">
-          <article class="team-page-card" data-reveal>
-            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-01.jpg" width="152" height="202" alt="Retrato referencial de una profesional de arquitectura" loading="lazy" decoding="async"><span class="team-page-number">01</span><span class="team-page-image-note">Imagen referencial</span></figure>
-            <div class="team-page-copy"><h3>Arquitectura y diseño</h3><p>Ideas y espacios pensados para responder a cada proyecto.</p></div>
-            <span class="team-page-arrow" aria-hidden="true">↗</span>
+          <article class="team-page-card" data-reveal><button class="team-page-toggle" type="button" aria-expanded="false" aria-controls="team-detail-01" aria-label="Mostrar detalles de Arquitectura y diseño"><span class="team-page-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
+            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-01.jpg" width="152" height="202" alt="Retrato referencial de una profesional de arquitectura" loading="lazy" decoding="async"></figure>
+            <div class="team-page-copy" aria-hidden="true" id="team-detail-01"><h3>Arquitectura y diseño</h3><p>Ideas y espacios pensados para responder a cada proyecto.</p></div>
+
           </article>
-          <article class="team-page-card" data-reveal>
-            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-02.jpg" width="161" height="214" alt="Retrato referencial de una profesional trabajando en un estudio" loading="lazy" decoding="async"><span class="team-page-number">02</span><span class="team-page-image-note">Imagen referencial</span></figure>
-            <div class="team-page-copy"><h3>Ingeniería y planificación</h3><p>Coordinación técnica para llevar cada propuesta a la realidad.</p></div>
-            <span class="team-page-arrow" aria-hidden="true">↗</span>
+          <article class="team-page-card" data-reveal><button class="team-page-toggle" type="button" aria-expanded="false" aria-controls="team-detail-02" aria-label="Mostrar detalles de Ingeniería y planificación"><span class="team-page-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
+            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-02.jpg" width="161" height="214" alt="Retrato referencial de una profesional trabajando en un estudio" loading="lazy" decoding="async"></figure>
+            <div class="team-page-copy" aria-hidden="true" id="team-detail-02"><h3>Ingeniería y planificación</h3><p>Coordinación técnica para llevar cada propuesta a la realidad.</p></div>
+
           </article>
-          <article class="team-page-card" data-reveal>
-            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-03.jpg" width="177" height="236" alt="Retrato referencial de un profesional de construcción" loading="lazy" decoding="async"><span class="team-page-number">03</span><span class="team-page-image-note">Imagen referencial</span></figure>
-            <div class="team-page-copy"><h3>Gestión de proyectos</h3><p>Seguimiento y coordinación para avanzar con claridad en cada etapa.</p></div>
-            <span class="team-page-arrow" aria-hidden="true">↗</span>
+          <article class="team-page-card" data-reveal><button class="team-page-toggle" type="button" aria-expanded="false" aria-controls="team-detail-03" aria-label="Mostrar detalles de Gestión de proyectos"><span class="team-page-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
+            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-03.jpg" width="177" height="236" alt="Retrato referencial de un profesional de construcción" loading="lazy" decoding="async"></figure>
+            <div class="team-page-copy" aria-hidden="true" id="team-detail-03"><h3>Gestión de proyectos</h3><p>Seguimiento y coordinación para avanzar con claridad en cada etapa.</p></div>
+
           </article>
-          <article class="team-page-card" data-reveal>
-            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-03.jpg" width="177" height="236" alt="Retrato referencial de un profesional de construcción" loading="lazy" decoding="async"><span class="team-page-number">04</span><span class="team-page-image-note">Imagen referencial</span></figure>
-            <div class="team-page-copy"><h3>Construcción y supervisión</h3><p>Trabajo en obra orientado a materializar cada diseño.</p></div>
-            <span class="team-page-arrow" aria-hidden="true">↗</span>
+          <article class="team-page-card" data-reveal><button class="team-page-toggle" type="button" aria-expanded="false" aria-controls="team-detail-04" aria-label="Mostrar detalles de Construcción y supervisión"><span class="team-page-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
+            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-03.jpg" width="177" height="236" alt="Retrato referencial de un profesional de construcción" loading="lazy" decoding="async"></figure>
+            <div class="team-page-copy" aria-hidden="true" id="team-detail-04"><h3>Construcción y supervisión</h3><p>Trabajo en obra orientado a materializar cada diseño.</p></div>
+
           </article>
-          <article class="team-page-card" data-reveal>
-            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-01.jpg" width="152" height="202" alt="Retrato referencial de una profesional de arquitectura" loading="lazy" decoding="async"><span class="team-page-number">05</span><span class="team-page-image-note">Imagen referencial</span></figure>
-            <div class="team-page-copy"><h3>Calidad y seguridad</h3><p>Cuidado y atención en los procesos que dan forma a cada obra.</p></div>
-            <span class="team-page-arrow" aria-hidden="true">↗</span>
+          <article class="team-page-card" data-reveal><button class="team-page-toggle" type="button" aria-expanded="false" aria-controls="team-detail-05" aria-label="Mostrar detalles de Calidad y seguridad"><span class="team-page-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
+            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-01.jpg" width="152" height="202" alt="Retrato referencial de una profesional de arquitectura" loading="lazy" decoding="async"></figure>
+            <div class="team-page-copy" aria-hidden="true" id="team-detail-05"><h3>Calidad y seguridad</h3><p>Cuidado y atención en los procesos que dan forma a cada obra.</p></div>
+
           </article>
-          <article class="team-page-card" data-reveal>
-            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-02.jpg" width="161" height="214" alt="Retrato referencial de una profesional trabajando en un estudio" loading="lazy" decoding="async"><span class="team-page-number">06</span><span class="team-page-image-note">Imagen referencial</span></figure>
-            <div class="team-page-copy"><h3>Atención al cliente</h3><p>Acompañamiento y orientación antes, durante y después de cada proyecto.</p></div>
-            <span class="team-page-arrow" aria-hidden="true">↗</span>
+          <article class="team-page-card" data-reveal><button class="team-page-toggle" type="button" aria-expanded="false" aria-controls="team-detail-06" aria-label="Mostrar detalles de Atención al cliente"><span class="team-page-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
+            <figure class="team-page-photo"><img src="./assets/equipo-referencial/retrato-02.jpg" width="161" height="214" alt="Retrato referencial de una profesional trabajando en un estudio" loading="lazy" decoding="async"></figure>
+            <div class="team-page-copy" aria-hidden="true" id="team-detail-06"><h3>Atención al cliente</h3><p>Acompañamiento y orientación antes, durante y después de cada proyecto.</p></div>
+
           </article>
         </div>
         <p class="team-page-disclaimer">Las fotografías son referenciales y no identifican a integrantes específicos de Moreno Linch.</p>
