@@ -91,6 +91,7 @@
   border-radius: clamp(20px, 2vw, 32px);
   background: #f4f4f3;
   color: #080909;
+  scroll-margin-top: calc(var(--header-height) + 20px);
   transition: box-shadow .3s ease, transform .35s cubic-bezier(.2,.7,.2,1);
 }
 
