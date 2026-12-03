@@ -327,31 +327,42 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   });
 }
 
+const contactForm = document.querySelector("#contact-form");
 const contactStatus = document.querySelector("#contact-status");
+const contactMode = document.querySelector("#contact-mode");
+const contactSubmit = document.querySelector("#contact-submit");
+const contactSubmitLabel = contactSubmit?.querySelector("[data-contact-submit-label]");
 if (contactStatus && contactEmail) {
-  document.querySelector("#contact-mode").textContent = "Abre tu aplicación de correo para revisar y enviar la consulta.";
-  document.querySelector("#contact-submit").textContent = "Abrir correo ↗";
+  if (contactMode) contactMode.textContent = "Abre tu aplicación de correo para revisar y enviar la consulta.";
+  if (contactSubmitLabel) contactSubmitLabel.textContent = "Abrir correo";
+  else if (contactSubmit) contactSubmit.textContent = "Abrir correo ↗";
 }
-document.querySelector("#contact-form")?.addEventListener("submit", (event) => {
+contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
-  const fields = new FormData(event.currentTarget);
-  const name = fields.get("nombre").trim();
+  const form = event.currentTarget;
+  const fields = new FormData(form);
+  const name = String(fields.get("nombre") || "").trim();
   if (!name) {
     document.querySelector("#nombre").focus();
-    contactStatus.textContent = "Escribe tu nombre para preparar la consulta.";
+    if (contactStatus) contactStatus.textContent = "Escribe tu nombre para preparar la consulta.";
     return;
   }
+  const context = form.dataset.mailContext || "Torres del Mall";
+  const subject = form.dataset.mailSubject || "Consulta · Torres del Mall";
+  const phone = String(fields.get("telefono") || "").trim();
+  const interestLabel = interest?.selectedOptions?.[0]?.text || "Consulta general";
   const body = [
-    "Consulta para Torres del Mall",
+    "Consulta para " + context,
     "Nombre: " + name,
-    "Correo: " + fields.get("correo"),
-    "Interés: " + interest.selectedOptions[0].text,
+    "Correo: " + String(fields.get("correo") || ""),
+    ...(phone ? ["Teléfono: " + phone] : []),
+    "Interés: " + interestLabel,
     "",
-    fields.get("mensaje").trim(),
+    String(fields.get("mensaje") || "").trim(),
   ].join("\n");
   if (contactEmail) {
-    location.href = `mailto:${contactEmail}?subject=${encodeURIComponent("Consulta · Torres del Mall")}&body=${encodeURIComponent(body)}`;
-    contactStatus.textContent = "Revisa la consulta en tu aplicación de correo.";
+    location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (contactStatus) contactStatus.textContent = "Revisa la consulta en tu aplicación de correo.";
     return;
   }
   const url = URL.createObjectURL(new Blob([body], { type: "text/plain;charset=utf-8" }));
@@ -362,5 +373,5 @@ document.querySelector("#contact-form")?.addEventListener("submit", (event) => {
   download.click();
   download.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  contactStatus.textContent = "Consulta preparada para descargar.";
+  if (contactStatus) contactStatus.textContent = "Consulta preparada para descargar.";
 });
