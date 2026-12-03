@@ -79,6 +79,14 @@ em { font-family: var(--serif); font-weight: 400; }
   .delivered-menu-group > summary { padding: 9px 14px; }
   .delivered-menu-links a { color: white; }
 }
+@media (min-width: 1280px) and (max-width: 1760px) {
+  :root { --header-gutter: clamp(28px, 5vw, 90px); }
+  .header nav { gap: clamp(9px, .9vw, 16px); padding-inline: clamp(14px, 1.25vw, 22px); font-size: clamp(.82rem, .7vw, 1rem); }
+  .header .brand-logo { width: clamp(138px, 9vw, 158px); }
+  .header-contact { gap: 8px; }
+  .header-phone { width: 48px; }
+  .header-cta { padding-inline: 14px; }
+}
 .hero { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-height: 100vh; min-height: 100dvh; margin-top: calc(-1 * var(--header-height)); overflow: hidden; color: white; background: #151518; }
 .hero-images, .hero-image, .hero::before, .hero::after { position: absolute; inset: 0; }
 .hero-images { z-index: -2; }
