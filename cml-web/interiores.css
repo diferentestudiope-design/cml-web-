@@ -93,6 +93,8 @@
     transform: none;
   }
 
+  .interior-header #navegacion .menu-utility-link { display: none; }
+
   .interior-header #navegacion .projects-menu { height: 1.6em; }
   .interior-header #navegacion .projects-menu summary { justify-content: flex-start; white-space: nowrap; }
   .interior-header #menu-entregados[open] .delivered-menu-group,
