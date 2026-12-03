@@ -29,7 +29,7 @@
 .interior-header-phone,
 .interior-menu-backdrop { display: none; }
 
-@media (max-width: 1439px) {
+@media (max-width: 1759px) {
   .interior-header.is-past-hero #navegacion {
     z-index: 1;
     inset: 0 0 0 auto;
@@ -65,7 +65,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1760px) {
   .interior-header.header {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto auto;
@@ -80,20 +80,18 @@
     justify-self: center;
     flex-direction: row;
     justify-content: center;
-    gap: clamp(12px, 1.05vw, 30px);
+    gap: clamp(8px, .55vw, 14px);
     overflow: visible;
-    padding: 13px clamp(19px, 1.4vw, 34px);
+    padding: 13px clamp(15px, .9vw, 20px);
     border-radius: 999px;
     background: linear-gradient(115deg, #ffffff09, #ffffff30);
-    font-size: clamp(.85rem, .85vw, 1.08rem);
+    font-size: clamp(.76rem, .72vw, .96rem);
     white-space: nowrap;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: none;
   }
-
-  .interior-header #navegacion .menu-utility-link { display: none; }
 
   .interior-header #navegacion .projects-menu { height: 1.6em; }
   .interior-header #navegacion .projects-menu summary { justify-content: flex-start; white-space: nowrap; }
