@@ -8,9 +8,10 @@
   <title>Servicios | Constructora Moreno Linch</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="./styles.css?v=header-services-15">
-  <link rel="stylesheet" href="./servicios.css?v=services-grid-4">
+  <link rel="stylesheet" href="./servicios.css?v=services-motion-1">
   <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
-  <script src="./main.js?v=header-services-6" defer></script>
+  <script src="./main.js?v=header-services-7" defer></script>
+  <script src="./servicios.js?v=services-motion-1" defer></script>
 </head>
 <body class="services-page" id="arriba">
   <a href="#contenido" class="skip">Saltar al contenido</a>
@@ -32,23 +33,24 @@
         <a href="./proyectos-entregados.html#publicas-entregadas">Obras públicas</a>
       </details>
     </nav>
+    <div class="services-menu-backdrop" aria-hidden="true"></div>
     <a class="services-header-phone" href="tel:+51987819822">
       <span class="header-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5 10 7.8 8 10a13 13 0 0 0 6 6l2.2-2 4.3 2.5v2A2.5 2.5 0 0 1 18 21 17 17 0 0 1 3 6a2.5 2.5 0 0 1 2.5-2.5z"/></svg></span>
       <span>987 819 822</span>
     </a>
-    <a class="header-contact" href="#contacto"><span class="pill header-cta">Contáctenos</span></a>
+    <a class="header-contact" href="#contacto"><span class="pill header-cta">Contáctenos<span class="services-pill-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></span></a>
   </header>
   <main id="contenido" class="services-page-layout">
     <section class="services-showcase" id="servicios" aria-labelledby="services-title">
       <div class="services-mosaic">
-        <div class="services-intro" data-reveal>
-          <p class="services-eyebrow">Nuestros servicios</p>
-          <h1 id="services-title">Conoce algunos de los <span>servicios <em>que ofrecemos</em></span></h1>
-          <a class="pill services-explore" href="#servicio-diseno">Explorar servicios</a>
+        <div class="services-intro">
+          <p class="services-eyebrow" data-services-reveal>Nuestros servicios</p>
+          <h1 id="services-title" data-services-reveal>Conoce algunos de los <span>servicios <em>que ofrecemos</em></span></h1>
+          <a class="pill services-explore" href="#servicio-diseno" data-services-reveal>Explorar servicios<span class="services-pill-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
         </div>
         <div class="services-grid">
           <div class="services-column services-column--right">
-            <article class="services-card" id="servicio-diseno" aria-labelledby="titulo-diseno" data-reveal>
+            <article class="services-card" id="servicio-diseno" aria-labelledby="titulo-diseno" data-services-reveal>
               <figure class="services-card-image">
                 <img src="./assets/entregados/residencia-club-el-golf.jpg" width="900" height="556" alt="Residencia en el Club El Golf" fetchpriority="high" decoding="async">
               </figure>
@@ -61,7 +63,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-7c0 4 4 7 8 7-4 0-8 3-8 7"/></svg>
               </a>
             </article>
-            <article class="services-card" id="servicio-residencial" aria-labelledby="titulo-residencial" data-reveal>
+            <article class="services-card" id="servicio-residencial" aria-labelledby="titulo-residencial" data-services-reveal>
               <figure class="services-card-image">
                 <img src="./assets/fachadas/legend.jpg" width="618" height="1100" alt="Fachada del edificio multifamiliar Legend" loading="lazy" decoding="async">
               </figure>
@@ -76,7 +78,7 @@
             </article>
           </div>
           <div class="services-column services-column--center">
-            <article class="services-card" id="servicio-comercial" aria-labelledby="titulo-comercial" data-reveal>
+            <article class="services-card" id="servicio-comercial" aria-labelledby="titulo-comercial" data-services-reveal>
               <figure class="services-card-image">
                 <img src="./assets/entregados/mall-aventura-plaza.jpg" width="900" height="556" alt="Espacios comerciales del Mall Aventura Plaza" decoding="async">
               </figure>
@@ -89,7 +91,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-7c0 4 4 7 8 7-4 0-8 3-8 7"/></svg>
               </a>
             </article>
-            <article class="services-card" id="servicio-posventa" aria-labelledby="titulo-posventa" data-reveal>
+            <article class="services-card" id="servicio-posventa" aria-labelledby="titulo-posventa" data-services-reveal>
               <figure class="services-card-image">
                 <img src="./assets/torres-del-mall/01.jpg" width="455" height="615" alt="Ingreso de Torres del Mall" loading="lazy" decoding="async">
               </figure>
@@ -104,7 +106,7 @@
             </article>
           </div>
           <div class="services-column services-column--left">
-            <article class="services-card" id="servicio-infraestructura" aria-labelledby="titulo-infraestructura" data-reveal>
+            <article class="services-card" id="servicio-infraestructura" aria-labelledby="titulo-infraestructura" data-services-reveal>
               <figure class="services-card-image">
                 <img src="./assets/entregados/gran-biblioteca-publica.jpg" width="900" height="556" alt="Fachada de la Gran Biblioteca Pública" decoding="async">
               </figure>
@@ -125,7 +127,7 @@
   <footer class="services-footer" id="contacto" aria-labelledby="services-footer-title">
     <div class="services-footer-inner">
       <div class="services-footer-content">
-        <section class="services-footer-lead">
+        <section class="services-footer-lead" data-services-reveal>
           <h2 id="services-footer-title">¿Tienes preguntas?</h2>
           <p>Escríbenos a <a href="mailto:torresdelmall@morenolinch.com">torresdelmall@morenolinch.com</a> o completa el <a href="./index.html#contact-form">formulario de contacto</a>.</p>
           <div class="services-footer-social" aria-label="Redes sociales de Moreno Linch">
@@ -143,14 +145,14 @@
             </a>
           </div>
         </section>
-        <nav class="services-footer-column" aria-labelledby="services-footer-company">
+        <nav class="services-footer-column" data-services-reveal aria-labelledby="services-footer-company">
           <h3 id="services-footer-company">Empresa</h3>
           <a href="./nosotros.html">Nosotros</a>
           <a href="./equipo.html#equipo">Nuestro equipo</a>
           <a href="./premios.html">Premios</a>
           <a href="./index.html#contacto">Contacto</a>
         </nav>
-        <nav class="services-footer-column" aria-labelledby="services-footer-services">
+        <nav class="services-footer-column" data-services-reveal aria-labelledby="services-footer-services">
           <h3 id="services-footer-services">Servicios</h3>
           <a href="#servicio-diseno">Diseño y construcción</a>
           <a href="#servicio-residencial">Desarrollo residencial</a>
@@ -158,7 +160,7 @@
           <a href="#servicio-infraestructura">Infraestructura pública</a>
           <a href="#servicio-posventa">Atención y posventa</a>
         </nav>
-        <nav class="services-footer-column" aria-labelledby="services-footer-projects">
+        <nav class="services-footer-column" data-services-reveal aria-labelledby="services-footer-projects">
           <h3 id="services-footer-projects">Proyectos</h3>
           <a href="./proyectos-actuales.html">Proyectos actuales</a>
           <a href="./proyectos-entregados.html">Proyectos entregados</a>
@@ -173,7 +175,7 @@
       <small class="services-footer-copyright">© 2026 Constructora Moreno Linch · Trujillo, Perú</small>
     </div>
   </footer>
-  <a class="services-to-top" href="#arriba" aria-label="Volver arriba">
+  <a class="services-to-top services-to-top-hidden" href="#arriba" aria-label="Volver arriba">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
   </a>
 </body>

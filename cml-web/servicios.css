@@ -23,7 +23,44 @@
 }
 .services-header.is-past-hero .menu { width: 44px; }
 .services-header.is-past-hero #navegacion { justify-content: safe center; }
-.services-header-phone { display: none; }
+.services-header-phone,
+.services-menu-backdrop { display: none; }
+
+@media (max-width: 1439px) {
+  .services-header.is-past-hero #navegacion {
+    z-index: 1;
+    inset: 0 0 0 auto;
+    width: min(100%, 480px);
+    padding: 96px 24px 32px;
+    background: #14282b;
+    backdrop-filter: none;
+    transform: translateX(100%);
+    transition: transform .5s ease, opacity .5s ease, visibility 0s .5s;
+  }
+
+  .services-header.is-past-hero .menu[aria-expanded=true] + #navegacion {
+    transform: translateX(0);
+    transition: transform .3s .15s ease, opacity .3s .15s ease, visibility 0s;
+  }
+
+  .services-header.is-past-hero > :is(.brand, .header-contact, .menu) { z-index: 2; }
+
+  .services-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    display: block;
+    background: #111b1bb3;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s ease, visibility 0s .5s;
+  }
+
+  .services-header .menu[aria-expanded=true] ~ .services-menu-backdrop {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
 
 @media (min-width: 1440px) {
   .services-header.header {
@@ -131,12 +168,34 @@
   gap: 25px;
 }
 
-.services-explore::after {
+.services-header .header-cta::after { content: none; }
+
+.services-pill-icon {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: none;
+  place-items: center;
   width: 10px;
   height: 10px;
+}
+
+.services-pill-icon::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   border-radius: 50%;
-  background: currentColor;
+  background: #fff;
+  transition: transform .3s ease;
   content: "";
+}
+
+.services-pill-icon svg {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  color: var(--ink);
+  opacity: 0;
 }
 
 .services-explore:is(:hover, :focus-visible) { background: #9e3d11; }
@@ -180,7 +239,6 @@
   isolation: isolate;
   padding: 10px 10px 0;
   scroll-margin-top: 12px;
-  transition: opacity .7s ease, translate .7s ease;
 }
 
 .services-card::before {
@@ -188,8 +246,9 @@
   z-index: -1;
   inset: 0;
   border-radius: var(--card-radius);
-  background: var(--services-card);
+  background: var(--services-card-fill, var(--services-card));
   mask-image: radial-gradient(circle at calc(100% - var(--arrow-size) / 2) calc(100% - var(--arrow-size) / 2), transparent calc(var(--arrow-size) * .77), #000 calc(var(--arrow-size) * .77 + .7px));
+  transition: background-color .3s ease;
   content: "";
 }
 
@@ -201,11 +260,10 @@
 }
 
 .services-card-image img {
-  transform: scale(var(--photo-scale));
-  transition: transform .65s cubic-bezier(.2,.72,.2,1);
+  transform: scale(calc(var(--photo-scale) * var(--photo-hover, 1)));
+  transition: transform .4s ease;
 }
 
-.services-card:is(:hover, :focus-within) .services-card-image img { transform: scale(calc(var(--photo-scale) * 1.04)); }
 :is(#servicio-diseno, #servicio-comercial, #servicio-infraestructura) { --photo-scale: 1.25; }
 #servicio-residencial .services-card-image img { object-position: center 40%; }
 #servicio-posventa .services-card-image img { object-position: center 40%; }
@@ -252,19 +310,29 @@
   aspect-ratio: 1;
   place-items: center;
   border-radius: 50%;
-  background: var(--services-card);
-  color: var(--ink);
-  transition: background .22s ease, color .22s ease;
+  background: var(--services-arrow-fill, var(--services-card));
+  color: var(--services-arrow-ink, var(--ink));
+  transition: background-color .3s ease, color .3s ease;
 }
 
 .services-card-arrow svg {
   width: 23px;
   height: 23px;
-  transition: transform .22s ease;
 }
 
-.services-card-arrow:is(:hover, :focus-visible) { background: var(--hero-accent); color: #fff; }
-.services-card-arrow:is(:hover, :focus-visible) svg { transform: translateX(2px); }
+.services-card:focus-within {
+  --services-card-fill: var(--lime);
+  --services-arrow-fill: var(--hero-accent);
+  --services-arrow-ink: #fff;
+}
+
+@media (hover: hover) {
+  .services-card:hover {
+    --services-card-fill: var(--lime);
+    --services-arrow-fill: var(--hero-accent);
+    --services-arrow-ink: #fff;
+  }
+}
 
 .services-footer {
   position: relative;
@@ -345,7 +413,7 @@
   transition: background .22s, color .22s;
 }
 
-.services-footer-social a:hover { background: #fff; color: var(--ink); }
+.services-footer-social a:is(:hover, :focus-visible) { background: var(--hero-accent); border-color: var(--hero-accent); color: #fff; }
 .services-footer-social svg { width: 20px; height: 20px; }
 
 .services-footer-column {
@@ -399,10 +467,16 @@
   background: var(--hero-accent);
   color: #fff;
   box-shadow: 0 9px 22px #14282b36;
-  transition: background .22s;
+  transition: background-color .22s ease, opacity .4s ease, transform .4s ease, visibility 0s;
 }
 
 .services-to-top:hover { background: #9e3d11; }
+.services-to-top-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, 0s, 0s, .4s;
+}
 .services-to-top svg { width: 22px; height: 22px; }
 
 @media (max-width: 979px) {
@@ -429,6 +503,84 @@
   .services-footer-brand { width: min(82%, 315px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .services-card, .services-card-image img, .services-card-arrow, .services-card-arrow svg { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .services-motion [data-services-reveal] {
+    --services-rise-delay: .15s;
+    --services-rise-duration: .9s;
+    --services-rise-animation: services-rise;
+    opacity: 0;
+  }
+
+  .services-motion [data-services-reveal].is-visible {
+    animation: var(--services-rise-animation) var(--services-rise-duration) cubic-bezier(.215,.61,.355,1) var(--services-rise-delay) both;
+  }
+
+  .services-motion [data-services-reveal]:is(:focus-within, :target) {
+    opacity: 1;
+    animation: none;
+  }
+
+  .services-motion #services-title { --services-rise-delay: .2s; }
+  .services-motion .services-explore {
+    --services-rise-delay: .4s;
+    --services-rise-animation: services-bounce-in;
+  }
+  .services-motion #servicio-infraestructura { --services-rise-delay: .1s; }
+  .services-motion #servicio-comercial { --services-rise-delay: .2s; }
+  .services-motion #servicio-posventa { --services-rise-delay: .3s; }
+  .services-motion #servicio-diseno { --services-rise-delay: .4s; }
+  .services-motion #servicio-residencial { --services-rise-delay: .5s; }
+
+  .services-motion .services-footer-content > [data-services-reveal] { --services-rise-duration: .75s; }
+  .services-motion .services-footer-lead { --services-rise-delay: .1s; }
+  .services-motion .services-footer-column:nth-child(2) { --services-rise-delay: .2s; }
+  .services-motion .services-footer-column:nth-child(3) { --services-rise-delay: .3s; }
+  .services-motion .services-footer-column:nth-child(4) { --services-rise-delay: .4s; }
+
+  .services-pill-icon svg {
+    translate: 0 8px;
+    transition: opacity .2s ease, translate .25s ease;
+  }
+  .services-page :is(.header-contact, .services-explore):is(:hover, :focus-visible) .services-pill-icon::before {
+    transform: scale(var(--services-dot-growth, 3.4));
+  }
+  .services-page :is(.header-contact, .services-explore):is(:hover, :focus-visible) .services-pill-icon svg {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: .1s;
+  }
+
+  .services-card:focus-within { --photo-hover: 1.1; }
+  .services-to-top-hidden { transform: translateY(36px); }
+  .services-to-top:hover { transform: translateY(-4px); }
+  .services-page:not(.menu-open) .services-header-scrolled { animation: services-header-slide .95s cubic-bezier(.215,.61,.355,1); }
+  .services-header .projects-menu summary::after { transition: rotate .3s ease; }
+  .services-header .projects-menu[open] > summary::after { rotate: 180deg; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .services-card:hover { --photo-hover: 1.1; }
+}
+
+@media (max-width: 570px) {
+  .services-header .header-cta { --services-dot-growth: 2.5; }
+}
+
+@keyframes services-rise {
+  from { opacity: 0; translate: 0 40px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes services-bounce-in {
+  0% { opacity: 0; translate: 0 40px; }
+  42% { opacity: .94; translate: 0 0; }
+  64% { opacity: 1; translate: 0 9px; }
+  82% { translate: 0 0; }
+  91% { translate: 0 2px; }
+  100% { opacity: 1; translate: 0 0; }
+}
+
+@keyframes services-header-slide {
+  from { translate: 0 -100%; }
+  to { translate: 0 0; }
 }

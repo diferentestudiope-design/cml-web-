@@ -221,6 +221,7 @@ nav.addEventListener("click", (event) => {
 });
 if (header?.classList.contains("services-header")) {
   header.querySelector(".header-contact").addEventListener("click", closeMenu);
+  header.querySelector(".services-menu-backdrop")?.addEventListener("click", closeMenu);
   matchMedia("(min-width: 1440px)").addEventListener("change", (event) => {
     if (event.matches) closeMenu();
   });
