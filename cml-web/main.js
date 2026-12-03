@@ -4,14 +4,16 @@ const interest = document.querySelector("#interes");
 const catalog = document.querySelector("#project-catalog");
 const projectsMenu = document.querySelector("#menu-actuales");
 
-for (const project of currentProjects) {
-  const link = document.createElement("a");
-  link.href = project.href;
-  link.textContent = project.name;
-  projectsMenu.append(link);
+if (projectsMenu && typeof currentProjects !== "undefined") {
+  for (const project of currentProjects) {
+    const link = document.createElement("a");
+    link.href = project.href;
+    link.textContent = project.name;
+    projectsMenu.append(link);
+  }
 }
 
-if (catalog) {
+if (catalog && typeof currentProjects !== "undefined" && typeof createProjectCard === "function") {
   const limit = Number(catalog.dataset.limit || currentProjects.length);
   for (const project of currentProjects.slice(0, limit)) {
     const card = createProjectCard(project);
@@ -19,7 +21,7 @@ if (catalog) {
     catalog.append(card);
   }
 }
-if (interest) {
+if (interest && typeof typologies !== "undefined") {
   for (const typology of typologies) {
     interest.add(new Option(typology.name + " · " + typology.rooms, typology.id));
   }

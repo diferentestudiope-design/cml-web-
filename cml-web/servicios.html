@@ -8,12 +8,12 @@
   <title>Servicios | Constructora Moreno Linch</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="./styles.css?v=header-services-15">
-  <link rel="stylesheet" href="./servicios.css?v=services-grid-1">
-  <script src="./main.js?v=header-services-4" defer></script>
+  <link rel="stylesheet" href="./servicios.css?v=services-grid-3">
+  <script src="./main.js?v=header-services-5" defer></script>
 </head>
 <body>
   <a href="#contenido" class="skip">Saltar al contenido</a>
-  <header class="header">
+  <header class="header is-past-hero">
     <a class="brand" href="./index.html" aria-label="Constructora Moreno Linch, inicio"><img class="brand-logo" src="./assets/cml-logo-blanco.png" width="1500" height="363" alt="Constructora Moreno Linch"></a>
     <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="menu-line menu-line-top" d="M4 8h16"/><path class="menu-line menu-line-bottom" d="M4 16h16"/></svg></button>
     <nav id="navegacion" aria-label="Principal">
@@ -37,45 +37,33 @@
     </a>
   </header>
   <main id="contenido" class="services-page-layout">
-    <section class="services-cover" aria-labelledby="services-cover-title">
-      <img src="./assets/hero.jpg" width="1920" height="1080" alt="" fetchpriority="high">
-      <div class="services-cover-content wrap">
-        <nav class="services-breadcrumb" aria-label="Ruta de navegación"><a href="./index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Servicios</span></nav>
-        <h1 id="services-cover-title">Servicios</h1>
-      </div>
-    </section>
-    <section class="services-listing section" id="servicios" aria-labelledby="services-title">
-      <div class="services-listing-wrap wrap">
+    <section class="services-showcase" id="servicios" aria-labelledby="services-title">
+      <div class="services-mosaic">
+        <div class="services-grid" id="services-grid" aria-label="Servicios de Moreno Linch">
         <div class="services-intro" data-reveal>
-          <div class="services-intro-title">
-            <p class="eyebrow">NUESTROS SERVICIOS</p>
-            <h2 id="services-title">Construimos contigo <em>en cada etapa.</em></h2>
-          </div>
-          <div class="services-intro-copy">
-            <p>Desde la idea inicial hasta la entrega, integramos experiencia técnica y visión arquitectónica para hacer realidad proyectos que perduran.</p>
-            <a class="pill services-intro-cta" href="#contacto">Conversemos sobre tu proyecto <span aria-hidden="true">↗</span></a>
-          </div>
+          <p class="services-eyebrow">Nuestros servicios</p>
+          <h1 id="services-title">Conoce algunos de <em>nuestros servicios.</em></h1>
+          <a class="pill services-explore" href="#services-grid"><span>Explorar servicios</span></a>
         </div>
-        <div class="services-grid" aria-label="Servicios de Moreno Linch">
-          <article class="services-card" data-reveal>
-            <figure class="services-card-image"><img src="./assets/fachadas/legend.jpg" width="618" height="1100" alt="Edificio residencial multifamiliar Legend" loading="lazy" decoding="async"><figcaption>Vivienda</figcaption></figure>
-            <div class="services-card-content"><div class="services-card-meta"><span>01</span><span>Desarrollo</span></div><h3>Desarrollo residencial</h3><p>Diseñamos y construimos viviendas y edificios multifamiliares con espacios pensados para la vida diaria.</p><a class="services-card-link" href="#contacto" aria-label="Consultar por desarrollo residencial">Conversemos <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <article class="services-card services-card--photo services-card--residential" id="servicio-residencial" data-reveal>
+            <figure class="services-card-image"><img src="./assets/fachadas/legend.jpg" width="618" height="1100" alt="Edificio residencial multifamiliar Legend" loading="lazy" decoding="async"></figure>
+            <div class="services-card-content"><h2>Desarrollo residencial</h2><p>Diseñamos y construimos viviendas y edificios multifamiliares con espacios pensados para la vida diaria.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar por desarrollo residencial"><span aria-hidden="true">↗</span></a></div>
           </article>
-          <article class="services-card" data-reveal>
-            <figure class="services-card-image"><img src="./assets/entregados/mall-aventura-plaza.jpg" width="900" height="600" alt="Espacios comerciales del Mall Aventura Plaza" loading="lazy" decoding="async"><figcaption>Comercio</figcaption></figure>
-            <div class="services-card-content"><div class="services-card-meta"><span>02</span><span>Construcción</span></div><h3>Obras comerciales</h3><p>Ejecutamos espacios para empresas e instituciones, cuidando su funcionalidad, seguridad y calidad.</p><a class="services-card-link" href="#contacto" aria-label="Consultar por obras comerciales">Conversemos <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <article class="services-card services-card--icon services-card--commercial" data-reveal>
+            <div class="services-card-icon" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 43h60v37H18zM13 43l7-25h56l7 25M28 43v-8m20 8v-8m20 8v-8M39 80V58h18v22M13 43c0 7 15 7 15 0 0 7 20 7 20 0 0 7 20 7 20 0 0 7 15 7 15 0"/></svg></div>
+            <div class="services-card-content"><h2>Obras comerciales</h2><p>Ejecutamos espacios para empresas e instituciones, cuidando su funcionalidad, seguridad y calidad.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar por obras comerciales"><span aria-hidden="true">↗</span></a></div>
           </article>
-          <article class="services-card" data-reveal>
-            <figure class="services-card-image"><img src="./assets/entregados/gran-biblioteca-publica.jpg" width="900" height="600" alt="Fachada de la Gran Biblioteca Pública" loading="lazy" decoding="async"><figcaption>Infraestructura</figcaption></figure>
-            <div class="services-card-content"><div class="services-card-meta"><span>03</span><span>Obra pública</span></div><h3>Infraestructura pública</h3><p>Construimos y renovamos espacios de uso público para entidades, instituciones y comunidades.</p><a class="services-card-link" href="#contacto" aria-label="Consultar por infraestructura pública">Conversemos <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <article class="services-card services-card--photo services-card--infrastructure" data-reveal>
+            <figure class="services-card-image"><img src="./assets/entregados/gran-biblioteca-publica.jpg" width="900" height="600" alt="Fachada de la Gran Biblioteca Pública" loading="lazy" decoding="async"></figure>
+            <div class="services-card-content"><h2>Infraestructura pública</h2><p>Construimos y renovamos espacios de uso público para entidades, instituciones y comunidades.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar por infraestructura pública"><span aria-hidden="true">↗</span></a></div>
           </article>
-          <article class="services-card" data-reveal>
-            <figure class="services-card-image"><img src="./assets/proyecto-cml.jpg" width="1536" height="1024" alt="Profesional de obra revisando un proyecto residencial" loading="lazy" decoding="async"><figcaption>Diseño y obra</figcaption></figure>
-            <div class="services-card-content"><div class="services-card-meta"><span>04</span><span>Gestión integral</span></div><h3>Diseño y construcción</h3><p>Integramos arquitectura, planificación y ejecución para acompañar cada fase del proyecto.</p><a class="services-card-link" href="#contacto" aria-label="Consultar por diseño y construcción">Conversemos <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <article class="services-card services-card--icon services-card--design" data-reveal>
+            <div class="services-card-icon" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 76h60M24 68l16-20 12 10 20-29M61 29h11v11M24 20h19v19H24zM29 25h9m-9 9h6"/></svg></div>
+            <div class="services-card-content"><h2>Diseño y construcción</h2><p>Integramos arquitectura, planificación y ejecución para acompañar cada fase del proyecto.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar por diseño y construcción"><span aria-hidden="true">↗</span></a></div>
           </article>
-          <article class="services-card" data-reveal>
-            <figure class="services-card-image"><img src="./assets/torres-del-mall/01.jpg" width="455" height="682" alt="Ingreso de Torres del Mall" loading="lazy" decoding="async"><figcaption>Acompañamiento</figcaption></figure>
-            <div class="services-card-content"><div class="services-card-meta"><span>05</span><span>Atención al cliente</span></div><h3>Atención y posventa</h3><p>Orientamos a nuestros clientes durante el proceso de compra y después de la entrega.</p><a class="services-card-link" href="#contacto" aria-label="Consultar sobre atención y posventa">Conversemos <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <article class="services-card services-card--photo services-card--support" data-reveal>
+            <figure class="services-card-image"><img src="./assets/torres-del-mall/01.jpg" width="455" height="682" alt="Ingreso de Torres del Mall" loading="lazy" decoding="async"></figure>
+            <div class="services-card-content"><h2>Atención y posventa</h2><p>Orientamos a nuestros clientes durante el proceso de compra y después de la entrega.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar sobre atención y posventa"><span aria-hidden="true">↗</span></a></div>
           </article>
         </div>
       </div>
