@@ -29,7 +29,6 @@ if (interest && typeof typologies !== "undefined") {
 
 const header = document.querySelector(".header");
 const hero = document.querySelector(".hero");
-const cover = hero || document.querySelector(".about-cover, .awards-cover, .team-cover, .services-cover");
 
 const introTitle = document.querySelector("#proyecto-titulo");
 if (introTitle) {
@@ -138,7 +137,7 @@ if (projectCollage) {
   });
 }
 
-if (cover) {
+if (hero) {
   function measureHeaderHeight() {
     const wasCompact = header.classList.contains("is-past-hero");
     header.classList.remove("is-past-hero");
@@ -150,7 +149,7 @@ if (cover) {
   let headerHeight = measureHeaderHeight();
 
   function updateHeader() {
-    header.classList.toggle("is-past-hero", cover.getBoundingClientRect().bottom <= headerHeight);
+    header.classList.toggle("is-past-hero", hero.getBoundingClientRect().bottom <= headerHeight);
   }
 
   window.addEventListener("scroll", updateHeader, { passive: true });
@@ -219,9 +218,9 @@ menu.addEventListener("click", () => {
 nav.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMenu();
 });
-if (header?.classList.contains("services-header")) {
+if (header?.classList.contains("interior-header")) {
   header.querySelector(".header-contact").addEventListener("click", closeMenu);
-  header.querySelector(".services-menu-backdrop")?.addEventListener("click", closeMenu);
+  header.querySelector(".interior-menu-backdrop")?.addEventListener("click", closeMenu);
   matchMedia("(min-width: 1440px)").addEventListener("change", (event) => {
     if (event.matches) closeMenu();
   });
