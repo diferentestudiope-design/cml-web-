@@ -8,12 +8,13 @@
   <title>Servicios | Constructora Moreno Linch</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="./styles.css?v=header-services-15">
-  <link rel="stylesheet" href="./servicios.css?v=services-grid-3">
-  <script src="./main.js?v=header-services-5" defer></script>
+  <link rel="stylesheet" href="./servicios.css?v=services-grid-4">
+  <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
+  <script src="./main.js?v=header-services-6" defer></script>
 </head>
-<body>
+<body class="services-page" id="arriba">
   <a href="#contenido" class="skip">Saltar al contenido</a>
-  <header class="header is-past-hero">
+  <header class="header is-past-hero services-header">
     <a class="brand" href="./index.html" aria-label="Constructora Moreno Linch, inicio"><img class="brand-logo" src="./assets/cml-logo-blanco.png" width="1500" height="363" alt="Constructora Moreno Linch"></a>
     <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="menu-line menu-line-top" d="M4 8h16"/><path class="menu-line menu-line-bottom" d="M4 16h16"/></svg></button>
     <nav id="navegacion" aria-label="Principal">
@@ -31,70 +32,149 @@
         <a href="./proyectos-entregados.html#publicas-entregadas">Obras públicas</a>
       </details>
     </nav>
-    <a class="header-contact" href="#contacto">
+    <a class="services-header-phone" href="tel:+51987819822">
       <span class="header-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5 10 7.8 8 10a13 13 0 0 0 6 6l2.2-2 4.3 2.5v2A2.5 2.5 0 0 1 18 21 17 17 0 0 1 3 6a2.5 2.5 0 0 1 2.5-2.5z"/></svg></span>
-      <span class="pill header-cta">Contáctenos</span>
+      <span>987 819 822</span>
     </a>
+    <a class="header-contact" href="#contacto"><span class="pill header-cta">Contáctenos</span></a>
   </header>
   <main id="contenido" class="services-page-layout">
     <section class="services-showcase" id="servicios" aria-labelledby="services-title">
       <div class="services-mosaic">
-        <div class="services-grid" id="services-grid" aria-label="Servicios de Moreno Linch">
         <div class="services-intro" data-reveal>
           <p class="services-eyebrow">Nuestros servicios</p>
-          <h1 id="services-title">Conoce algunos de <em>nuestros servicios.</em></h1>
-          <a class="pill services-explore" href="#servicio-residencial"><span>Explorar servicios</span></a>
+          <h1 id="services-title">Conoce algunos de los <span>servicios <em>que ofrecemos</em></span></h1>
+          <a class="pill services-explore" href="#servicio-diseno">Explorar servicios</a>
         </div>
-          <article class="services-card services-card--photo services-card--residential" id="servicio-residencial" data-reveal>
-            <figure class="services-card-image"><img src="./assets/fachadas/legend.jpg" width="618" height="1100" alt="Edificio residencial multifamiliar Legend" loading="lazy" decoding="async"></figure>
-            <div class="services-card-content"><h2>Desarrollo residencial</h2><p>Diseñamos y construimos viviendas y edificios multifamiliares con espacios pensados para la vida diaria.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar por desarrollo residencial"><span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="services-card services-card--icon services-card--commercial" data-reveal>
-            <div class="services-card-icon" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 43h60v37H18zM13 43l7-25h56l7 25M28 43v-8m20 8v-8m20 8v-8M39 80V58h18v22M13 43c0 7 15 7 15 0 0 7 20 7 20 0 0 7 20 7 20 0 0 7 15 7 15 0"/></svg></div>
-            <div class="services-card-content"><h2>Obras comerciales</h2><p>Ejecutamos espacios para empresas e instituciones, cuidando su funcionalidad, seguridad y calidad.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar por obras comerciales"><span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="services-card services-card--photo services-card--infrastructure" data-reveal>
-            <figure class="services-card-image"><img src="./assets/entregados/gran-biblioteca-publica.jpg" width="900" height="600" alt="Fachada de la Gran Biblioteca Pública" loading="lazy" decoding="async"></figure>
-            <div class="services-card-content"><h2>Infraestructura pública</h2><p>Construimos y renovamos espacios de uso público para entidades, instituciones y comunidades.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar por infraestructura pública"><span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="services-card services-card--icon services-card--design" data-reveal>
-            <div class="services-card-icon" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 76h60M24 68l16-20 12 10 20-29M61 29h11v11M24 20h19v19H24zM29 25h9m-9 9h6"/></svg></div>
-            <div class="services-card-content"><h2>Diseño y construcción</h2><p>Integramos arquitectura, planificación y ejecución para acompañar cada fase del proyecto.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar por diseño y construcción"><span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="services-card services-card--photo services-card--support" data-reveal>
-            <figure class="services-card-image"><img src="./assets/torres-del-mall/01.jpg" width="455" height="682" alt="Ingreso de Torres del Mall" loading="lazy" decoding="async"></figure>
-            <div class="services-card-content"><h2>Atención y posventa</h2><p>Orientamos a nuestros clientes durante el proceso de compra y después de la entrega.</p><a class="services-card-arrow" href="#contacto" aria-label="Consultar sobre atención y posventa"><span aria-hidden="true">↗</span></a></div>
-          </article>
+        <div class="services-grid">
+          <div class="services-column services-column--right">
+            <article class="services-card" id="servicio-diseno" aria-labelledby="titulo-diseno" data-reveal>
+              <figure class="services-card-image">
+                <img src="./assets/entregados/residencia-club-el-golf.jpg" width="900" height="556" alt="Residencia en el Club El Golf" fetchpriority="high" decoding="async">
+              </figure>
+              <div class="services-card-content">
+                <svg class="services-card-icon" viewBox="3 3 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="m5 18 13-13 5 5-13 13H5zM10 13l2.5 2.5M14 9l2.5 2.5M5 18l5 5"/></svg>
+                <h2 id="titulo-diseno">Diseño y construcción</h2>
+                <p>Unimos arquitectura y ejecución en cada etapa de tu proyecto.</p>
+              </div>
+              <a class="services-card-arrow" href="#contacto" aria-label="Consultar por diseño y construcción">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-7c0 4 4 7 8 7-4 0-8 3-8 7"/></svg>
+              </a>
+            </article>
+            <article class="services-card" id="servicio-residencial" aria-labelledby="titulo-residencial" data-reveal>
+              <figure class="services-card-image">
+                <img src="./assets/fachadas/legend.jpg" width="618" height="1100" alt="Fachada del edificio multifamiliar Legend" loading="lazy" decoding="async">
+              </figure>
+              <div class="services-card-content">
+                <svg class="services-card-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 26h26M6 26V7l10-4v23m0-15h10v15M10 10v2m0 4v2m0 4v2m11-9v2m0 4v2"/></svg>
+                <h2 id="titulo-residencial">Desarrollo residencial</h2>
+                <p>Diseñamos y construimos viviendas y edificios multifamiliares.</p>
+              </div>
+              <a class="services-card-arrow" href="#contacto" aria-label="Consultar por desarrollo residencial">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-7c0 4 4 7 8 7-4 0-8 3-8 7"/></svg>
+              </a>
+            </article>
+          </div>
+          <div class="services-column services-column--center">
+            <article class="services-card" id="servicio-comercial" aria-labelledby="titulo-comercial" data-reveal>
+              <figure class="services-card-image">
+                <img src="./assets/entregados/mall-aventura-plaza.jpg" width="900" height="556" alt="Espacios comerciales del Mall Aventura Plaza" decoding="async">
+              </figure>
+              <div class="services-card-content">
+                <svg class="services-card-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14v12h22V14M3 14l3-8h20l3 8M3 14a4 4 0 0 0 6.5 3 4 4 0 0 0 6.5 0 4 4 0 0 0 6.5 0 4 4 0 0 0 6.5-3M13 26v-6h6v6"/></svg>
+                <h2 id="titulo-comercial">Obras comerciales</h2>
+                <p>Construimos espacios para empresas e instituciones.</p>
+              </div>
+              <a class="services-card-arrow" href="#contacto" aria-label="Consultar por obras comerciales">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-7c0 4 4 7 8 7-4 0-8 3-8 7"/></svg>
+              </a>
+            </article>
+            <article class="services-card" id="servicio-posventa" aria-labelledby="titulo-posventa" data-reveal>
+              <figure class="services-card-image">
+                <img src="./assets/torres-del-mall/01.jpg" width="455" height="615" alt="Ingreso de Torres del Mall" loading="lazy" decoding="async">
+              </figure>
+              <div class="services-card-content">
+                <svg class="services-card-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a12 12 0 0 1 24 0v4a7 7 0 0 1-7 7h-2M4 16h5v7H7a3 3 0 0 1-3-3zm24 0h-5v7h2a3 3 0 0 0 3-3z"/><rect x="13" y="25" width="6" height="4" rx="2"/></svg>
+                <h2 id="titulo-posventa">Atención y posventa</h2>
+                <p>Te acompañamos desde la compra hasta después de la entrega.</p>
+              </div>
+              <a class="services-card-arrow" href="#contacto" aria-label="Consultar por atención y posventa">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-7c0 4 4 7 8 7-4 0-8 3-8 7"/></svg>
+              </a>
+            </article>
+          </div>
+          <div class="services-column services-column--left">
+            <article class="services-card" id="servicio-infraestructura" aria-labelledby="titulo-infraestructura" data-reveal>
+              <figure class="services-card-image">
+                <img src="./assets/entregados/gran-biblioteca-publica.jpg" width="900" height="556" alt="Fachada de la Gran Biblioteca Pública" decoding="async">
+              </figure>
+              <div class="services-card-content">
+                <svg class="services-card-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 13-7 13 7zM4 25h24M2 28h28M7 14v8m6-8v8m6-8v8m6-8v8"/></svg>
+                <h2 id="titulo-infraestructura">Infraestructura pública</h2>
+                <p>Construimos y renovamos espacios de uso público.</p>
+              </div>
+              <a class="services-card-arrow" href="#contacto" aria-label="Consultar por infraestructura pública">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-7c0 4 4 7 8 7-4 0-8 3-8 7"/></svg>
+              </a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="section inner-footer nosotros-footer" id="contacto" aria-labelledby="services-footer-title">
-    <div class="nosotros-footer-shell">
-      <div class="nosotros-footer-glow" aria-hidden="true"></div>
-      <div class="nosotros-footer-content">
-        <section class="nosotros-footer-lead">
-          <p class="eyebrow">CONSTRUCTORA MORENO LINCH · TRUJILLO</p>
-          <h2 id="services-footer-title">¿Hablamos de<br>tu proyecto?</h2>
-          <p>Cuéntanos qué necesitas. Estamos para orientarte en cada etapa.</p>
-          <a class="nosotros-footer-email" href="mailto:torresdelmall@morenolinch.com">torresdelmall@morenolinch.com</a>
+  <footer class="services-footer" id="contacto" aria-labelledby="services-footer-title">
+    <div class="services-footer-inner">
+      <div class="services-footer-content">
+        <section class="services-footer-lead">
+          <h2 id="services-footer-title">¿Tienes preguntas?</h2>
+          <p>Escríbenos a <a href="mailto:torresdelmall@morenolinch.com">torresdelmall@morenolinch.com</a> o completa el <a href="./index.html#contact-form">formulario de contacto</a>.</p>
+          <div class="services-footer-social" aria-label="Redes sociales de Moreno Linch">
+            <a href="https://www.facebook.com/ConstructoraMorenoLinchSAC" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.2-1.6 1.6-1.6h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2V10H8v3h2.7v8z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/constructoramorenolinch/" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/constructora-moreno-linch/" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.5 9h3.3v11H4.5zm1.6-5A1.9 1.9 0 1 1 6.1 7.8 1.9 1.9 0 0 1 6.1 4zm4.4 5h3.2v1.5h.1a3.5 3.5 0 0 1 3.1-1.7c3.4 0 4 2.2 4 5V20h-3.4v-5.5c0-1.3 0-2.9-1.8-2.9-1.8 0-2 1.4-2 2.8V20h-3.2z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@constructoramorenolinch" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V16a5 5 0 1 1-5-5h.9v3H12a2 2 0 1 0 2 2z"/></svg>
+            </a>
+          </div>
         </section>
-        <nav class="nosotros-footer-column" aria-label="Enlaces sobre Moreno Linch">
-          <h3>Nosotros</h3><a href="./nosotros.html#contenido">Conócenos</a><a href="./equipo.html#equipo">Nuestro equipo</a><a href="./premios.html">Premios</a>
+        <nav class="services-footer-column" aria-labelledby="services-footer-company">
+          <h3 id="services-footer-company">Empresa</h3>
+          <a href="./nosotros.html">Nosotros</a>
+          <a href="./equipo.html#equipo">Nuestro equipo</a>
+          <a href="./premios.html">Premios</a>
+          <a href="./index.html#contacto">Contacto</a>
         </nav>
-        <nav class="nosotros-footer-column" aria-label="Servicios y proyectos">
-          <h3>Servicios y proyectos</h3><a href="./servicios.html#servicios">Nuestros servicios</a><a href="./proyectos-actuales.html">Proyectos actuales</a><a href="./proyectos-entregados.html">Proyectos entregados</a>
+        <nav class="services-footer-column" aria-labelledby="services-footer-services">
+          <h3 id="services-footer-services">Servicios</h3>
+          <a href="#servicio-diseno">Diseño y construcción</a>
+          <a href="#servicio-residencial">Desarrollo residencial</a>
+          <a href="#servicio-comercial">Obras comerciales</a>
+          <a href="#servicio-infraestructura">Infraestructura pública</a>
+          <a href="#servicio-posventa">Atención y posventa</a>
         </nav>
-        <section class="nosotros-footer-column nosotros-footer-contact" aria-labelledby="services-contact-title">
-          <h3 id="services-contact-title">Contacto</h3><a href="tel:+51987819822">987 819 822</a><a href="tel:+51977893919">977 893 919</a><p><strong>Sala de ventas</strong><br>Torres del Mall, junto a Mallplaza Trujillo.</p><p><strong>Oficina CML</strong><br>Calle Juan Julio Ganoza 475, oficina 1701, Urb. California, Trujillo.</p>
-        </section>
+        <nav class="services-footer-column" aria-labelledby="services-footer-projects">
+          <h3 id="services-footer-projects">Proyectos</h3>
+          <a href="./proyectos-actuales.html">Proyectos actuales</a>
+          <a href="./proyectos-entregados.html">Proyectos entregados</a>
+          <a href="./proyectos-entregados.html#edificacion-entregada">Edificación</a>
+          <a href="./proyectos-entregados.html#comerciales-entregados">Obras comerciales</a>
+          <a href="./proyectos-entregados.html#publicas-entregadas">Obras públicas</a>
+        </nav>
       </div>
-      <div class="nosotros-footer-bottom">
-        <small>© 2026 Constructora Moreno Linch · Trujillo, Perú</small>
-        <a class="nosotros-footer-brand" href="./index.html" aria-label="Constructora Moreno Linch, inicio"><img src="./assets/cml-logo-blanco.png" width="1500" height="363" alt="Constructora Moreno Linch"></a>
-        <a class="footer-top-button nosotros-footer-top" href="#contenido" aria-label="Volver arriba" title="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></a>
-      </div>
+      <a class="services-footer-brand" href="./index.html" aria-label="Constructora Moreno Linch, inicio">
+        <img src="./assets/cml-logo-blanco.png" width="1500" height="363" alt="Constructora Moreno Linch" loading="lazy" decoding="async">
+      </a>
+      <small class="services-footer-copyright">© 2026 Constructora Moreno Linch · Trujillo, Perú</small>
     </div>
   </footer>
+  <a class="services-to-top" href="#arriba" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+  </a>
 </body>
 </html>

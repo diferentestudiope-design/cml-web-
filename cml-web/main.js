@@ -219,6 +219,12 @@ menu.addEventListener("click", () => {
 nav.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMenu();
 });
+if (header?.classList.contains("services-header")) {
+  header.querySelector(".header-contact").addEventListener("click", closeMenu);
+  matchMedia("(min-width: 1440px)").addEventListener("change", (event) => {
+    if (event.matches) closeMenu();
+  });
+}
 document.addEventListener("click", (event) => {
   for (const dropdown of projectMenus) {
     if (!dropdown.contains(event.target)) dropdown.open = false;
