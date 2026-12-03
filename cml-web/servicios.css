@@ -1,6 +1,7 @@
 .services-page {
   --services-surface: #fff;
   --services-card: #f2f2f1;
+  --services-card-highlight: #f2dbd1;
   --services-container: min(84%, 1320px);
   background: var(--services-surface);
   color: var(--ink);
@@ -321,14 +322,14 @@
 }
 
 .services-card:focus-within {
-  --services-card-fill: var(--lime);
+  --services-card-fill: var(--services-card-highlight);
   --services-arrow-fill: var(--hero-accent);
   --services-arrow-ink: #fff;
 }
 
 @media (hover: hover) {
   .services-card:hover {
-    --services-card-fill: var(--lime);
+    --services-card-fill: var(--services-card-highlight);
     --services-arrow-fill: var(--hero-accent);
     --services-arrow-ink: #fff;
   }
