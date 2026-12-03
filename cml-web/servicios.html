@@ -8,7 +8,7 @@
   <title>Servicios | Constructora Moreno Linch</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="./styles.css?v=header-services-15">
-  <link rel="stylesheet" href="./servicios.css?v=services-color-1">
+  <link rel="stylesheet" href="./servicios.css?v=services-cover-1">
   <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
   <script src="./main.js?v=header-services-7" defer></script>
   <script src="./servicios.js?v=services-motion-1" defer></script>
@@ -41,22 +41,33 @@
     <a class="header-contact" href="#contacto"><span class="pill header-cta">Contáctenos<span class="services-pill-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></span></a>
   </header>
   <main id="contenido" class="services-page-layout">
+    <section class="services-hero" aria-labelledby="services-hero-title">
+      <img class="services-hero-image" src="./assets/fachadas/infinity.jpg" width="1024" height="768" alt="" fetchpriority="high">
+      <div class="services-hero-content">
+        <nav class="services-breadcrumb" aria-label="Ruta de navegación">
+          <a href="./index.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Servicios</span>
+        </nav>
+        <h1 id="services-hero-title">Nuestros servicios</h1>
+      </div>
+    </section>
     <section class="services-showcase" id="servicios" aria-labelledby="services-title">
       <div class="services-mosaic">
         <div class="services-intro">
           <p class="services-eyebrow" data-services-reveal>Nuestros servicios</p>
-          <h1 id="services-title" data-services-reveal>Conoce algunos de los <span>servicios <em>que ofrecemos</em></span></h1>
+          <h2 id="services-title" data-services-reveal>Conoce algunos de los <span>servicios <em>que ofrecemos</em></span></h2>
           <a class="pill services-explore" href="#servicio-diseno" data-services-reveal>Explorar servicios<span class="services-pill-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
         </div>
         <div class="services-grid">
           <div class="services-column services-column--right">
             <article class="services-card" id="servicio-diseno" aria-labelledby="titulo-diseno" data-services-reveal>
               <figure class="services-card-image">
-                <img src="./assets/entregados/residencia-club-el-golf.jpg" width="900" height="556" alt="Residencia en el Club El Golf" fetchpriority="high" decoding="async">
+                <img src="./assets/entregados/residencia-club-el-golf.jpg" width="900" height="556" alt="Residencia en el Club El Golf" decoding="async">
               </figure>
               <div class="services-card-content">
                 <svg class="services-card-icon" viewBox="3 3 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="m5 18 13-13 5 5-13 13H5zM10 13l2.5 2.5M14 9l2.5 2.5M5 18l5 5"/></svg>
-                <h2 id="titulo-diseno">Diseño y construcción</h2>
+                <h3 id="titulo-diseno">Diseño y construcción</h3>
                 <p>Unimos arquitectura y ejecución en cada etapa de tu proyecto.</p>
               </div>
               <a class="services-card-arrow" href="#contacto" aria-label="Consultar por diseño y construcción">
@@ -69,7 +80,7 @@
               </figure>
               <div class="services-card-content">
                 <svg class="services-card-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 26h26M6 26V7l10-4v23m0-15h10v15M10 10v2m0 4v2m0 4v2m11-9v2m0 4v2"/></svg>
-                <h2 id="titulo-residencial">Desarrollo residencial</h2>
+                <h3 id="titulo-residencial">Desarrollo residencial</h3>
                 <p>Diseñamos y construimos viviendas y edificios multifamiliares.</p>
               </div>
               <a class="services-card-arrow" href="#contacto" aria-label="Consultar por desarrollo residencial">
@@ -84,7 +95,7 @@
               </figure>
               <div class="services-card-content">
                 <svg class="services-card-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14v12h22V14M3 14l3-8h20l3 8M3 14a4 4 0 0 0 6.5 3 4 4 0 0 0 6.5 0 4 4 0 0 0 6.5 0 4 4 0 0 0 6.5-3M13 26v-6h6v6"/></svg>
-                <h2 id="titulo-comercial">Obras comerciales</h2>
+                <h3 id="titulo-comercial">Obras comerciales</h3>
                 <p>Construimos espacios para empresas e instituciones.</p>
               </div>
               <a class="services-card-arrow" href="#contacto" aria-label="Consultar por obras comerciales">
@@ -97,7 +108,7 @@
               </figure>
               <div class="services-card-content">
                 <svg class="services-card-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a12 12 0 0 1 24 0v4a7 7 0 0 1-7 7h-2M4 16h5v7H7a3 3 0 0 1-3-3zm24 0h-5v7h2a3 3 0 0 0 3-3z"/><rect x="13" y="25" width="6" height="4" rx="2"/></svg>
-                <h2 id="titulo-posventa">Atención y posventa</h2>
+                <h3 id="titulo-posventa">Atención y posventa</h3>
                 <p>Te acompañamos desde la compra hasta después de la entrega.</p>
               </div>
               <a class="services-card-arrow" href="#contacto" aria-label="Consultar por atención y posventa">
@@ -112,7 +123,7 @@
               </figure>
               <div class="services-card-content">
                 <svg class="services-card-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 13-7 13 7zM4 25h24M2 28h28M7 14v8m6-8v8m6-8v8m6-8v8"/></svg>
-                <h2 id="titulo-infraestructura">Infraestructura pública</h2>
+                <h3 id="titulo-infraestructura">Infraestructura pública</h3>
                 <p>Construimos y renovamos espacios de uso público.</p>
               </div>
               <a class="services-card-arrow" href="#contacto" aria-label="Consultar por infraestructura pública">
