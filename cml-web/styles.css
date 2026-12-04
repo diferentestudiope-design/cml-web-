@@ -847,7 +847,8 @@ footer.inner-footer { padding-top: 0; }
   color: #103e63;
 }
 .portfolio-feature-photo { position: relative; overflow: hidden; }
-.portfolio-feature-photo img { position: absolute; inset: 0; object-position: center 40%; }
+.portfolio-feature-photo img,
+.portfolio-feature-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .portfolio-feature-label {
   display: grid;
   align-content: center;
@@ -1388,14 +1389,11 @@ footer.inner-footer { padding-top: 0; }
   [data-reveal="photo"].is-visible, [data-reveal="photo"]:focus-within { scale: 1; }
   .home-stagger > .is-visible:nth-child(2) { transition-delay: 90ms; }
   .home-stagger > .is-visible:nth-child(3) { transition-delay: 180ms; }
-  .portfolio-feature img { transition: transform .55s ease; }
   .portfolio-feature-arrow { transition: transform .25s ease; }
-  .portfolio-feature:focus-visible img { transform: scale(1.04); }
-  .portfolio-feature:focus-visible .portfolio-feature-arrow { transform: translate(3px, -3px); }
+  .portfolio-feature-label:focus-visible .portfolio-feature-arrow { transform: translate(3px, -3px); }
   .home-service[open] .service-copy { animation: home-answer-in .3s ease-out both; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .portfolio-feature:hover img { transform: scale(1.04); }
   .portfolio-feature:hover .portfolio-feature-arrow { transform: translate(3px, -3px); }
 }
 @media (prefers-reduced-motion: reduce) {
