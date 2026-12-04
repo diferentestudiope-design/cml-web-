@@ -2,17 +2,6 @@ const contactEmail = "torresdelmall@morenolinch.com";
 
 const interest = document.querySelector("#interes");
 const catalog = document.querySelector("#project-catalog");
-const projectsMenu = document.querySelector("#menu-actuales");
-
-if (projectsMenu && typeof currentProjects !== "undefined") {
-  for (const project of currentProjects) {
-    const link = document.createElement("a");
-    link.href = project.href;
-    link.textContent = project.name;
-    projectsMenu.append(link);
-  }
-}
-
 if (catalog && typeof currentProjects !== "undefined" && typeof createProjectCard === "function") {
   const limit = Number(catalog.dataset.limit || currentProjects.length);
   for (const project of currentProjects.slice(0, limit)) {
@@ -163,11 +152,62 @@ if (hero) {
 const menu = document.querySelector(".menu");
 const nav = document.querySelector("#navegacion");
 const projectMenus = [...nav.querySelectorAll(".projects-menu")];
-
+const menuClose = nav.querySelector(".site-menu-close");
+const menuBackdrop = header.querySelector(".site-menu-backdrop");
+const menuBackground = [
+  ...document.querySelectorAll("body > :is(main, footer, .skip, .interior-to-top)"),
+  ...header.querySelectorAll(":scope > :is(.brand, .header-contact, .interior-header-phone)"),
+];
+let blockedMenuBackground = [];
+const currentMenuProjects = nav.querySelector(".site-current-projects");
 const deliveredMenu = document.querySelector("#menu-entregados");
+const deliveredMenuLinks = deliveredMenu.querySelector(".site-project-links");
+let loadingDeliveredMenu = false;
+
+if (currentMenuProjects && typeof currentProjects !== "undefined") {
+  const projectGroups = [
+    { status: "available", label: "En venta" },
+    { status: "upcoming", label: "Próximos lanzamientos" },
+    { status: "sold", label: "Vendidos" },
+  ];
+
+  for (const groupData of projectGroups) {
+    const projects = currentProjects.filter((project) => project.status === groupData.status);
+    if (!projects.length) continue;
+
+    const group = document.createElement("section");
+    group.className = "site-project-group";
+    const heading = document.createElement("h3");
+    heading.className = "site-project-group-title";
+    heading.textContent = groupData.label;
+    group.append(heading);
+
+    for (const project of projects) {
+      const link = document.createElement("a");
+      link.className = "site-project-item";
+      link.href = "./proyectos-actuales.html#proyecto-" + project.id;
+
+      const image = document.createElement("img");
+      image.src = "./assets/" + project.image;
+      image.alt = "";
+      image.width = 44;
+      image.height = 44;
+      image.loading = "lazy";
+      image.decoding = "async";
+
+      const name = document.createElement("span");
+      name.textContent = project.name;
+      link.append(image, name);
+      group.append(link);
+    }
+
+    currentMenuProjects.append(group);
+  }
+}
 
 async function loadDeliveredMenu() {
-  if (!deliveredMenu.open || deliveredMenu.querySelector(".delivered-menu-group")) return;
+  if (!deliveredMenu.open || loadingDeliveredMenu || deliveredMenuLinks.querySelector(".delivered-menu-group")) return;
+  loadingDeliveredMenu = true;
   try {
     let catalogPage = document;
     if (!document.querySelector(".delivered-category")) {
@@ -176,7 +216,7 @@ async function loadDeliveredMenu() {
       catalogPage = new DOMParser().parseFromString(await response.text(), "text/html");
     }
 
-    for (const categoryLink of deliveredMenu.querySelectorAll(":scope > a[href*='#']")) {
+    for (const categoryLink of deliveredMenuLinks.querySelectorAll(":scope > a[href*='#']")) {
       const category = catalogPage.getElementById(categoryLink.hash.slice(1));
       if (!category) continue;
       const group = document.createElement("details");
@@ -197,49 +237,89 @@ async function loadDeliveredMenu() {
     }
   } catch {
     // The category links still work when the catalog cannot be fetched.
+  } finally {
+    loadingDeliveredMenu = false;
   }
 }
 deliveredMenu.addEventListener("toggle", loadDeliveredMenu);
 
-function closeMenu() {
+function drawerIsOpen() {
+  return menu.getAttribute("aria-expanded") === "true";
+}
+
+function closeMenu(restoreFocus = false) {
+  const wasOpen = drawerIsOpen();
   menu.setAttribute("aria-expanded", "false");
   menu.setAttribute("aria-label", "Abrir menú");
   document.body.classList.remove("menu-open");
-  for (const dropdown of projectMenus) dropdown.open = false;
+  for (const element of blockedMenuBackground) element.inert = false;
+  blockedMenuBackground = [];
+  for (const dropdown of nav.querySelectorAll("details[open]")) dropdown.open = false;
+  if (wasOpen && restoreFocus) menu.focus({ preventScroll: true });
 }
-menu.addEventListener("click", () => {
-  if (menu.getAttribute("aria-expanded") === "true") closeMenu();
-  else {
-    menu.setAttribute("aria-expanded", "true");
-    menu.setAttribute("aria-label", "Cerrar menú");
-    document.body.classList.add("menu-open");
-  }
-});
-nav.addEventListener("click", (event) => {
-  if (event.target.closest("a")) closeMenu();
-});
-if (header?.classList.contains("interior-header")) {
-  header.querySelector(".header-contact").addEventListener("click", closeMenu);
-  header.querySelector(".interior-menu-backdrop")?.addEventListener("click", closeMenu);
-  matchMedia("(min-width: 1440px)").addEventListener("change", (event) => {
-    if (event.matches) closeMenu();
+
+function openMenu() {
+  menu.setAttribute("aria-expanded", "true");
+  menu.setAttribute("aria-label", "Cerrar menú");
+  document.body.classList.add("menu-open");
+  blockedMenuBackground = menuBackground.filter((element) => !element.inert);
+  for (const element of blockedMenuBackground) element.inert = true;
+  nav.scrollTop = 0;
+  requestAnimationFrame(() => {
+    if (drawerIsOpen()) menuClose.focus({ preventScroll: true });
   });
 }
+
+function updateMenuLayout() {
+  const layout = getComputedStyle(menu).display === "none" ? "desktop" : "drawer";
+  if (nav.dataset.layout === layout) return;
+  closeMenu();
+  nav.dataset.layout = layout;
+}
+menu.addEventListener("click", () => {
+  if (drawerIsOpen()) closeMenu(true);
+  else openMenu();
+});
+menuClose.addEventListener("click", () => closeMenu(true));
+menuBackdrop.addEventListener("click", () => closeMenu(true));
+nav.addEventListener("click", (event) => {
+  if (!event.target.closest("a")) return;
+  if (drawerIsOpen()) closeMenu(true);
+  else closeMenu();
+});
+updateMenuLayout();
+window.addEventListener("resize", updateMenuLayout);
+if ("ResizeObserver" in window) new ResizeObserver(updateMenuLayout).observe(menu);
+
 document.addEventListener("click", (event) => {
   for (const dropdown of projectMenus) {
     if (!dropdown.contains(event.target)) dropdown.open = false;
   }
 });
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Tab" && drawerIsOpen()) {
+    const links = Array.from(nav.querySelectorAll("button, a[href], summary"))
+      .filter((element) => element.offsetWidth > 0 && getComputedStyle(element).visibility === "visible");
+    const first = links[0];
+    const last = links.at(-1);
+    if (!nav.contains(document.activeElement) || (!event.shiftKey && document.activeElement === last)) {
+      event.preventDefault();
+      first?.focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    }
+  }
   if (event.key !== "Escape") return;
   const openCategory = deliveredMenu.open && deliveredMenu.querySelector(".delivered-menu-group[open]");
   const openDropdown = openCategory || projectMenus.find((dropdown) => dropdown.open);
   if (openDropdown) {
+    event.preventDefault();
     openDropdown.open = false;
     openDropdown.querySelector("summary").focus();
-  } else if (menu.getAttribute("aria-expanded") === "true") {
-    closeMenu();
-    menu.focus();
+  } else if (drawerIsOpen()) {
+    event.preventDefault();
+    closeMenu(true);
   }
 });
 
