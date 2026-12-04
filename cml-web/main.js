@@ -21,6 +21,35 @@ if (catalog && typeof currentProjects !== "undefined" && typeof createProjectCar
     catalog.append(card);
   }
 }
+
+const corporateVideoTrigger = document.querySelector("#corporate-video-open");
+const corporateVideoDialog = document.querySelector("#corporate-video-dialog");
+const corporateVideoPlayer = corporateVideoDialog?.querySelector("video");
+const corporateVideoClose = corporateVideoDialog?.querySelector("[data-video-close]");
+if (corporateVideoTrigger && corporateVideoDialog && corporateVideoPlayer) {
+  corporateVideoTrigger.addEventListener("click", () => {
+    corporateVideoDialog.showModal();
+    corporateVideoPlayer.play().catch(() => {
+      corporateVideoPlayer.controls = true;
+    });
+  });
+
+  const stopCorporateVideo = () => {
+    corporateVideoPlayer.pause();
+    if (corporateVideoPlayer.readyState > 0) corporateVideoPlayer.currentTime = 0;
+    if (corporateVideoDialog.open) corporateVideoDialog.close();
+  };
+
+  corporateVideoClose?.addEventListener("click", stopCorporateVideo);
+  corporateVideoDialog.addEventListener("click", (event) => {
+    if (event.target === corporateVideoDialog) stopCorporateVideo();
+  });
+  corporateVideoDialog.addEventListener("close", () => {
+    corporateVideoPlayer.pause();
+    if (corporateVideoPlayer.readyState > 0) corporateVideoPlayer.currentTime = 0;
+  });
+}
+
 if (interest && typeof typologies !== "undefined") {
   for (const typology of typologies) {
     interest.add(new Option(typology.name + " · " + typology.rooms, typology.id));

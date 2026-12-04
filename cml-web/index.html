@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#151518">
   <title>Constructora Moreno Linch | Vivienda, comercio e infraestructura</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@600&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=menu-contact-career-3">
+  <link rel="stylesheet" href="./styles.css?v=corporate-video-modal-2">
   <script>
     if (["#proyecto", "#experiencia"].includes(location.hash)) {
       location.replace("./nosotros.html" + location.hash);
@@ -15,7 +15,7 @@
   </script>
   <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
   <script src="./trayectoria.js?v=trayectoria-motion-1" defer></script>
-  <script src="./main.js?v=header-services-5" defer></script>
+  <script src="./main.js?v=corporate-video-modal-2" defer></script>
   <script src="./equipo-inicio.js?v=equipo-retrato-motion-5" defer></script>
 </head>
 <body>
@@ -88,10 +88,10 @@
       <div class="portfolio-body">
         <article class="portfolio-feature" data-reveal>
           <div class="portfolio-feature-photo">
-            <video controls playsinline preload="none" poster="./assets/corporativo-cml-poster.jpg" aria-label="Video corporativo de Constructora Moreno Linch">
-              <source src="./assets/corporativo-cml.mp4" type="video/mp4">
-              Tu navegador no puede reproducir este video.
-            </video>
+            <button class="portfolio-video-cover" id="corporate-video-open" type="button" aria-haspopup="dialog" aria-controls="corporate-video-dialog" aria-label="Reproducir video corporativo de Moreno Linch a pantalla completa">
+              <img src="./assets/corporativo-cml-poster.jpg" alt="" loading="lazy" decoding="async">
+              <span class="portfolio-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1 1 0 0 1 0 1.8l-10 6.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg></span>
+            </button>
           </div>
           <a class="portfolio-feature-label" href="./nosotros.html" aria-label="Conoce Constructora Moreno Linch">
             <span class="portfolio-feature-arrow" aria-hidden="true">↗</span>
@@ -115,6 +115,14 @@
         </div>
       </div>
     </section>
+
+    <dialog class="corporate-video-dialog" id="corporate-video-dialog" aria-label="Video corporativo de Constructora Moreno Linch">
+      <button class="corporate-video-close" type="button" data-video-close aria-label="Cerrar video">×</button>
+      <video controls playsinline preload="none" poster="./assets/corporativo-cml-poster.jpg" aria-label="Video corporativo de Constructora Moreno Linch">
+        <source src="./assets/corporativo-cml.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+    </dialog>
 
     <section class="project-collage" id="galeria-cml" aria-labelledby="galeria-cml-titulo">
       <div class="project-collage-scene">
