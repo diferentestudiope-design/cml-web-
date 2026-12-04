@@ -9,11 +9,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="./styles.css?v=menu-contact-career-3">
   <link rel="stylesheet" href="./interiores.css?v=menu-contact-career-2">
-  <link rel="stylesheet" href="./proyectos-actuales.css?v=catalogo-3">
-  <link rel="stylesheet" href="./navegacion.css?v=menu-proyectos-2">
+  <link rel="stylesheet" href="./proyectos-actuales.css?v=abril-cml-1">
   <script src="./proyectos.js?v=abril-cml-1" defer></script>
-  <script src="./proyectos-actuales.js?v=catalogo-3" defer></script>
-  <script src="./main.js?v=menu-proyectos-2" defer></script>
+  <script src="./proyectos-actuales.js?v=abril-cml-1" defer></script>
+  <script src="./main.js?v=interiores-1" defer></script>
   <script src="./interiores.js?v=interiores-1" defer></script>
 </head>
 <body class="interior-page projects-list-page" id="arriba">
@@ -22,40 +21,23 @@
     <a class="brand" href="./index.html" aria-label="Constructora Moreno Linch, inicio"><img class="brand-logo" src="./assets/cml-logo-blanco.png" width="1500" height="363" alt="Constructora Moreno Linch"></a>
     <button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="menu-line menu-line-top" d="M4 8h16"/><path class="menu-line menu-line-bottom" d="M4 16h16"/></svg></button>
     <nav id="navegacion" aria-label="Principal">
-      <div class="site-menu-heading">
-        <a class="site-menu-brand" href="./index.html"><img src="./assets/cml-logo-blanco.png" width="1500" height="363" alt="Constructora Moreno Linch, inicio"></a>
-        <button class="site-menu-close" type="button" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button>
-      </div>
       <a href="./index.html">Inicio</a>
       <a href="./nosotros.html">Nosotros</a>
       <a href="./premios.html">Premios</a>
       <a href="./equipo.html">Equipo</a>
       <a href="./servicios.html">Servicios</a>
-      <details class="projects-menu" id="menu-actuales" name="site-project-menu">
-        <summary>Proyectos actuales</summary>
-        <div class="site-project-links">
-          <a class="site-project-all" href="./proyectos-actuales.html#departamentos" aria-current="page">Ver todos los proyectos</a>
-          <div class="site-current-projects"></div>
-        </div>
-      </details>
-      <details class="projects-menu" id="menu-entregados" name="site-project-menu">
-        <summary>Proyectos entregados</summary>
-        <div class="site-project-links">
-          <a class="site-project-all" href="./proyectos-entregados.html">Ver obras entregadas</a>
-          <a href="./proyectos-entregados.html#edificacion-entregada">Edificación</a>
-          <a href="./proyectos-entregados.html#comerciales-entregados">Obras comerciales</a>
-          <a href="./proyectos-entregados.html#publicas-entregadas">Obras públicas</a>
-        </div>
+      <details class="projects-menu" id="menu-actuales"><summary><a href="./proyectos-actuales.html" aria-current="page">Proyectos actuales</a></summary><a href="./proyectos-actuales.html#departamentos">Ver todos los proyectos</a></details>
+      <details class="projects-menu" id="menu-entregados">
+        <summary><a href="./proyectos-entregados.html">Proyectos entregados</a></summary>
+        <a href="./proyectos-entregados.html">Ver obras entregadas</a>
+        <a href="./proyectos-entregados.html#edificacion-entregada">Edificación</a>
+        <a href="./proyectos-entregados.html#comerciales-entregados">Obras comerciales</a>
+        <a href="./proyectos-entregados.html#publicas-entregadas">Obras públicas</a>
       </details>
       <a class="menu-utility-link" href="./contacto.html">Contacto</a>
       <a class="menu-utility-link" href="./trabaja-con-nosotros.html">Trabaja con nosotros</a>
-      <div class="site-menu-info">
-        <p>Información de contacto</p>
-        <a class="site-menu-phone" href="tel:+51987819822">987 819 822</a>
-        <a class="site-menu-contact" href="mailto:torresdelmall@morenolinch.com">torresdelmall@morenolinch.com</a>
-      </div>
     </nav>
-    <div class="site-menu-backdrop" aria-hidden="true"></div>
+    <div class="interior-menu-backdrop" aria-hidden="true"></div>
     <a class="interior-header-phone" href="tel:+51987819822">
       <span class="header-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5 10 7.8 8 10a13 13 0 0 0 6 6l2.2-2 4.3 2.5v2A2.5 2.5 0 0 1 18 21 17 17 0 0 1 3 6a2.5 2.5 0 0 1 2.5-2.5z"/></svg></span>
       <span>987 819 822</span>
@@ -65,7 +47,7 @@
 
   <main id="contenido">
     <section class="interior-hero" aria-labelledby="projects-hero-title">
-      <img class="interior-hero-image projects-hero-image" src="./assets/fachadas/torres-del-mall.jpg" width="1024" height="576" alt="Fachada de Torres del Mall en Trujillo" fetchpriority="high">
+      <img class="interior-hero-image" src="./assets/proyectos-cml/legend.jpg" width="1200" height="900" alt="Edificio residencial Legend en Trujillo" fetchpriority="high">
       <div class="interior-hero-content projects-hero-content">
         <nav class="interior-breadcrumb" aria-label="Ruta de navegación">
           <a href="./index.html">Inicio</a>
@@ -73,26 +55,21 @@
           <span aria-current="page">Proyectos actuales</span>
         </nav>
         <h1 id="projects-hero-title">Proyectos actuales</h1>
-        <p>Encuentra departamentos en Trujillo y conoce los próximos lanzamientos.</p>
+        <p>Espacios para vivir la ciudad y sentirte en casa.</p>
         <a class="pill interior-pill projects-hero-cta" href="#departamentos">Explorar proyectos<span class="interior-pill-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
       </div>
     </section>
 
     <section class="projects-catalog-section" id="departamentos" aria-labelledby="projects-catalog-title">
       <div class="projects-catalog-wrap">
-        <h2 class="projects-catalog-heading" id="projects-catalog-title" data-interior-reveal>Descubre tu próximo <em>departamento.</em></h2>
-
-        <div class="projects-filters" role="group" aria-label="Filtros de proyectos" data-interior-reveal>
-          <label class="projects-filter" for="projects-search">
-            <span>Buscar proyecto</span>
-            <span class="projects-search">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-              <input id="projects-search" type="search" placeholder="Nombre o ubicación" autocomplete="off">
-            </span>
-          </label>
-          <label class="projects-filter" for="projects-status">
-            <span>Estado</span>
-            <span class="projects-select-wrap">
+        <div class="projects-catalog-heading" data-interior-reveal>
+          <div class="projects-catalog-title-group">
+            <p class="projects-eyebrow">VIVIENDA MORENO LINCH</p>
+            <h2 id="projects-catalog-title">Descubre tu próximo <em>departamento.</em></h2>
+          </div>
+          <div class="projects-selects" aria-label="Filtros de proyectos">
+            <label class="projects-select-wrap" for="projects-status">
+              <span class="visually-hidden">Filtrar por estado</span>
               <select id="projects-status">
                 <option value="all">Todos los estados</option>
                 <option value="available">En venta</option>
@@ -100,11 +77,9 @@
                 <option value="sold">Vendidos</option>
               </select>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-            </span>
-          </label>
-          <label class="projects-filter" for="projects-zone">
-            <span>Zona</span>
-            <span class="projects-select-wrap">
+            </label>
+            <label class="projects-select-wrap" for="projects-zone">
+              <span class="visually-hidden">Filtrar por zona</span>
               <select id="projects-zone">
                 <option value="all">Todas las zonas</option>
                 <option value="el-recreo">El Recreo</option>
@@ -114,19 +89,22 @@
                 <option value="por-anunciar">Por anunciar</option>
               </select>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-            </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="projects-catalog-toolbar" data-interior-reveal>
+          <label class="projects-search" for="projects-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="projects-search" type="search" placeholder="Busca por proyecto o ubicación" autocomplete="off">
           </label>
-        </div>
-
-        <div class="projects-catalog-toolbar">
           <p id="projects-results" aria-live="polite" aria-atomic="true"></p>
-          <button class="projects-clear-filters" type="button" data-projects-reset hidden>Limpiar filtros</button>
         </div>
 
-        <div class="projects-listing" id="projects-listing-grid"></div>
+        <div class="projects-listing-grid" id="projects-listing-grid" aria-label="Proyectos residenciales"></div>
         <div class="projects-empty" id="projects-empty" hidden>
           <p>No encontramos proyectos con esos filtros.</p>
-          <button class="pill interior-pill projects-reset" type="button" data-projects-reset>Ver todos los proyectos<span class="interior-pill-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></button>
+          <button class="pill interior-pill projects-reset" type="button">Ver todos los proyectos<span class="interior-pill-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></span></button>
         </div>
         <p class="projects-note">Imágenes, áreas y características referenciales. Consulta disponibilidad y precios vigentes con nuestro equipo.</p>
       </div>
