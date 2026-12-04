@@ -279,6 +279,7 @@ if (hero) {
   const heroTitleLead = heroTitle.querySelector("span");
   const heroTitleEnding = heroTitle.querySelector("em");
   const heroDescription = document.querySelector(".hero-actions p");
+  const heroProjectCaption = document.querySelector(".hero-caption span:last-child");
   const playback = document.querySelector(".slide-playback");
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   let currentSlide = 0;
@@ -289,10 +290,11 @@ if (hero) {
   function showSlide(index) {
     if (index === currentSlide) return;
     currentSlide = index;
-    const { title, ending, description } = slides[index].dataset;
+    const { title, ending, description, caption } = slides[index].dataset;
     heroTitleLead.textContent = title;
     heroTitleEnding.textContent = ending;
     heroDescription.textContent = description;
+    heroProjectCaption.textContent = caption;
     if (!motionPreference.matches) {
       for (const element of [heroTitle, heroDescription]) {
         element.animate([{ opacity: .25, translate: "0 10px" }, { opacity: 1, translate: "0 0" }], {
