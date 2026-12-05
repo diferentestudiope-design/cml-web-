@@ -7,7 +7,7 @@
 }
 
 .career-hero::before {
-  background: linear-gradient(90deg, #102327eb, #10232730 80%), linear-gradient(0deg, #10232788, transparent 60%);
+  background: linear-gradient(90deg, #1163A8EB, #1163A830 80%), linear-gradient(0deg, #1163A888, transparent 60%);
 }
 
 .career-hero::after {
@@ -42,7 +42,7 @@
 
 .career-invite-card {
   padding: clamp(24px, 3vw, 40px);
-  background: #f4dac8;
+  background: #FFFEF4;
 }
 
 .career-portraits {
@@ -55,7 +55,7 @@
   width: clamp(44px, 4.7vw, 60px);
   height: auto;
   aspect-ratio: 1;
-  border: 2px solid #f4dac8;
+  border: 2px solid #FFFEF4;
   border-radius: 50%;
   object-position: center 40%;
 }
@@ -88,7 +88,7 @@
 }
 
 .career-text-link span {
-  color: #9e3d11;
+  color: #D85D1E;
   transition: translate .22s ease;
 }
 
@@ -105,10 +105,10 @@
   min-width: 0;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 94% -12%, #e0824ed6 0%, #b951299f 18%, transparent 54%),
-    radial-gradient(ellipse at 62% 146%, #4f6456 4%, #29413f 33%, transparent 68%),
-    linear-gradient(120deg, #181e1e 16%, #231d1a 95%);
-  color: #fff;
+    radial-gradient(ellipse at 94% -12%, #ED6E25D6 0%, #ED6E259F 18%, transparent 54%),
+    radial-gradient(ellipse at 62% 146%, #1163A8 4%, #1163A8 33%, transparent 68%),
+    linear-gradient(120deg, #1163A8 16%, #1163A8 95%);
+  color: #FFFEF4;
   touch-action: pan-y;
 }
 
@@ -146,8 +146,8 @@
   height: 3px;
   margin-bottom: 24px;
   border-radius: 4px;
-  background: #ffa16e;
-  box-shadow: 34px 0 #ffa16e99, 68px 0 #ffa16e4d;
+  background: #ED6E25;
+  box-shadow: 34px 0 #ED6E2599, 68px 0 #ED6E254D;
   content: "";
 }
 
@@ -156,7 +156,7 @@
   align-items: center;
   gap: 11px;
   margin-top: 24px;
-  color: #fff2e6;
+  color: #FFFEF4;
   font-size: .89rem;
   font-weight: 700;
 }
@@ -166,10 +166,10 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 1px solid #ffffff5e;
+  border: 1px solid #FFFEF45E;
   border-radius: 50%;
-  background: #14282b;
-  color: #fff;
+  background: #1163A8;
+  color: #FFFEF4;
   font-size: .7rem;
   font-weight: 800;
 }
@@ -188,9 +188,9 @@
   width: 46px;
   height: 46px;
   place-items: center;
-  border: 1px solid #ffffff75;
+  border: 1px solid #FFFEF475;
   border-radius: 50%;
-  background: #fff;
+  background: #FFFEF4;
   color: var(--ink);
   font-size: 1.17rem;
   line-height: 1;
@@ -198,8 +198,8 @@
 }
 
 .career-slider-controls button:is(:hover, :focus-visible, [aria-pressed="true"]) {
-  border-color: #ffc5a3;
-  background: #ffc5a3;
+  border-color: #FFFEF4;
+  background: #FFFEF4;
 }
 
 .career-slider-controls button[data-career-pause]::before {
@@ -249,8 +249,8 @@
   aspect-ratio: 1;
   place-items: center;
   border-radius: 50%;
-  background: #f2f0eb;
-  color: #9e3d11;
+  background: #FFFEF4;
+  color: #D85D1E;
 }
 
 .career-value-icon svg {
@@ -298,7 +298,7 @@
 }
 
 .career-roles-heading em {
-  color: #8f3a15;
+  color: #D85D1E;
   font-family: "Instrument Serif", var(--serif);
   font-size: 1.12em;
   font-weight: 400;
@@ -314,15 +314,15 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid #14282b29;
+  border: 1px solid #1163A829;
   border-radius: 20px;
   padding: clamp(23px, 4.2vw, 50px);
   transition: background .24s ease, border-color .24s ease;
 }
 
 .career-role-card:is(:hover, :focus-within) {
-  border-color: #14282b18;
-  background: #f5f2ed;
+  border-color: #1163A818;
+  background: #FFFEF4;
 }
 
 .career-role-copy {
@@ -381,7 +381,7 @@
   gap: 11px;
   border-radius: 999px;
   padding: 9px 16px;
-  background: #f0eee7;
+  background: #FFFEF4;
   color: var(--ink);
   font-size: .88rem;
   font-weight: 750;
@@ -396,8 +396,8 @@
 
 .career-role-card:hover .career-role-link,
 .career-role-link:focus-visible {
-  background: #a43d13;
-  color: #fff;
+  background: #D85D1E;
+  color: #FFFEF4;
 }
 
 .career-role-link:is(:hover, :focus-visible) span {
@@ -418,7 +418,7 @@
 }
 
 .trabaja-con-nosotros-page .career-footer::after {
-  background: linear-gradient(180deg, #15191af5 0%, #15191aec 42%, #442921de 64%, #a83f18 100%);
+  background: linear-gradient(180deg, #1163A8F5 0%, #1163A8EC 42%, #ED6E25DE 64%, #D85D1E 100%);
 }
 
 @media (min-width: 1600px) {

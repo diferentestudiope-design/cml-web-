@@ -1,6 +1,6 @@
 .team-page {
   overflow: hidden;
-  background: #f7f6f1;
+  background: #FFFEF4;
   color: var(--ink);
   font-family: Manrope, Inter, var(--sans);
   padding-block: clamp(56px, 6.8vw, 104px);
@@ -33,14 +33,14 @@
   overflow: hidden;
   border-radius: clamp(24px, 6.2vw, 38px);
   border-radius: clamp(24px, 6.2cqw, 38px);
-  box-shadow: 0 16px 44px #14282b0a;
+  box-shadow: 0 16px 44px #1163A80A;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.team-page-front { background: #e4e4df; }
+.team-page-front { background: #FFFEF4; }
 .team-page-back {
-  background: #dbe100;
-  color: #050505;
+  background: #ED6E25;
+  color: #1163A8;
   transform: rotateY(180deg);
 }
 .team-page-photo {
@@ -48,7 +48,7 @@
   inset: 0;
   margin: 0;
   overflow: hidden;
-  background: #e4e4df;
+  background: #FFFEF4;
 }
 .team-page-photo img,
 .team-page-back-photo img {
@@ -70,7 +70,7 @@
   overflow: hidden;
   border-radius: clamp(18px, 6.8vw, 40px);
   border-radius: clamp(18px, 6.8cqw, 40px);
-  background: #e4e4df;
+  background: #FFFEF4;
 }
 .team-page-toggle {
   position: absolute;
@@ -84,8 +84,8 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: #050505;
-  color: #fff;
+  background: #1163A8;
+  color: #FFFEF4;
   cursor: pointer;
   transition: transform .3s ease, background-color .35s ease;
 }
@@ -130,7 +130,7 @@
 .team-page-copy h3 {
   max-width: 18ch;
   margin: 0 0 14px;
-  color: #050505;
+  color: #1163A8;
   font-size: clamp(1.5rem, 5vw, 3rem);
   font-size: clamp(1.5rem, 8cqw, 3rem);
   font-weight: 700;
@@ -140,7 +140,7 @@
 .team-page-copy p {
   max-width: 34ch;
   margin: 0;
-  color: #121212;
+  color: #1163A8;
   font-size: clamp(1rem, 4vw, 2rem);
   font-size: clamp(1rem, 5.4cqw, 2rem);
   line-height: 1.6;
@@ -148,7 +148,7 @@
 .team-page-card:hover {
   translate: 0 -7px;
 }
-.team-page-card:hover .team-page-face { box-shadow: 0 24px 60px #14282b16; }
+.team-page-card:hover .team-page-face { box-shadow: 0 24px 60px #1163A816; }
 .team-page-card:hover .team-page-photo img,
 .team-page-card:hover .team-page-back-photo img { transform: scale(1.025); }
 .team-page-card.reveal-pending { opacity: 0; translate: 0 28px; transition: opacity .7s ease, translate .7s ease; }
@@ -159,7 +159,7 @@
 .team-page-card.is-visible:nth-child(6) { transition-delay: 180ms; }
 .team-page-disclaimer {
   margin: 20px 0 0;
-  color: #687270;
+  color: #1163A8;
   font-size: .8rem;
   text-align: right;
 }

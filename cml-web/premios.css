@@ -1,5 +1,5 @@
 .awards-highlights {
-  background: #fff;
+  background: #FFFEF4;
   color: var(--ink);
   font-family: Manrope, Inter, var(--sans);
   padding-block: clamp(84px, 10vw, 145px);
@@ -20,9 +20,9 @@
   min-height: 28px;
   margin: 0 0 clamp(14px, 2vw, 24px);
   padding: 3px 16px;
-  border: 1px solid #d8d9d5;
+  border: 1px solid #FFFEF4;
   border-radius: 999px;
-  color: #414b48;
+  color: #1163A8;
   font-size: clamp(.9rem, 1.3vw, 1.1rem);
   font-weight: 600;
   letter-spacing: 0;
@@ -38,7 +38,7 @@
   letter-spacing: -.055em;
 }
 .awards-section-heading h2 em {
-  color: #566731;
+  color: #ED6E25;
   font-family: "Playfair Display", Georgia, serif;
   font-size: 1.02em;
   font-style: italic;
@@ -60,7 +60,7 @@
   line-height: 1;
   letter-spacing: -.06em;
 }
-.awards-history-heading h2 em { color: #566731; }
+.awards-history-heading h2 em { color: #ED6E25; }
 .awards-highlight-grid {
   display: grid;
   align-items: stretch;
@@ -70,13 +70,13 @@
   min-width: 0;
   overflow: hidden;
   border-radius: clamp(24px, 2vw, 38px);
-  background: #f3f3f3;
+  background: #FFFEF4;
 }
 .awards-card-media {
   aspect-ratio: 1.13;
   margin: 0;
   overflow: hidden;
-  background: #e6e6e3;
+  background: #FFFEF4;
 }
 .awards-card-media img {
   display: block;
@@ -97,11 +97,11 @@
   justify-content: center;
   gap: 8px;
   margin: clamp(-88px, -7.1vw, -72px) auto clamp(-48px, -3.7vw, -34px);
-  border: 6px solid #fff;
+  border: 6px solid #FFFEF4;
   border-radius: 50%;
-  background: #fff;
+  background: #FFFEF4;
   color: var(--hero-accent);
-  box-shadow: 0 8px 30px #14282b12;
+  box-shadow: 0 8px 30px #1163A812;
 }
 .awards-card-seal svg { width: 35%; height: auto; }
 .awards-card-seal span {
@@ -128,7 +128,7 @@
   letter-spacing: -.04em;
 }
 .awards-history {
-  background: #fff;
+  background: #FFFEF4;
   color: var(--ink);
   font-family: Manrope, Inter, var(--sans);
   padding-block: clamp(84px, 9vw, 140px);
@@ -156,8 +156,8 @@
   justify-content: center;
   padding-top: 12%;
   border-radius: 50%;
-  background: #f3f3f3;
-  color: #080808;
+  background: #FFFEF4;
+  color: #1163A8;
 }
 .awards-medal-icon { width: 36%; height: auto; }
 .awards-count-disc {
@@ -173,8 +173,8 @@
   justify-content: center;
   gap: 8px;
   border-radius: 50%;
-  background: #dbe100;
-  color: #080808;
+  background: #ED6E25;
+  color: #1163A8;
 }
 .awards-count-disc .awards-count-number {
   display: inline-flex;
@@ -196,14 +196,14 @@
   letter-spacing: -.03em;
 }
 .awards-count-disc > span { font-size: clamp(1.2rem, 1.55vw, 1.7rem); line-height: 1.25; }
-.awards-timeline-list { border-top: 1px solid #d6d6d3; }
+.awards-timeline-list { border-top: 1px solid #FFFEF4; }
 .awards-timeline-row {
   display: grid;
   grid-template-columns: minmax(84px, 100px) minmax(0, 1fr) minmax(130px, 190px) 22px;
   align-items: center;
   gap: clamp(12px, 1.4vw, 22px);
   padding-block: clamp(22px, 2.2vw, 40px);
-  border-bottom: 1px solid #d6d6d3;
+  border-bottom: 1px solid #FFFEF4;
   color: var(--ink);
   transition: color .25s ease, translate .7s ease, opacity .7s ease;
 }
@@ -218,7 +218,7 @@
 .awards-timeline-category { font-size: clamp(1rem, 1.35vw, 1.55rem); line-height: 1.3; }
 .awards-timeline-year { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .awards-timeline-category { color: var(--muted); }
-.awards-timeline-row > svg { width: 20px; height: 20px; color: #566731; }
+.awards-timeline-row > svg { width: 20px; height: 20px; color: #ED6E25; }
 .awards-timeline-row:hover { color: var(--hero-accent); }
 .awards-timeline-row.reveal-pending { opacity: 0; translate: 16px 0; }
 .awards-timeline-row.reveal-pending.is-visible { opacity: 1; translate: 0 0; }

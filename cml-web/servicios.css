@@ -1,6 +1,6 @@
 .services-page {
-  --services-card: #f2f2f1;
-  --services-card-highlight: #f2dbd1;
+  --services-card: #FFFEF4;
+  --services-card-highlight: #FFFEF4;
   font-family: Manrope, Inter, var(--sans);
 }
 
@@ -29,10 +29,10 @@
 .services-eyebrow {
   display: inline-block;
   margin-bottom: 16px;
-  border: 1px solid #14282b45;
+  border: 1px solid #1163A845;
   border-radius: 999px;
   padding: 3px 14px;
-  color: #394746;
+  color: #1163A8;
   font-size: 1rem;
   line-height: 1.35;
 }
@@ -57,12 +57,12 @@
   margin-top: clamp(28px, 4.2vw, 49px);
   padding-inline: 24px 21px;
   background: var(--hero-accent);
-  color: #fff;
+  color: #FFFEF4;
   font-size: 1rem;
   gap: 25px;
 }
 
-.services-explore:is(:hover, :focus-visible) { background: #9e3d11; }
+.services-explore:is(:hover, :focus-visible) { background: #D85D1E; }
 
 .services-grid {
   display: grid;
@@ -111,7 +111,7 @@
   inset: 0;
   border-radius: var(--card-radius);
   background: var(--services-card-fill, var(--services-card));
-  mask-image: radial-gradient(circle at calc(100% - var(--arrow-size) / 2) calc(100% - var(--arrow-size) / 2), transparent calc(var(--arrow-size) * .77), #000 calc(var(--arrow-size) * .77 + .7px));
+  mask-image: radial-gradient(circle at calc(100% - var(--arrow-size) / 2) calc(100% - var(--arrow-size) / 2), transparent calc(var(--arrow-size) * .77), #1163A8 calc(var(--arrow-size) * .77 + .7px));
   transition: background-color .3s ease;
   content: "";
 }
@@ -160,7 +160,7 @@
   min-height: calc(3 * 1.65em);
   margin-top: 12px;
   margin-right: clamp(25px, 3.5vw, 44px);
-  color: #243a3a;
+  color: #1163A8;
   font-size: clamp(.95rem, 1.45vw, 1.05rem);
   line-height: 1.65;
 }
@@ -187,14 +187,14 @@
 .services-card:focus-within {
   --services-card-fill: var(--services-card-highlight);
   --services-arrow-fill: var(--hero-accent);
-  --services-arrow-ink: #fff;
+  --services-arrow-ink: #FFFEF4;
 }
 
 @media (hover: hover) {
   .services-card:hover {
     --services-card-fill: var(--services-card-highlight);
     --services-arrow-fill: var(--hero-accent);
-    --services-arrow-ink: #fff;
+    --services-arrow-ink: #FFFEF4;
   }
 }
 

@@ -38,36 +38,36 @@
   gap: 0;
   overflow: hidden;
   padding: 0;
-  border: 1px solid #14282b0c;
+  border: 1px solid #1163A80C;
   border-radius: 23px;
-  background: #fff;
-  box-shadow: 0 10px 30px #14282b10;
+  background: #FFFEF4;
+  box-shadow: 0 10px 30px #1163A810;
   transition: border-color .3s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1);
   scroll-margin-top: calc(var(--interior-header-height) + 18px);
 }
 
-.delivered-projects-page .delivered-list .delivered-project-card + .delivered-project-card { border-top: 1px solid #14282b0c; }
+.delivered-projects-page .delivered-list .delivered-project-card + .delivered-project-card { border-top: 1px solid #1163A80C; }
 .delivered-projects-page .delivered-project-card[hidden] { display: none !important; }
 
 .delivered-project-card:is(:hover, :focus-within) {
-  border-color: #bd4d1738;
-  box-shadow: 0 22px 45px #14282b1c;
+  border-color: #ED6E2538;
+  box-shadow: 0 22px 45px #1163A81C;
   transform: translateY(-6px);
 }
 
-.delivered-project-card:target { outline: 3px solid #bd4d1766; outline-offset: 4px; }
+.delivered-project-card:target { outline: 3px solid #ED6E2566; outline-offset: 4px; }
 
 .delivered-project-image {
   position: relative;
   overflow: hidden;
   aspect-ratio: .98;
-  background: #e7e4dc;
+  background: #FFFEF4;
 }
 
 .delivered-project-image::after {
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(180deg, transparent, #111c2070);
+  background: linear-gradient(180deg, transparent, #1163A870);
   content: "";
   opacity: .58;
   pointer-events: none;
@@ -95,8 +95,8 @@
   justify-items: center;
   gap: 16px;
   padding: 25px;
-  background: linear-gradient(145deg, #26383a, #14282b 70%, #70412b);
-  color: #fff;
+  background: linear-gradient(145deg, #1163A8, #1163A8 70%, #ED6E25);
+  color: #FFFEF4;
   text-align: center;
 }
 
@@ -104,7 +104,7 @@
   width: clamp(60px, 7vw, 92px);
   height: auto;
   fill: none;
-  stroke: #e29a70;
+  stroke: #ED6E25;
   stroke-width: 1.1;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -150,8 +150,8 @@
   gap: 7px;
   padding: 4px 11px 4px 9px;
   border-radius: 999px;
-  background: #edf1df;
-  color: #50602e;
+  background: #FFFEF4;
+  color: #ED6E25;
   font-size: .72rem;
   font-weight: 750;
   line-height: 1.1;
@@ -179,7 +179,7 @@
   display: -webkit-box;
   min-height: 6em;
   overflow: hidden;
-  color: #53615f;
+  color: #1163A8;
   font-size: .91rem;
   line-height: 1.5;
   -webkit-box-orient: vertical;
@@ -194,7 +194,7 @@
   justify-content: space-between;
   margin-top: auto;
   border: 0;
-  border-top: 1px solid #14282b17;
+  border-top: 1px solid #1163A817;
   border-radius: 0;
   padding: 13px 8px 0 0;
   background: transparent;
@@ -208,7 +208,7 @@
 
 .delivered-project-action .interior-pill-icon {
   --interior-dot-background: var(--hero-accent);
-  --interior-dot-color: #fff;
+  --interior-dot-color: #FFFEF4;
   margin-right: 8px;
 }
 
@@ -228,10 +228,10 @@
   padding: 0;
   background: var(--interior-surface);
   color: var(--ink);
-  box-shadow: 0 26px 80px #101c20a8;
+  box-shadow: 0 26px 80px #1163A8A8;
 }
 
-.delivered-dialog::backdrop { background: #10191bb8; backdrop-filter: blur(5px); }
+.delivered-dialog::backdrop { background: #1163A8B8; backdrop-filter: blur(5px); }
 
 .delivered-dialog-layout {
   display: grid;
@@ -241,7 +241,7 @@
 
 .delivered-dialog-image {
   min-height: 410px;
-  background: #e5e1d8;
+  background: #FFFEF4;
 }
 
 .delivered-dialog-image img,
@@ -278,7 +278,7 @@
 
 .delivered-dialog-copy > p:not(.delivered-dialog-category) {
   margin-top: 16px;
-  color: #53615f;
+  color: #1163A8;
   font-size: .98rem;
   line-height: 1.6;
 }
@@ -290,10 +290,10 @@
   border: 0;
   padding: 9px 17px 9px 20px;
   background: var(--hero-accent);
-  color: #fff;
+  color: #FFFEF4;
 }
 
-.delivered-dialog-close:is(:hover, :focus-visible) { background: #9e3d11; }
+.delivered-dialog-close:is(:hover, :focus-visible) { background: #D85D1E; }
 
 @media (max-width: 900px) {
   .delivered-projects-page .delivered-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
