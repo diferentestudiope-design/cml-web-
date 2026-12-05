@@ -192,6 +192,25 @@ if (hero) {
 const menu = document.querySelector(".menu");
 const nav = document.querySelector("#navegacion");
 const projectMenus = [...nav.querySelectorAll(".projects-menu")];
+const projectOverviewMenu = nav.querySelector("#menu-proyectos");
+
+if (projectOverviewMenu && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  projectOverviewMenu.addEventListener("pointerenter", () => {
+    projectOverviewMenu.open = true;
+  });
+  projectOverviewMenu.addEventListener("pointerleave", () => {
+    projectOverviewMenu.open = false;
+  });
+
+  projectOverviewMenu.querySelectorAll("[data-project-scroll]").forEach((link) => {
+    link.addEventListener("pointerenter", () => {
+      const target = document.getElementById(link.dataset.projectScroll);
+      if (!target) return;
+      target.scrollIntoView({ behavior: motionPreference.matches ? "auto" : "smooth", block: "start" });
+    });
+  });
+}
 
 function closeMenu() {
   menu.setAttribute("aria-expanded", "false");

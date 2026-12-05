@@ -443,8 +443,7 @@
   .interior-to-top-hidden { transform: translateY(36px); }
   .interior-to-top:hover { transform: translateY(-4px); }
   .interior-page:not(.menu-open) .interior-header-scrolled { animation: interior-header-slide .95s cubic-bezier(.215,.61,.355,1); }
-  .interior-header .projects-menu summary::after { transition: rotate .3s ease; }
-  .interior-header .projects-menu[open] > summary::after { rotate: 180deg; }
+  .interior-header .projects-menu summary::after { transition: transform .3s ease; }
 }
 
 @media (max-width: 570px) {
