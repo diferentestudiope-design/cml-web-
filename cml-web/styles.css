@@ -291,21 +291,20 @@ footer.section { padding-bottom: 35px; }
 }
 
 .projects-menu { position: relative; white-space: nowrap; }
-.projects-menu summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; }
+.projects-menu summary { display: flex; align-items: center; gap: .3em; list-style: none; cursor: pointer; }
 .projects-menu summary::-webkit-details-marker { display: none; }
 .projects-menu summary::after {
   content: "";
-  width: .48em;
-  height: .48em;
+  width: .62em;
+  height: .62em;
   flex: 0 0 auto;
-  margin-left: .15em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
+  border-right: clamp(1.6px, .075em, 3px) solid currentColor;
+  border-bottom: clamp(1.6px, .075em, 3px) solid currentColor;
+  transform: rotate(45deg);
   transform-origin: center;
-  transition: transform .24s ease;
+  transition: transform .28s cubic-bezier(.2,.7,.25,1);
 }
-.projects-menu[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+.projects-menu[open] > summary::after { transform: rotate(225deg); }
 .projects-menu > a { display: block; white-space: normal; padding: 9px 14px; background: white; color: #103e63; }
 .projects-menu[open] { z-index: 1; }
 @media (min-width: 1025px) {
@@ -448,7 +447,7 @@ footer.section { padding-bottom: 35px; }
 footer.inner-footer { padding-top: 0; }
 .inner-footer .footer-bottom { margin-top: 0; }
 .header nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
-.projects-menu summary::after { padding-inline: 4px; }
+
 
 .history-scene {
   --image-height: clamp(500px, 43vw, 930px);
