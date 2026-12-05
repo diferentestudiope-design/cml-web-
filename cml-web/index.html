@@ -7,13 +7,14 @@
   <meta name="theme-color" content="#151518">
   <title>Constructora Moreno Linch | Vivienda, comercio e infraestructura</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@600&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=home-project-covers-1">
+  <link rel="stylesheet" href="./styles.css?v=home-projects-1">
   <script>
     if (["#proyecto", "#experiencia"].includes(location.hash)) {
       location.replace("./nosotros.html" + location.hash);
     }
   </script>
   <script src="./proyectos.js?v=tarjetas-alineadas" defer></script>
+  <script src="./proyectos-inicio.js?v=home-projects-1" defer></script>
   <script src="./trayectoria.js?v=trayectoria-motion-1" defer></script>
   <script src="./main.js?v=home-project-covers-1" defer></script>
   <script src="./equipo-inicio.js?v=equipo-retrato-motion-5" defer></script>
@@ -210,15 +211,37 @@
       </div>
     </section>
 
-    <section class="home-trajectory section" aria-labelledby="trayectoria-obras-titulo">
-      <div class="wrap trajectory-heading" data-reveal>
-        <p class="eyebrow">NUESTRA TRAYECTORIA · DESDE 2003</p>
-        <h2 id="trayectoria-obras-titulo">Obras que construyen <em>confianza.</em></h2>
-        <p>Hitos de edificación, comercio e infraestructura realizados por Moreno Linch.</p>
+    <section class="home-trajectory home-projects section" id="proyectos" aria-labelledby="proyectos-titulo">
+      <div class="wrap home-projects-intro" data-reveal>
+        <p class="eyebrow">PROYECTOS MORENO LINCH</p>
+        <h2 id="proyectos-titulo">Construimos espacios para vivir, trabajar y <em>crecer.</em></h2>
+        <p>Conoce los proyectos que estamos desarrollando y las obras que ya forman parte de nuestra historia.</p>
       </div>
-      <div class="trajectory-canvas">
-        <p class="trajectory-watermark" aria-hidden="true">2003</p>
-        <div class="trajectory-cards" id="trajectory-cards" aria-label="Proyectos de la trayectoria de Constructora Moreno Linch"></div>
+
+      <div class="wrap home-projects-current">
+        <div class="home-projects-heading" data-reveal>
+          <div>
+            <p class="eyebrow">EN VENTA</p>
+            <h3>Proyectos actuales</h3>
+          </div>
+          <a class="pill home-projects-link" href="./proyectos-actuales.html">Ver proyectos actuales <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="home-current-grid" id="home-current-projects" aria-label="Proyectos residenciales actuales"></div>
+      </div>
+
+      <div class="home-projects-delivered">
+        <div class="wrap home-projects-heading home-delivered-heading" data-reveal>
+          <div>
+            <p class="eyebrow">NUESTRA TRAYECTORIA · DESDE 2003</p>
+            <h3 id="trayectoria-obras-titulo">Proyectos entregados</h3>
+            <p>Obras que hoy forman parte de la vida de sus comunidades.</p>
+          </div>
+          <a class="pill home-projects-link" href="./proyectos-entregados.html">Ver obras entregadas <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="trajectory-canvas">
+          <p class="trajectory-watermark" aria-hidden="true">2003</p>
+          <div class="trajectory-cards" id="trajectory-cards" aria-label="Proyectos destacados entregados por Constructora Moreno Linch"></div>
+        </div>
       </div>
     </section>
 
