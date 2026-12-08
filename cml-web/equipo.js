@@ -6,6 +6,11 @@ document.querySelectorAll(".team-page-card").forEach((card) => {
 
   if (!frontButton || !frontPhoto || !details || !title) return;
 
+  const frontName = document.createElement("span");
+  frontName.className = "team-page-front-name";
+  frontName.textContent = title;
+  frontName.setAttribute("aria-hidden", "true");
+
   const flip = document.createElement("div");
   flip.className = "team-page-flip";
 
@@ -31,7 +36,7 @@ document.querySelectorAll(".team-page-card").forEach((card) => {
   frontButton.setAttribute("aria-label", `Mostrar detalles de ${title}`);
   details.setAttribute("aria-hidden", "true");
 
-  front.append(frontPhoto, frontButton);
+  front.append(frontPhoto, frontName, frontButton);
   back.append(backButton, backPhoto, details);
   flip.append(front, back);
   card.replaceChildren(flip);
