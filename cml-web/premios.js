@@ -1,4 +1,9 @@
 const awardsCount = document.querySelector("[data-awards-count]");
+const awardsRows = document.querySelectorAll(".awards-timeline-row");
+
+awardsRows.forEach((row, index) => {
+  row.style.setProperty("--awards-row-delay", `${Math.min(index * 65, 585)}ms`);
+});
 
 if (awardsCount) {
   const total = Number(awardsCount.dataset.awardsCount);
