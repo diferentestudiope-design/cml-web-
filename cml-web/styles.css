@@ -855,16 +855,16 @@ footer.inner-footer { padding-top: 0; }
 }
 .portfolio-feature {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   min-height: clamp(330px, 29vw, 450px);
   border-radius: 12px;
   overflow: hidden;
   background: #FFFEF4;
   color: #1163A8;
 }
-.portfolio-feature-photo { position: relative; overflow: hidden; }
+.portfolio-feature-photo { position: relative; min-height: inherit; overflow: hidden; }
 .portfolio-video-cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; background: #1163A8; color: #FFFEF4; cursor: pointer; }
-.portfolio-video-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 90% center; transition: transform .45s ease; }
+.portfolio-video-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .45s ease; }
 .portfolio-video-cover:focus-visible { outline: 3px solid #ED6E25; outline-offset: -5px; }
 .corporate-video-dialog { position: fixed; inset: 0; place-items: center; box-sizing: border-box; width: 100vw; width: 100dvw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: clamp(18px, 3vw, 48px); overflow: hidden; border: 0; background: #1163A8; color: #FFFEF4; }
 .corporate-video-dialog:not([open]) { display: none; }
@@ -873,15 +873,10 @@ footer.inner-footer { padding-top: 0; }
 .corporate-video-dialog video { display: block; width: min(100%, 1600px, calc((100vh - 96px) * 1.7778)); width: min(100%, 1600px, calc((100dvh - 96px) * 1.7778)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); aspect-ratio: 16 / 9; object-fit: contain; background: #1163A8; }
 .corporate-video-close { position: absolute; z-index: 1; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: grid; place-items: center; width: 46px; height: 46px; padding: 0 0 4px; border: 1px solid #FFFEF480; border-radius: 50%; background: #ED6E25; color: #FFFEF4; font: 300 2rem/1 Inter, sans-serif; cursor: pointer; }
 .corporate-video-close:hover { background: #D85D1E; }
-.portfolio-feature-label {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  text-align: center;
-  gap: 24px;
-  padding: clamp(12px, 2vw, 32px);
-}
-.portfolio-feature-label strong { line-height: 1.25; font-size: clamp(1rem, 1.65vw, 1.55rem); }
+.portfolio-video-play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: clamp(68px, 5.3vw, 88px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid #FFFEF4; border-radius: 50%; background: #FFFEF4F2; color: #ED6E25; box-shadow: 0 8px 26px #071A3350; pointer-events: none; }
+.portfolio-video-play::before { content: ""; position: absolute; inset: -9px; border: 2px solid #FFFEF4D9; border-radius: inherit; animation: corporate-video-pulse 1.8s ease-out infinite; }
+.portfolio-video-play svg { width: 28px; height: 28px; margin-left: 4px; fill: currentColor; }
+@keyframes corporate-video-pulse { from { transform: scale(.84); opacity: .75; } to { transform: scale(1.34); opacity: 0; } }
 .portfolio-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .portfolio-copy p { color: var(--muted); }
 .portfolio-copy .text-link { margin-top: 0; border-color: var(--hero-accent); }
@@ -904,10 +899,6 @@ footer.inner-footer { padding-top: 0; }
   .portfolio-heading, .portfolio-body { width: calc(100% - 40px); margin-inline: auto; grid-template-columns: 1fr; }
   .portfolio-facts > div + div dt { max-width: 9ch; line-height: 1.2; }
   .portfolio-feature { min-height: clamp(230px, 65vw, 350px); }
-  .portfolio-feature-label { gap: 12px; }
-}
-@media (max-width: 460px) {
-  .portfolio-feature { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 }
 @media (max-height: 520px) {
   .corporate-video-dialog { padding: 12px; }
@@ -1578,6 +1569,7 @@ footer.inner-footer { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .reveal-pending { opacity: 1; translate: none; }
   .portfolio-video-cover img { transition: none; }
+  .portfolio-video-play::before { animation: none; }
 }
 @keyframes home-answer-in {
   from { opacity: 0; translate: 0 5px; }
