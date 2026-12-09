@@ -298,7 +298,7 @@
 }
 
 .career-roles-heading em {
-  color: #D85D1E;
+  color: var(--hero-accent);
   font-family: "Instrument Serif", var(--serif);
   font-size: 1.12em;
   font-weight: 400;

@@ -46,6 +46,7 @@
 }
 
 .services-intro h2 em {
+  color: var(--hero-accent);
   font-family: "Instrument Serif", var(--serif);
   font-size: 1.1em;
   font-weight: 400;

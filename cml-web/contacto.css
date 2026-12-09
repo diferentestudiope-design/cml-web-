@@ -62,7 +62,7 @@
 
 .contact-section-heading h2 em,
 .contact-form-aside h2 em {
-  color: #D85D1E;
+  color: var(--hero-accent);
   font-family: "Instrument Serif", var(--serif);
   font-size: 1.08em;
   font-weight: 400;

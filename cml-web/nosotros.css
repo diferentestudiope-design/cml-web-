@@ -34,7 +34,7 @@
   line-height: 1.04;
   text-wrap: balance;
 }
-.cml-about .intro-title h2 em { color: var(--about-orange); }
+.cml-about .intro-title h2 em { color: var(--hero-accent); }
 .cml-about .intro-grid {
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   align-items: start;
@@ -69,7 +69,7 @@
   font-size: clamp(2rem, 3.3vw, 3.75rem);
   text-wrap: balance;
 }
-.cml-about .history-panel h2 em { font-family: "Instrument Serif", var(--serif); font-size: 1.12em; }
+.cml-about .history-panel h2 em { color: var(--hero-accent); font-family: "Instrument Serif", var(--serif); font-size: 1.12em; }
 .cml-about .history-copy .eyebrow { color: #ffd2ad; font-size: .72rem; }
 .cml-about .history-copy p:not(.eyebrow) { line-height: 1.68; }
 .cml-about .history-copy .text-link { border-color: #ffd2ad; }
@@ -99,7 +99,7 @@
   font-size: clamp(2.2rem, 4.15vw, 4.2rem);
   text-wrap: balance;
 }
-.cml-about .about-team-heading h2 em { color: var(--about-orange); font-family: "Instrument Serif", var(--serif); font-size: 1.12em; }
+.cml-about .about-team-heading h2 em { color: var(--hero-accent); font-family: "Instrument Serif", var(--serif); font-size: 1.12em; }
 .cml-about .about-team-carousel .team-carousel-stage {
   --portrait-size: clamp(174px, 22vw, 298px);
   --portrait-spacing: clamp(176px, 25vw, 332px);
@@ -451,7 +451,7 @@
 
 .cml-about .about-faq-intro h2 em {
   margin-left: 0;
-  color: #aa4319;
+  color: var(--hero-accent);
   font-family: "Instrument Serif", var(--serif);
   font-size: 1.16em;
   font-weight: 400;
