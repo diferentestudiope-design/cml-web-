@@ -278,7 +278,7 @@ footer.section { padding-bottom: 35px; }
 @media (max-width: 570px) {
   .header { padding-inline: 20px; gap: 8px; }
   .header-cta { font-size: .82rem; padding-inline: 11px; gap: 7px; }
-  .hero-actions .pill { width: 100%; }
+  .hero-actions .pill.primary { width: fit-content; }
   .intro-grid, .cards, .gallery, .team, .footer-grid { grid-template-columns: 1fr; }
   .section-heading { align-items: start; flex-direction: column; margin-bottom: 28px; gap: 16px; }
   .section-heading > p { max-width: 100%; }
@@ -1254,6 +1254,19 @@ footer.inner-footer { padding-top: 0; }
 .contact-office-actions a > span[aria-hidden="true"],
 .contact-map-text-link > span[aria-hidden="true"] {
   display: none;
+}
+@media (max-width: 570px) {
+  .hero-actions .pill.primary,
+  .portfolio-cta,
+  .services-cta,
+  .home-projects-link,
+  .project-primary,
+  .pill:has(> .interior-pill-icon) {
+    width: fit-content;
+    justify-content: flex-start;
+    padding-inline: 16px;
+    text-align: left;
+  }
 }
 .home-projects-delivered {
   padding-block: clamp(54px, 6.5vw, 92px) 18px;

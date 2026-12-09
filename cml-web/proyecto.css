@@ -38,6 +38,15 @@
 .project-actions, .project-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .project-primary, .project-filters .pill[aria-pressed=true] { background: var(--hero-accent); color: #FFFEF4; }
 .project-outline { border-color: var(--project-blue); background: #FFFEF4; color: var(--project-blue); }
+@media (max-width: 570px) {
+  .overview-copy .project-actions { justify-content: flex-start; }
+  .overview-copy .project-actions .pill {
+    width: fit-content;
+    justify-content: flex-start;
+    padding-inline: 16px;
+    text-align: left;
+  }
+}
 .project-gallery { overflow: hidden; background: linear-gradient(var(--project-blue) 0 clamp(230px, 25vw, 460px), #FFFEF4 0); font-family: Manrope, Inter, var(--sans); }
 .project-gallery .wrap { width: min(76%, 1320px); }
 .project-gallery h2 { color: #FFFEF4; }
