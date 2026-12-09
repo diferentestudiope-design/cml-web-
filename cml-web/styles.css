@@ -659,7 +659,6 @@ footer.inner-footer { padding-top: 0; }
 }
 .about-team-carousel .team-portrait-photo::after { display: none; }
 .about-team-carousel .team-portrait-photo img {
-  filter: grayscale(1);
   object-position: center 24%;
   transition: filter .45s ease, transform .7s cubic-bezier(.2,.72,.2,1);
 }

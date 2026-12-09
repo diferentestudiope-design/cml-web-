@@ -83,7 +83,9 @@
   margin-inline: auto;
   border: 1px solid var(--about-rule);
   border-radius: clamp(18px, 2.65vw, 40px);
-  background: linear-gradient(155deg, #161412, #f7f3e8 78%);
+  background:
+    radial-gradient(ellipse at 50% 56%, #ED6E2518 0%, transparent 48%),
+    linear-gradient(135deg, #FFFEF4 0%, #FBF5EB 58%, #F2E7D8 100%);
 }
 .cml-about .about-team.section { padding-block: clamp(60px, 8vw, 128px); }
 .cml-about .about-team .wrap { width: var(--about-width); }
