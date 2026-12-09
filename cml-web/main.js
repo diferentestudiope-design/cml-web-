@@ -263,10 +263,10 @@ if (hero) {
   const heroProjectCaption = document.querySelector(".hero-caption span:last-child");
   const playback = document.querySelector(".slide-playback");
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const slideDuration = 5000;
   let currentSlide = 0;
   let slideTimer;
   let playing = false;
-  let hovered = false;
 
   function showSlide(index) {
     if (index === currentSlide) return;
@@ -290,8 +290,8 @@ if (hero) {
 
   function syncSlideTimer() {
     clearInterval(slideTimer);
-    if (playing && !hovered) {
-      slideTimer = setInterval(() => showSlide((currentSlide + 1) % slides.length), 6000);
+    if (playing && slides.length > 1) {
+      slideTimer = setInterval(() => showSlide((currentSlide + 1) % slides.length), slideDuration);
     }
   }
 
@@ -309,18 +309,11 @@ if (hero) {
 
   slideButtons.forEach((button, index) => {
     button.addEventListener("click", () => {
-      setPlayback(false);
       showSlide(index);
+      syncSlideTimer();
     });
   });
   playback.addEventListener("click", () => setPlayback(!playing));
-  for (const eventName of ["pointerenter", "pointerleave"]) {
-    hero.addEventListener(eventName, (event) => {
-      if (event.pointerType !== "mouse") return;
-      hovered = eventName === "pointerenter";
-      syncSlideTimer();
-    });
-  }
   motionPreference.addEventListener("change", syncMotionPreference);
   syncMotionPreference();
 }
