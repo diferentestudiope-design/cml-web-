@@ -140,17 +140,48 @@ em { font-family: var(--serif); font-weight: 400; }
 .intro-contact .pill { background: var(--hero-accent); color: #FFFEF4; }
 .intro-contact .pill:hover { background: #D85D1E; }
 .photo { overflow: hidden; border-radius: 5px; background: var(--sand); }
-.intro-photo { position: relative; }
-.intro-photo-layers { position: relative; aspect-ratio: 3 / 2; }
-.intro-photo-layers img { position: absolute; inset: 0; }
-.intro-photo-base { clip-path: inset(0 0 13% round 16px); }
-.intro-photo-overlay {
-  clip-path: polygon(54.2% 82%, 99% 82%, 100% 100%, 52.5% 100%, 52.2% 96%, 53.4% 91%);
-  mask-image: linear-gradient(#1163A8 86%, transparent 100%);
+.intro-photo {
+  --photo-lower-edge: 17%;
+  --photo-frame: inset(2.1% 1.5% var(--photo-lower-edge) round clamp(14px, 2vw, 30px));
+  position: relative;
 }
-.intro-photo-caption { position: absolute; inset: auto auto 13% 4.5%; display: grid; gap: 0; transform: translateY(100%); }
-.intro-photo-caption strong { position: absolute; bottom: 100%; padding-bottom: .12em; color: #FFFEF4; font-size: clamp(2rem, 5vw, 5rem); line-height: 1; text-shadow: 0 2px 14px #1163A8AA; }
-.intro-photo-caption span { padding-top: .25em; font-size: clamp(.7rem, 1vw, 1rem); font-weight: 700; }
+.intro-photo-layers { position: relative; isolation: isolate; aspect-ratio: 1491 / 1055; }
+.intro-photo-layers img { position: absolute; inset: 0; }
+.intro-photo-base,
+.intro-photo-layers::after { clip-path: var(--photo-frame); }
+.intro-photo-layers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 90% 83%, rgb(11 36 56 / 65%), transparent 50%);
+}
+.intro-photo-overlay {
+  z-index: 1;
+  /* Keep only the part of the original silhouette that crosses the frame. */
+  clip-path: polygon(18.6% 79%, 37.8% 79%, 37.75% 83%, 37.25% 86%, 36.9% 89%,
+    36.3% 92%, 35.9% 95%, 35.65% 98%, 35.5% 100%, 17.35% 100%,
+    16.6% 97%, 16.25% 94%, 16.15% 91%, 16.45% 88%, 17.05% 85%, 17.7% 82%);
+  mask-image: linear-gradient(#000 86%, transparent 99%);
+}
+.intro-photo-caption {
+  position: absolute;
+  inset: auto 6% var(--photo-lower-edge) auto;
+  max-width: 54%;
+  transform: translateY(100%);
+  text-align: end;
+  line-height: 1.25;
+}
+.intro-photo-caption strong {
+  position: absolute;
+  inset: auto 0 100% auto;
+  padding-bottom: .12em;
+  color: #FFFEF4;
+  font-size: clamp(2rem, 5vw, 5rem);
+  line-height: 1;
+  text-shadow: 0 2px 16px rgb(11 36 56 / 70%);
+}
+.intro-photo-caption span { display: block; padding-top: .4em; font-size: clamp(.75rem, 1.2vw, 1.125rem); font-weight: 700; }
 .section-heading > p, .team-roles p { color: var(--muted); }
 .text-link { display: inline-flex; gap: 18px; align-items: center; font-weight: 700; border-bottom: 1px solid; margin-top: 22px; }
 .catalog { background: var(--sand); font-family: Manrope, Inter, var(--sans); }
