@@ -29,10 +29,10 @@
 .services-eyebrow {
   display: inline-block;
   margin-bottom: 16px;
-  border: 1px solid #1163A845;
+  border: 1px solid #16141245;
   border-radius: 999px;
   padding: 3px 14px;
-  color: #1163A8;
+  color: #161412;
   font-size: 1rem;
   line-height: 1.35;
 }
@@ -111,7 +111,7 @@
   inset: 0;
   border-radius: var(--card-radius);
   background: var(--services-card-fill, var(--services-card));
-  mask-image: radial-gradient(circle at calc(100% - var(--arrow-size) / 2) calc(100% - var(--arrow-size) / 2), transparent calc(var(--arrow-size) * .77), #1163A8 calc(var(--arrow-size) * .77 + .7px));
+  mask-image: radial-gradient(circle at calc(100% - var(--arrow-size) / 2) calc(100% - var(--arrow-size) / 2), transparent calc(var(--arrow-size) * .77), #161412 calc(var(--arrow-size) * .77 + .7px));
   transition: background-color .3s ease;
   content: "";
 }
@@ -171,7 +171,7 @@
   min-height: calc(3 * 1.65em);
   margin-top: 12px;
   margin-right: clamp(25px, 3.5vw, 44px);
-  color: #1163A8;
+  color: #161412;
   font-size: clamp(.95rem, 1.45vw, 1.05rem);
   line-height: 1.65;
 }

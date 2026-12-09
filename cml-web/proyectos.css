@@ -38,10 +38,10 @@
   align-items: center;
   gap: 20px;
   padding: 20px clamp(20px, 3vw, 38px);
-  border: 1px solid #1163A812;
+  border: 1px solid #16141212;
   border-radius: 20px;
   background: #FFFEF4;
-  box-shadow: 0 12px 34px #1163A80B;
+  box-shadow: 0 12px 34px #1614120B;
   color: var(--ink);
   text-decoration: none;
   transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
@@ -50,7 +50,7 @@
 .projects-overview-switcher a:is(:hover, :focus-visible) {
   transform: translateY(-4px);
   border-color: #ED6E2555;
-  box-shadow: 0 18px 38px #1163A815;
+  box-shadow: 0 18px 38px #16141215;
 }
 
 .projects-overview-index {

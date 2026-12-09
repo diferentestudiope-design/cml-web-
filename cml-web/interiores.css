@@ -9,8 +9,8 @@
   height: var(--interior-header-height);
   padding-inline: 5%;
   gap: 20px;
-  background: #1163A8;
-  box-shadow: 0 3px 12px #1163A814;
+  background: #161412;
+  box-shadow: 0 3px 12px #16141214;
 }
 
 .interior-header.header:not(.interior-header-scrolled) {
@@ -35,7 +35,7 @@
     inset: 0 0 0 auto;
     width: min(100%, 480px);
     padding: 96px 24px 32px;
-    background: #1163A8;
+    background: #161412;
     backdrop-filter: none;
     transform: translateX(100%);
     transition: transform .5s ease, opacity .5s ease, visibility 0s .5s;
@@ -52,7 +52,7 @@
     position: fixed;
     inset: 0;
     display: block;
-    background: #1163A8B3;
+    background: #161412B3;
     opacity: 0;
     visibility: hidden;
     transition: opacity .5s ease, visibility 0s .5s;
@@ -100,13 +100,13 @@
     position: relative;
     top: 12px;
     width: 220px;
-    background: #1163A8;
+    background: #161412;
     text-align: left;
   }
 
   .interior-header #navegacion .projects-menu[open] > :nth-child(2) { border-radius: 12px 12px 0 0; }
   .interior-header #navegacion .projects-menu[open] > :last-child { border-radius: 0 0 12px 12px; }
-  .interior-header #navegacion .delivered-menu-links { background: #1163A8; }
+  .interior-header #navegacion .delivered-menu-links { background: #161412; }
 
   .interior-header-phone {
     display: inline-flex;
@@ -154,7 +154,7 @@
 
 .interior-hero::before {
   z-index: -2;
-  background: linear-gradient(180deg, #1163A8B5, #1163A873 42%, #1163A8B5);
+  background: linear-gradient(180deg, #161412B5, #16141273 42%, #161412B5);
   content: "";
 }
 
@@ -250,7 +250,7 @@
   margin-inline: auto;
   overflow: hidden;
   border-radius: 21px;
-  background: #1163A8;
+  background: #161412;
   color: #FFFEF4;
   font-family: Manrope, Inter, var(--sans);
 }
@@ -271,7 +271,7 @@
 
 .interior-footer::after {
   z-index: -1;
-  background: linear-gradient(180deg, #1163A8EE 0%, #1163A8E8 38%, #ED6E25D9 68%, #ED6E25F5 100%);
+  background: linear-gradient(180deg, #161412EE 0%, #161412E8 38%, #ED6E25D9 68%, #ED6E25F5 100%);
 }
 
 .interior-footer-inner {
@@ -376,7 +376,7 @@
   border-radius: 50%;
   background: var(--hero-accent);
   color: #FFFEF4;
-  box-shadow: 0 9px 22px #1163A836;
+  box-shadow: 0 9px 22px #16141236;
   transition: background-color .22s ease, opacity .4s ease, transform .4s ease, visibility 0s;
 }
 

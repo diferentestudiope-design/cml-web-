@@ -7,7 +7,7 @@
 }
 
 .contact-hero::before {
-  background: linear-gradient(90deg, #1163A8D9, #1163A850 74%), linear-gradient(0deg, #1163A888, transparent 60%);
+  background: linear-gradient(90deg, #161412D9, #16141250 74%), linear-gradient(0deg, #16141288, transparent 60%);
 }
 
 .contact-hero::after {
@@ -38,7 +38,7 @@
 
 .contact-eyebrow {
   display: inline-block;
-  border: 1px solid #1163A835;
+  border: 1px solid #16141235;
   border-radius: 999px;
   padding: 3px 14px;
   color: var(--muted);
@@ -77,7 +77,7 @@
 
 .contact-tabs button {
   min-height: 44px;
-  border: 1px solid #1163A830;
+  border: 1px solid #16141230;
   border-radius: 999px;
   padding: 7px 18px;
   background: #FFFEF4;
@@ -116,7 +116,7 @@
   width: 50px;
   height: 50px;
   place-items: center;
-  border: 1px solid #1163A826;
+  border: 1px solid #16141226;
   border-radius: 50%;
   color: var(--hero-accent);
   transition: background .22s ease, color .22s ease, border-color .22s ease;
@@ -213,7 +213,7 @@
 
 .contact-panel::before {
   z-index: -1;
-  background: linear-gradient(0deg, #1163A8F2, #1163A870 38%, #1163A800 75%);
+  background: linear-gradient(0deg, #161412F2, #16141270 38%, #16141200 75%);
   content: "";
   pointer-events: none;
 }
@@ -369,7 +369,7 @@
 
 .contact-form-panel {
   min-width: 0;
-  border: 1px solid #1163A826;
+  border: 1px solid #16141226;
   border-radius: 20px;
   padding: clamp(24px, 4vw, 55px);
   background: #FFFEF4;
@@ -478,7 +478,7 @@
 }
 
 .contacto-page .contact-footer::after {
-  background: linear-gradient(180deg, #1163A8F5 0%, #1163A8EC 42%, #ED6E25DE 64%, #D85D1E 100%);
+  background: linear-gradient(180deg, #161412F5 0%, #161412EC 42%, #ED6E25DE 64%, #D85D1E 100%);
 }
 
 .contacto-page .contact-footer .interior-footer-brand {

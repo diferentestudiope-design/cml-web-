@@ -88,7 +88,7 @@
 .projects-select-wrap:hover,
 .projects-select-wrap:focus-within {
   background: #FFFEF4;
-  box-shadow: 0 9px 24px #1163A812;
+  box-shadow: 0 9px 24px #16141212;
   transform: translateY(-2px);
 }
 
@@ -136,7 +136,7 @@
   min-height: 51px;
   gap: 12px;
   padding: 0 18px;
-  border: 1px solid #1163A824;
+  border: 1px solid #16141224;
   border-radius: 999px;
   background: #FFFEF4;
   transition: border-color .2s ease, box-shadow .2s ease;
@@ -167,7 +167,7 @@
   font-size: .94rem;
 }
 
-.projects-search input::placeholder { color: #1163A8; opacity: 1; }
+.projects-search input::placeholder { color: #161412; opacity: 1; }
 
 .projects-catalog-toolbar > p {
   color: var(--muted);
@@ -189,10 +189,10 @@
   min-width: 0;
   grid-template-rows: auto 1fr;
   overflow: hidden;
-  border: 1px solid #1163A80C;
+  border: 1px solid #1614120C;
   border-radius: 24px;
   background: #FFFEF4;
-  box-shadow: 0 10px 30px #1163A810;
+  box-shadow: 0 10px 30px #16141210;
   transition: border-color .3s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1);
   scroll-margin-top: calc(var(--interior-header-height) + 18px);
 }
@@ -204,7 +204,7 @@
 
 .residential-card:is(:hover, :focus-visible) {
   border-color: #ED6E2538;
-  box-shadow: 0 22px 45px #1163A81C;
+  box-shadow: 0 22px 45px #1614121C;
   transform: translateY(-7px);
 }
 
@@ -220,7 +220,7 @@
 .residential-card-image::after {
   position: absolute;
   inset: 35% 0 0;
-  background: linear-gradient(180deg, transparent, #1163A86E);
+  background: linear-gradient(180deg, transparent, #1614126E);
   content: "";
   opacity: .58;
   transition: opacity .3s ease;
@@ -268,7 +268,7 @@
 }
 
 .residential-card[data-status="upcoming"] .residential-card-status { background: #FFFEF4; color: #ED6E25; }
-.residential-card[data-status="sold"] .residential-card-status { background: #FFFEF4; color: #1163A8; }
+.residential-card[data-status="sold"] .residential-card-status { background: #FFFEF4; color: #161412; }
 
 .residential-card-title {
   color: var(--ink);
@@ -285,7 +285,7 @@
   align-items: flex-start;
   min-height: 2.9em;
   gap: 9px;
-  color: #1163A8;
+  color: #161412;
   font-size: .92rem;
   line-height: 1.45;
 }
@@ -348,7 +348,7 @@
 }
 
 .residential-card-price small {
-  color: #1163A8;
+  color: #161412;
   font-size: .78rem;
 }
 
@@ -365,7 +365,7 @@
   justify-content: space-between;
   min-height: 47px;
   margin-top: 2px;
-  border-top: 1px solid #1163A817;
+  border-top: 1px solid #16141217;
   padding-top: 13px;
   color: var(--ink);
   font-size: .94rem;
@@ -408,7 +408,7 @@
 
 .projects-note {
   margin-top: 23px;
-  color: #1163A8;
+  color: #161412;
   font-size: .8rem;
   line-height: 1.5;
 }

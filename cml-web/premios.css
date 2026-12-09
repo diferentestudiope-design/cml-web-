@@ -23,7 +23,7 @@
   padding: 3px 16px;
   border: 1px solid rgb(17 99 168 / 22%);
   border-radius: 999px;
-  color: #1163A8;
+  color: #161412;
   background: rgb(255 255 255 / 58%);
   font-size: clamp(.9rem, 1.3vw, 1.1rem);
   font-weight: 600;
@@ -183,7 +183,7 @@
   padding-top: 12%;
   border-radius: 50%;
   background: #f2f3f3;
-  color: #1163A8;
+  color: #161412;
 }
 .awards-medal-icon { width: 36%; height: auto; }
 .awards-count-disc {
@@ -200,7 +200,7 @@
   gap: 8px;
   border-radius: 50%;
   background: #ED6E25;
-  color: #1163A8;
+  color: #161412;
 }
 .awards-count-disc .awards-count-number {
   display: inline-flex;
@@ -313,7 +313,7 @@
 
   .awards-achievement-layout { gap: 28px; }
   .awards-count-visual { width: clamp(178px, 52vw, 220px); aspect-ratio: 1 / 1.43; }
-  .awards-count-disc { top: 30%; gap: 4px; text-align: center; color: #172c41; }
+  .awards-count-disc { top: 30%; gap: 4px; text-align: center; color: #161412; }
   .awards-count-disc .awards-count-number { font-size: clamp(4.5rem, 19vw, 5.25rem); }
   .awards-count-disc > span { padding-inline: 10px; font-size: clamp(.8125rem, 3.25vw, .875rem); line-height: 1.3; }
 

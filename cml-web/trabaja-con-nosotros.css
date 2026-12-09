@@ -7,7 +7,7 @@
 }
 
 .career-hero::before {
-  background: linear-gradient(90deg, #1163A8EB, #1163A830 80%), linear-gradient(0deg, #1163A888, transparent 60%);
+  background: linear-gradient(90deg, #161412EB, #16141230 80%), linear-gradient(0deg, #16141288, transparent 60%);
 }
 
 .career-hero::after {
@@ -106,8 +106,8 @@
   overflow: hidden;
   background:
     radial-gradient(ellipse at 94% -12%, #ED6E25D6 0%, #ED6E259F 18%, transparent 54%),
-    radial-gradient(ellipse at 62% 146%, #1163A8 4%, #1163A8 33%, transparent 68%),
-    linear-gradient(120deg, #1163A8 16%, #1163A8 95%);
+    radial-gradient(ellipse at 62% 146%, #161412 4%, #161412 33%, transparent 68%),
+    linear-gradient(120deg, #161412 16%, #161412 95%);
   color: #FFFEF4;
   touch-action: pan-y;
 }
@@ -168,7 +168,7 @@
   place-items: center;
   border: 1px solid #FFFEF45E;
   border-radius: 50%;
-  background: #1163A8;
+  background: #161412;
   color: #FFFEF4;
   font-size: .7rem;
   font-weight: 800;
@@ -314,14 +314,14 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid #1163A829;
+  border: 1px solid #16141229;
   border-radius: 20px;
   padding: clamp(23px, 4.2vw, 50px);
   transition: background .24s ease, border-color .24s ease;
 }
 
 .career-role-card:is(:hover, :focus-within) {
-  border-color: #1163A818;
+  border-color: #16141218;
   background: #FFFEF4;
 }
 
@@ -418,7 +418,7 @@
 }
 
 .trabaja-con-nosotros-page .career-footer::after {
-  background: linear-gradient(180deg, #1163A8F5 0%, #1163A8EC 42%, #ED6E25DE 64%, #D85D1E 100%);
+  background: linear-gradient(180deg, #161412F5 0%, #161412EC 42%, #ED6E25DE 64%, #D85D1E 100%);
 }
 
 @media (min-width: 1600px) {

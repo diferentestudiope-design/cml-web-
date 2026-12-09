@@ -38,20 +38,20 @@
   gap: 0;
   overflow: hidden;
   padding: 0;
-  border: 1px solid #1163A80C;
+  border: 1px solid #1614120C;
   border-radius: 23px;
   background: #FFFEF4;
-  box-shadow: 0 10px 30px #1163A810;
+  box-shadow: 0 10px 30px #16141210;
   transition: border-color .3s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1);
   scroll-margin-top: calc(var(--interior-header-height) + 18px);
 }
 
-.delivered-projects-page .delivered-list .delivered-project-card + .delivered-project-card { border-top: 1px solid #1163A80C; }
+.delivered-projects-page .delivered-list .delivered-project-card + .delivered-project-card { border-top: 1px solid #1614120C; }
 .delivered-projects-page .delivered-project-card[hidden] { display: none !important; }
 
 .delivered-project-card:is(:hover, :focus-within) {
   border-color: #ED6E2538;
-  box-shadow: 0 22px 45px #1163A81C;
+  box-shadow: 0 22px 45px #1614121C;
   transform: translateY(-6px);
 }
 
@@ -67,7 +67,7 @@
 .delivered-project-image::after {
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(180deg, transparent, #1163A870);
+  background: linear-gradient(180deg, transparent, #16141270);
   content: "";
   opacity: .58;
   pointer-events: none;
@@ -95,7 +95,7 @@
   justify-items: center;
   gap: 16px;
   padding: 25px;
-  background: linear-gradient(145deg, #1163A8, #1163A8 70%, #ED6E25);
+  background: linear-gradient(145deg, #161412, #161412 70%, #ED6E25);
   color: #FFFEF4;
   text-align: center;
 }
@@ -179,7 +179,7 @@
   display: -webkit-box;
   min-height: 6em;
   overflow: hidden;
-  color: #1163A8;
+  color: #161412;
   font-size: .91rem;
   line-height: 1.5;
   -webkit-box-orient: vertical;
@@ -194,7 +194,7 @@
   justify-content: space-between;
   margin-top: auto;
   border: 0;
-  border-top: 1px solid #1163A817;
+  border-top: 1px solid #16141217;
   border-radius: 0;
   padding: 13px 8px 0 0;
   background: transparent;
@@ -228,10 +228,10 @@
   padding: 0;
   background: var(--interior-surface);
   color: var(--ink);
-  box-shadow: 0 26px 80px #1163A8A8;
+  box-shadow: 0 26px 80px #161412A8;
 }
 
-.delivered-dialog::backdrop { background: #1163A8B8; backdrop-filter: blur(5px); }
+.delivered-dialog::backdrop { background: #161412B8; backdrop-filter: blur(5px); }
 
 .delivered-dialog-layout {
   display: grid;
@@ -278,7 +278,7 @@
 
 .delivered-dialog-copy > p:not(.delivered-dialog-category) {
   margin-top: 16px;
-  color: #1163A8;
+  color: #161412;
   font-size: .98rem;
   line-height: 1.6;
 }
