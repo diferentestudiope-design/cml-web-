@@ -8,7 +8,7 @@ if (teamCarousel) {
   const playback = teamCarousel.querySelector("[data-about-team-playback]");
   const reduceMotion = playback && window.matchMedia("(prefers-reduced-motion: reduce)");
   const compactPortraits = playback && window.matchMedia("(max-width: 600px)");
-  let activeIndex = 1;
+  let activeIndex = Math.max(0, cards.findIndex((card) => card.classList.contains("is-active")));
   let manualPaused = reduceMotion?.matches ?? false;
   let hovered = false;
   let focused = false;
@@ -50,7 +50,7 @@ if (teamCarousel) {
       else dot.removeAttribute("aria-current");
     });
     syncPortraitFocus();
-    if (announce) status.textContent = `Retrato referencial ${activeIndex + 1} de ${cards.length}`;
+    if (announce) status.textContent = cards[activeIndex].getAttribute("aria-label");
   }
 
   function syncTimer() {
