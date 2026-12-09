@@ -275,7 +275,7 @@
 }
 
 .interior-footer-inner {
-  width: var(--interior-container);
+  width: min(84%, 1320px);
   margin-inline: auto;
   padding-block: clamp(62px, 6.3vw, 114px) clamp(28px, 3vw, 51px);
 }
@@ -391,6 +391,7 @@
 
 @media (max-width: 979px) {
   .interior-page { --interior-container: min(calc(100% - 44px), 750px); }
+  .interior-footer-inner { width: min(calc(100% - 44px), 750px); }
   .interior-footer-content { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 37px; }
   .interior-footer-lead { grid-column: 1 / -1; }
 }
@@ -400,6 +401,7 @@
   .interior-header.header { padding-inline: 16px; gap: 8px; }
   .interior-header.is-past-hero .brand-logo { width: clamp(105px, 31vw, 150px); }
   .interior-header.is-past-hero .header-cta { min-height: 42px; padding-inline: 10px; font-size: .78rem; }
+  .interior-footer-inner { width: calc(100% - 36px); }
   .interior-footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .interior-footer-brand { width: min(82%, 315px); }
 }

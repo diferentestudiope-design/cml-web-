@@ -168,11 +168,6 @@
 .cml-about .about-team-playback:is(:hover, :focus-visible) { background: #ffffffa8; }
 .cml-about .about-team-carousel .team-disclaimer { margin-top: 8px; }
 
-.cml-about .interior-footer { border-radius: clamp(18px, 2.1vw, 32px); }
-.cml-about .interior-footer::after {
-  background: linear-gradient(150deg, #161412f5 5%, #161412f0 55%, #85391eea);
-}
-
 @media (min-width: 1200px) and (max-width: 1759px) {
   .cml-about .interior-header.header {
     display: grid;

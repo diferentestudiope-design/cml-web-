@@ -413,31 +413,6 @@
   text-align: center;
 }
 
-.trabaja-con-nosotros-page .career-footer::before {
-  background: url("./assets/fondo-arquitectonico.jpg") center 50% / cover no-repeat;
-}
-
-.trabaja-con-nosotros-page .career-footer::after {
-  background: linear-gradient(180deg, #161412F5 0%, #161412EC 42%, #ED6E25DE 64%, #D85D1E 100%);
-}
-
-@media (min-width: 1600px) {
-  .trabaja-con-nosotros-page .career-footer {
-    margin-bottom: 24px;
-  }
-
-  .trabaja-con-nosotros-page .career-footer .interior-footer-inner {
-    padding-block: 115px 58px;
-  }
-}
-
-@media (max-width: 1599px) {
-  .trabaja-con-nosotros-page .career-footer {
-    width: 100%;
-    border-radius: 22px 22px 0 0;
-  }
-}
-
 @media (max-width: 980px) {
   .career-overview-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -482,9 +457,6 @@
     margin-top: 17px;
   }
 
-  .trabaja-con-nosotros-page .career-footer {
-    border-radius: 0;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

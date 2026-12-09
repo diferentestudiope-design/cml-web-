@@ -473,35 +473,6 @@
   margin-top: -14px;
 }
 
-.contacto-page .contact-footer::before {
-  background: url("./assets/fondo-arquitectonico.jpg") center 50% / cover no-repeat;
-}
-
-.contacto-page .contact-footer::after {
-  background: linear-gradient(180deg, #161412F5 0%, #161412EC 42%, #ED6E25DE 64%, #D85D1E 100%);
-}
-
-.contacto-page .contact-footer .interior-footer-brand {
-  width: min(100%, 365px);
-}
-
-@media (min-width: 1600px) {
-  .contacto-page .contact-footer {
-    margin-bottom: 24px;
-  }
-
-  .contacto-page .contact-footer .interior-footer-inner {
-    padding-block: 115px 58px;
-  }
-}
-
-@media (max-width: 1599px) {
-  .contacto-page .contact-footer {
-    width: 100%;
-    border-radius: 22px 22px 0 0;
-  }
-}
-
 @media (max-width: 900px) {
   .contact-panel {
     min-height: clamp(380px, 56vw, 505px);
@@ -542,9 +513,6 @@
     grid-row: 2;
   }
 
-  .contacto-page .contact-footer {
-    border-radius: 0;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
