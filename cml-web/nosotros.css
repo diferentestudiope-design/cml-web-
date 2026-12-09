@@ -124,9 +124,13 @@
   transform: translateX(calc(-50% + var(--portrait-spacing))) scale(.96);
 }
 .cml-about .about-team-carousel .team-hover-card {
-  width: 91%;
-  height: 91%;
-  background: #161412b8;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  background: transparent;
+  backdrop-filter: none;
 }
 .cml-about .about-team-carousel .team-hover-plus { width: clamp(32px, 4vw, 44px); }
 .cml-about .about-team-controls { margin-top: clamp(20px, 3vw, 38px); }
