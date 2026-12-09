@@ -194,13 +194,90 @@ const nav = document.querySelector("#navegacion");
 const projectMenus = [...nav.querySelectorAll(".projects-menu")];
 const projectOverviewMenu = nav.querySelector("#menu-proyectos");
 
+for (const link of nav.querySelectorAll(":scope > a:not(.menu-utility-link)")) {
+  const arrow = document.createElement("span");
+  arrow.className = "menu-row-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "›";
+  link.append(arrow);
+}
+const projectSummary = projectOverviewMenu?.querySelector(":scope > summary");
+if (projectSummary) {
+  const arrow = document.createElement("span");
+  arrow.className = "menu-row-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "›";
+  projectSummary.append(arrow);
+}
+
+const menuContent = document.createElement("div");
+menuContent.className = "menu-drawer-content";
+
+const menuIntro = document.createElement("section");
+menuIntro.className = "menu-drawer-intro";
+const menuIntroTitle = document.createElement("h2");
+menuIntroTitle.textContent = "Construimos desde 2003";
+const menuIntroText = document.createElement("p");
+menuIntroText.textContent = "Más de dos décadas de experiencia en proyectos residenciales, comerciales y obras públicas en el Perú.";
+menuIntro.append(menuIntroTitle, menuIntroText);
+
+const menuGallery = document.createElement("div");
+menuGallery.className = "menu-drawer-gallery";
+menuGallery.setAttribute("aria-label", "Proyectos destacados");
+for (const project of [
+  { src: "./assets/home-hero/legend.jpg", alt: "Legend Residencial" },
+  { src: "./assets/home-hero/torres-del-mall.jpg", alt: "Torres del Mall" },
+  { src: "./assets/home-hero/mam-290.jpg", alt: "MAM 290 California" },
+  { src: "./assets/home-hero/infinity.jpg", alt: "Infinity Apartments" },
+]) {
+  const image = document.createElement("img");
+  image.src = project.src;
+  image.alt = project.alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  menuGallery.append(image);
+}
+menuIntro.append(menuGallery);
+
+const menuInformation = document.createElement("section");
+menuInformation.className = "menu-drawer-information";
+const menuInformationTitle = document.createElement("h2");
+menuInformationTitle.textContent = "Información";
+const menuContacts = document.createElement("div");
+menuContacts.className = "menu-drawer-contacts";
+for (const [href, label] of [
+  ["tel:+51987819822", "987 819 822"],
+  ["tel:+51977893919", "977 893 919"],
+  ["mailto:torresdelmall@morenolinch.com", "torresdelmall@morenolinch.com"],
+]) {
+  const link = document.createElement("a");
+  link.href = href;
+  link.textContent = label;
+  menuContacts.append(link);
+}
+menuInformation.append(menuInformationTitle, menuContacts);
+
+const footerSocial = document.querySelector(".interior-footer-social");
+if (footerSocial) {
+  const menuSocial = document.createElement("div");
+  menuSocial.className = "menu-drawer-social";
+  menuSocial.setAttribute("aria-label", "Redes sociales de Moreno Linch");
+  for (const link of footerSocial.querySelectorAll("a")) {
+    menuSocial.append(link.cloneNode(true));
+  }
+  menuInformation.append(menuSocial);
+}
+
+menuContent.append(menuIntro, menuInformation);
+nav.append(menuContent);
+
 if (projectOverviewMenu && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   projectOverviewMenu.addEventListener("pointerenter", () => {
-    projectOverviewMenu.open = true;
+    if (menu.getAttribute("aria-expanded") !== "true") projectOverviewMenu.open = true;
   });
   projectOverviewMenu.addEventListener("pointerleave", () => {
-    projectOverviewMenu.open = false;
+    if (menu.getAttribute("aria-expanded") !== "true") projectOverviewMenu.open = false;
   });
 
   projectOverviewMenu.querySelectorAll("[data-project-scroll]").forEach((link) => {
