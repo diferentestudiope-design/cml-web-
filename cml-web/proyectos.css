@@ -63,8 +63,7 @@
 .projects-overview-switcher a > span:nth-child(2) { display: grid; gap: 5px; }
 .projects-overview-switcher strong { font-size: clamp(1rem, 1.6vw, 1.3rem); }
 .projects-overview-switcher small { color: var(--muted); font-size: .86rem; }
-.projects-overview-arrow { color: var(--hero-accent); font-size: 1.5rem; transition: transform .25s ease; }
-.projects-overview-switcher a:hover .projects-overview-arrow { transform: translate(3px, 3px); }
+.projects-overview-arrow { display: none; }
 
 .projects-overview-page #actuales,
 .projects-overview-page #entregados { scroll-margin-top: calc(var(--interior-header-height) + 24px); }
@@ -75,6 +74,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projects-overview-switcher a,
-  .projects-overview-arrow { transition: none; }
+  .projects-overview-switcher a { transition: none; }
 }

@@ -1230,19 +1230,31 @@ footer.inner-footer { padding-top: 0; }
   padding-top: 20px;
 }
 .home-project-price { color: var(--ink); font-size: .95rem; font-weight: 700; }
-.home-project-arrow {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  flex: none;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--hero-accent);
-  color: #FFFEF4;
-  font-size: 1.25rem;
-  transition: transform .25s ease;
+.home-project-arrow { display: none; }
+.hero-actions .pill.primary,
+.portfolio-cta,
+.services-cta,
+.home-projects-link,
+#contact-submit,
+.project-primary,
+.pill:has(> .interior-pill-icon) {
+  justify-content: center;
+  gap: 0;
+  padding-inline: 22px;
+  text-align: center;
 }
-.home-project-card:hover .home-project-arrow { transform: rotate(45deg); }
+.hero-actions .pill.primary > span[aria-hidden="true"],
+.text-link > span[aria-hidden="true"],
+.portfolio-cta > span[aria-hidden="true"],
+.services-cta > span[aria-hidden="true"],
+.home-projects-link > span[aria-hidden="true"],
+#contact-submit > span[aria-hidden="true"],
+.career-text-link > span[aria-hidden="true"],
+.project-primary > span[aria-hidden="true"],
+.contact-office-actions a > span[aria-hidden="true"],
+.contact-map-text-link > span[aria-hidden="true"] {
+  display: none;
+}
 .home-projects-delivered {
   padding-block: clamp(54px, 6.5vw, 92px) 18px;
   background: #FFFEF4;

@@ -219,6 +219,10 @@
   height: 10px;
 }
 
+.interior-pill-icon:has(> svg path[d^="M3 13 13 3"]) {
+  display: none;
+}
+
 .interior-pill-icon::before {
   position: absolute;
   z-index: -1;

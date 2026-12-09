@@ -362,7 +362,7 @@
 .residential-card-cta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   min-height: 47px;
   margin-top: 2px;
   border-top: 1px solid #16141217;

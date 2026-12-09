@@ -96,7 +96,6 @@
 }
 
 .services-card {
-  --arrow-size: clamp(48px, 5.4vw, 60px);
   --card-radius: 21px;
   --photo-scale: 1;
   position: relative;
@@ -111,7 +110,6 @@
   inset: 0;
   border-radius: var(--card-radius);
   background: var(--services-card-fill, var(--services-card));
-  mask-image: radial-gradient(circle at calc(100% - var(--arrow-size) / 2) calc(100% - var(--arrow-size) / 2), transparent calc(var(--arrow-size) * .77), #161412 calc(var(--arrow-size) * .77 + .7px));
   transition: background-color .3s ease;
   content: "";
 }
@@ -177,23 +175,28 @@
 }
 
 .services-card-arrow {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  display: grid;
-  width: var(--arrow-size);
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 50%;
+  display: flex;
+  width: fit-content;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 10px 10px auto;
+  padding-inline: 15px;
+  border-radius: 999px;
   background: var(--services-arrow-fill, var(--services-card));
   color: var(--services-arrow-ink, var(--ink));
+  font-size: .78rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
   transition: background-color .3s ease, color .3s ease;
 }
 
 .services-card-arrow svg {
-  width: 23px;
-  height: 23px;
+  display: none;
 }
+
+.services-card-arrow::after { content: "Consultar"; }
 
 .services-card:focus-within {
   --services-card-fill: var(--services-card-highlight);

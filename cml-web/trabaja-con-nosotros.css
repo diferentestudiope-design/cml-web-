@@ -377,8 +377,8 @@
   display: inline-flex;
   min-height: 45px;
   align-items: center;
-  justify-content: space-between;
-  gap: 11px;
+  justify-content: center;
+  gap: 0;
   border-radius: 999px;
   padding: 9px 16px;
   background: #FFFEF4;
@@ -387,6 +387,8 @@
   font-weight: 750;
   transition: background .24s ease, color .24s ease;
 }
+
+.career-role-link > span[aria-hidden="true"] { display: none; }
 
 .career-role-link span {
   font-size: 1.3em;
