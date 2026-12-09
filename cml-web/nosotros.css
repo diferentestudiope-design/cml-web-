@@ -481,6 +481,15 @@
   background: #161412;
 }
 
+.cml-about .about-faq-item[open] .faq-question,
+.cml-about .about-faq-item[open] .faq-answer p {
+  color: var(--paper);
+}
+
+.cml-about .about-faq-item[open] .faq-number {
+  color: var(--hero-accent);
+}
+
 .cml-about .about-faq-item summary {
   grid-template-columns: max-content minmax(0, 1fr) auto;
   min-height: 66px;
