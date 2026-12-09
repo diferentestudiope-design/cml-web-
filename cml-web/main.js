@@ -298,8 +298,8 @@ if (hero) {
   function setPlayback(enabled) {
     playing = enabled;
     syncSlideTimer();
-    playback.textContent = playing ? "Ⅱ" : "▶";
-    playback.setAttribute("aria-label", playing ? "Pausar carrusel" : "Reproducir carrusel");
+    playback.textContent = playing ? "Pausar" : "Reanudar";
+    playback.setAttribute("aria-label", playing ? "Pausar carrusel" : "Reanudar carrusel");
   }
 
   function syncMotionPreference() {
