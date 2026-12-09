@@ -53,7 +53,6 @@ em { font-family: var(--serif); font-weight: 400; }
 .header-phone { display: grid; place-items: center; width: clamp(42px, 2.35vw, 60px); aspect-ratio: 1; border: 1px solid #FFFEF4; border-radius: 50%; }
 .header-phone svg { width: 48%; height: 48%; }
 .header-cta { min-height: clamp(44px, 2.35vw, 60px); }
-.header-cta::after { content: ''; width: .55em; height: .55em; border-radius: 50%; background: currentColor; }
 .menu { display: none; border: 0; background: var(--hero-accent); color: #FFFEF4; }
 .menu:hover { background: #D85D1E; }
 .menu svg { display: block; width: 24px; height: 24px; }
@@ -433,7 +432,6 @@ footer.section { padding-bottom: 35px; }
   .header.is-past-hero { height: 64px; padding-inline: 16px; gap: 7px; }
   .header.is-past-hero .brand-logo { width: clamp(108px, 32vw, 150px); }
   .header.is-past-hero .header-cta { min-height: 42px; padding: 8px 10px; gap: 7px; font-size: .78rem; }
-  .header.is-past-hero .header-cta::after { width: .45em; height: .45em; }
   .header.is-past-hero .menu { width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
