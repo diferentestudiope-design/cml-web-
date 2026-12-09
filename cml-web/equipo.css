@@ -1,4 +1,7 @@
 .team-page {
+  --team-portrait-background:
+    linear-gradient(to top, rgb(19 6 0 / 88%), rgb(60 20 0 / 28%) 32%, transparent 55%),
+    linear-gradient(215deg, #fff8e8, #ffbd99 37%, #ff711b 69%, #e75b00);
   overflow: hidden;
   background: #FFFEF4;
   color: var(--ink);
@@ -48,8 +51,9 @@
   inset: 0;
   margin: 0;
   overflow: hidden;
-  background: #FFFEF4;
 }
+.team-page-photo,
+.team-page-back-photo { background: var(--team-portrait-background); }
 .team-page-photo img,
 .team-page-back-photo img {
   display: block;
@@ -70,7 +74,6 @@
   overflow: hidden;
   border-radius: clamp(18px, 6.8vw, 40px);
   border-radius: clamp(18px, 6.8cqw, 40px);
-  background: #FFFEF4;
 }
 .team-page-toggle {
   position: absolute;
