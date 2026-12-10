@@ -361,6 +361,7 @@
 .interior-footer-brand img { width: 100%; height: auto; }
 
 .interior-footer-meta {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
