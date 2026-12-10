@@ -1516,6 +1516,9 @@ footer.inner-footer { padding-top: 0; }
   will-change: transform;
 }
 .team-portrait-photo { position: absolute; inset: 0; overflow: hidden; }
+.team-portrait-uribe .team-portrait-photo {
+  background: linear-gradient(145deg, #FFFEF4 0%, #FFD2B9 42%, #ED6E25 100%);
+}
 .team-portrait-photo::after {
   content: "";
   position: absolute;
