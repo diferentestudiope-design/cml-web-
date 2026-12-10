@@ -76,6 +76,7 @@
   gap: clamp(22px, 2.6vw, 36px);
 }
 .awards-highlight-card {
+  --awards-seal-overlap: clamp(72px, 7.1vw, 88px);
   min-width: 0;
   overflow: hidden;
   border-radius: clamp(24px, 2vw, 38px);
@@ -99,15 +100,12 @@
   object-fit: cover;
   transition: transform .6s ease;
 }
-.awards-card-media.awards-source-crop img {
-  position: absolute;
-  max-width: none;
-  height: auto;
-  object-fit: initial;
+.awards-card-media--ceremonia img { object-position: right center; }
+.awards-card-media--trofeos {
+  padding-bottom: calc(var(--awards-seal-overlap) - 12px);
+  background: #fff;
 }
-.awards-source-crop--empresa img { width: 490%; left: -264%; top: -153%; }
-.awards-source-crop--quality img { width: 630%; left: -495%; top: -70%; }
-.awards-source-crop--bizz img { width: 481%; left: -366%; top: -144%; }
+.awards-card-media--trofeos img { object-fit: contain; }
 .awards-card-seal {
   position: relative;
   z-index: 1;
@@ -118,7 +116,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: clamp(-88px, -7.1vw, -72px) auto clamp(-48px, -3.7vw, -34px);
+  margin: calc(-1 * var(--awards-seal-overlap)) auto clamp(-48px, -3.7vw, -34px);
   border: 6px solid #f2f3f3;
   border-radius: 50%;
   background: #fff;
@@ -299,12 +297,12 @@
 
   .awards-highlights .awards-highlight-grid { grid-template-columns: minmax(0, 1fr); }
   .awards-highlight-grid { gap: 20px; }
-  .awards-highlight-card { border-radius: 20px; }
+  .awards-highlight-card { --awards-seal-overlap: 56px; border-radius: 20px; }
   .awards-highlight-card.reveal-pending.is-visible:nth-child(n) { transition-delay: 0ms; }
   .awards-card-seal {
     width: clamp(92px, 26vw, 108px);
     gap: 4px;
-    margin: -56px auto 0;
+    margin-bottom: 0;
     border-width: 4px;
   }
   .awards-card-seal span { font-size: .625rem; white-space: nowrap; }
