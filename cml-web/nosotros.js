@@ -1,8 +1,4 @@
 (() => {
-  window.matchMedia("(min-width: 1200px)").addEventListener("change", (event) => {
-    if (event.matches) document.querySelector('.interior-header .menu[aria-expanded="true"]')?.click();
-  });
-
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
 

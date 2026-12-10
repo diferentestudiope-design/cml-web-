@@ -87,7 +87,7 @@ em { font-family: var(--serif); font-weight: 400; }
   .header-cta { padding-inline: 14px; }
 }
 @media (min-width: 1760px) {
-  .header:not(.interior-header) nav { gap: clamp(10px, .75vw, 18px); padding-inline: clamp(14px, .9vw, 20px); font-size: clamp(.8rem, .7vw, 1rem); }
+  .header nav { gap: clamp(10px, .75vw, 18px); padding-inline: clamp(14px, .9vw, 20px); font-size: clamp(.8rem, .7vw, 1rem); }
 }
 .hero { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; min-height: 100vh; min-height: 100dvh; margin-top: calc(-1 * var(--header-height)); overflow: hidden; color: #FFFEF4; background: #161412; }
 .hero-images, .hero-image, .hero::before, .hero::after { position: absolute; inset: 0; }

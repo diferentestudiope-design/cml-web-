@@ -166,7 +166,9 @@ if (projectCollage) {
   });
 }
 
-if (hero) {
+const headerHero = hero || document.querySelector(".interior-hero, .project-banner");
+
+if (header && headerHero) {
   function measureHeaderHeight() {
     const wasCompact = header.classList.contains("is-past-hero");
     header.classList.remove("is-past-hero");
@@ -178,7 +180,7 @@ if (hero) {
   let headerHeight = measureHeaderHeight();
 
   function updateHeader() {
-    header.classList.toggle("is-past-hero", hero.getBoundingClientRect().bottom <= headerHeight);
+    header.classList.toggle("is-past-hero", headerHero.getBoundingClientRect().bottom <= headerHeight);
   }
 
   window.addEventListener("scroll", updateHeader, { passive: true });
@@ -187,6 +189,8 @@ if (hero) {
     updateHeader();
   });
   updateHeader();
+} else {
+  header?.classList.add("is-past-hero");
 }
 
 const menu = document.querySelector(".menu");
@@ -306,14 +310,9 @@ menu.addEventListener("click", () => {
 nav.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMenu();
 });
-if (header?.classList.contains("interior-header")) {
-  header.querySelector(".header-contact").addEventListener("click", closeMenu);
-  header.querySelector(".interior-menu-backdrop")?.addEventListener("click", closeMenu);
-  const inlineMenuWidth = document.body.classList.contains("cml-about") ? 1200 : 1760;
-  matchMedia(`(min-width: ${inlineMenuWidth}px)`).addEventListener("change", (event) => {
-    if (event.matches) closeMenu();
-  });
-}
+matchMedia("(min-width: 1760px)").addEventListener("change", (event) => {
+  if (event.matches) closeMenu();
+});
 document.addEventListener("click", (event) => {
   for (const dropdown of projectMenus) {
     if (!dropdown.contains(event.target)) dropdown.open = false;
