@@ -490,6 +490,8 @@
   }
   body.menu-open .header .brand-logo {
     width: clamp(150px, 40vw, 260px);
+    max-width: calc(100vw - 112px);
+    height: auto;
     filter: brightness(0);
   }
   body.menu-open .header .menu {
@@ -676,4 +678,29 @@
   }
   .menu-drawer-social a:hover { background: var(--hero-accent); color: var(--paper); }
   .menu-drawer-social svg { width: 20px; height: 20px; }
+}
+
+@media (min-width: 900px) and (max-width: 1759px) {
+  body .header.header #navegacion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr);
+    grid-auto-rows: min-content;
+    align-content: start;
+    column-gap: clamp(48px, 8vw, 128px);
+    padding: clamp(144px, 18vh, 180px) clamp(36px, 8vw, 120px) 48px;
+  }
+  body .header.header #navegacion > a,
+  body .header.header #navegacion > .projects-menu {
+    grid-column: 1;
+    width: min(100%, 520px);
+    margin-inline: 0;
+  }
+  .menu-drawer-content {
+    grid-column: 2;
+    grid-row: 1 / span 10;
+    align-self: start;
+    width: 100%;
+    gap: 30px;
+    margin: 0;
+  }
 }
