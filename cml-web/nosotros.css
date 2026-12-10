@@ -184,10 +184,14 @@
   .cml-about .interior-header.is-past-hero .menu { display: none; }
   .cml-about .interior-header.is-past-hero .header-contact { margin: 0; order: 0; }
   .cml-about .interior-header.is-past-hero #navegacion {
+    display: flex;
     position: static;
     justify-self: center;
     flex-direction: row;
+    align-items: center;
     width: auto;
+    height: auto;
+    max-height: none;
     gap: clamp(10px, 1.2vw, 20px);
     overflow: visible;
     padding: 11px 18px;
@@ -201,6 +205,17 @@
     pointer-events: auto;
     transform: none;
   }
+  .cml-about .interior-header.is-past-hero #navegacion > a,
+  .cml-about .interior-header.is-past-hero #navegacion > .projects-menu > summary {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .cml-about .interior-header.is-past-hero #navegacion > .projects-menu { width: auto; margin: 0; }
+  .cml-about .interior-header.is-past-hero #navegacion .menu-row-arrow,
+  .cml-about .interior-header.is-past-hero #navegacion .menu-drawer-content { display: none; }
   .cml-about .interior-header #navegacion .projects-menu { height: 1.6em; }
   .cml-about .interior-header #navegacion .projects-menu summary { justify-content: flex-start; }
   .cml-about .interior-header #navegacion .projects-menu a { white-space: nowrap; }
