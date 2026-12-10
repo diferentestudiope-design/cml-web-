@@ -1,11 +1,8 @@
 const interiorPage = document.body;
-const interiorHeader = interiorPage.querySelector(".interior-header");
 const interiorTopLink = interiorPage.querySelector(".interior-to-top");
 
 function updateInteriorScrollControls() {
-  const scrollTop = window.scrollY;
-  interiorHeader?.classList.toggle("interior-header-scrolled", scrollTop >= 20);
-  interiorTopLink?.classList.toggle("interior-to-top-hidden", scrollTop <= 300);
+  interiorTopLink?.classList.toggle("interior-to-top-hidden", window.scrollY <= 300);
 }
 
 window.addEventListener("scroll", updateInteriorScrollControls, { passive: true });
