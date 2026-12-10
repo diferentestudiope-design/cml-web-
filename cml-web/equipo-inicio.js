@@ -67,7 +67,7 @@ if (teamCarousel) {
       timer = setTimeout(() => {
         move(1);
         syncTimer();
-      }, 3200);
+      }, 2400);
     }
   }
 
