@@ -375,10 +375,38 @@
 }
 
 .interior-footer-credit {
-  flex: none;
-  width: min(100%, 274px);
-  height: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
   margin-inline-start: auto;
+  color: var(--ink);
+  font-size: .78rem;
+  text-align: right;
+}
+
+.interior-footer-credit::before {
+  width: 38px;
+  height: 16px;
+  flex: none;
+  margin-inline-end: 4px;
+  background: url("./assets/credito-diferente-marketing.png") -28px -15px / 274px 43px no-repeat;
+  mix-blend-mode: multiply;
+  content: "";
+}
+
+.interior-footer-credit a {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color .2s ease;
+}
+
+.interior-footer-credit a:is(:hover, :focus-visible) {
+  outline-color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
 .interior-to-top {
