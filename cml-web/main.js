@@ -282,7 +282,6 @@ if (projectOverviewMenu && matchMedia("(hover: hover) and (pointer: fine)").matc
 
   projectOverviewMenu.querySelectorAll("[data-project-scroll]").forEach((link) => {
     link.addEventListener("pointerenter", () => {
-      if (menu.getAttribute("aria-expanded") === "true") return;
       const target = document.getElementById(link.dataset.projectScroll);
       if (!target) return;
       target.scrollIntoView({ behavior: motionPreference.matches ? "auto" : "smooth", block: "start" });
@@ -310,30 +309,11 @@ nav.addEventListener("click", (event) => {
 if (header?.classList.contains("interior-header")) {
   header.querySelector(".header-contact").addEventListener("click", closeMenu);
   header.querySelector(".interior-menu-backdrop")?.addEventListener("click", closeMenu);
+  const inlineMenuWidth = document.body.classList.contains("cml-about") ? 1200 : 1760;
+  matchMedia(`(min-width: ${inlineMenuWidth}px)`).addEventListener("change", (event) => {
+    if (event.matches) closeMenu();
+  });
 }
-const desktopNavigation = matchMedia("(min-width: 992px)");
-
-function updateMenuMode() {
-  const scrolled = window.scrollY >= 20;
-  const compact = scrolled || !desktopNavigation.matches;
-  header.classList.toggle("interior-header-scrolled", scrolled);
-  if (header.classList.contains("header-menu-compact") === compact) return;
-
-  const focusedElement = document.activeElement;
-  header.classList.toggle("header-menu-compact", compact);
-  closeMenu();
-  if (compact && (nav.contains(focusedElement) || focusedElement === header.querySelector(".header-contact"))) {
-    menu.focus({ preventScroll: true });
-  } else if (!compact && focusedElement === menu) {
-    nav.querySelector("a").focus({ preventScroll: true });
-  }
-}
-
-desktopNavigation.addEventListener("change", updateMenuMode);
-window.addEventListener("scroll", updateMenuMode, { passive: true });
-window.addEventListener("pageshow", updateMenuMode);
-updateMenuMode();
-
 document.addEventListener("click", (event) => {
   for (const dropdown of projectMenus) {
     if (!dropdown.contains(event.target)) dropdown.open = false;
