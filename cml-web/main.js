@@ -309,9 +309,6 @@ nav.addEventListener("click", (event) => {
 if (header?.classList.contains("interior-header")) {
   header.querySelector(".header-contact").addEventListener("click", closeMenu);
   header.querySelector(".interior-menu-backdrop")?.addEventListener("click", closeMenu);
-  matchMedia("(min-width: 1440px)").addEventListener("change", (event) => {
-    if (event.matches) closeMenu();
-  });
 }
 document.addEventListener("click", (event) => {
   for (const dropdown of projectMenus) {
