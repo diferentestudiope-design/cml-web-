@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="./styles.css?v=hamburger-menu-2">
   <link rel="stylesheet" href="./interiores.css?v=hamburger-menu-3">
-  <link rel="stylesheet" href="./trabaja-con-nosotros.css?v=orange-script-1">
+  <link rel="stylesheet" href="./trabaja-con-nosotros.css?v=career-cml-4">
   <script src="./main.js?v=hamburger-menu-2" defer></script>
   <script src="./interiores.js?v=footer-comun-1" defer></script>
   <script src="./trabaja-con-nosotros.js?v=career-3" defer></script>
@@ -48,7 +48,10 @@
         <nav class="interior-breadcrumb" aria-label="Ruta de navegación">
           <a href="./index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Trabaja con nosotros</span>
         </nav>
-        <h1 id="career-title">Trabaja con nosotros</h1>
+        <div class="career-hero-row">
+          <h1 id="career-title">Trabaja con nosotros</h1>
+          <a class="pill career-hero-link" href="#oportunidades">Ver oportunidades</a>
+        </div>
       </div>
     </section>
 
@@ -57,28 +60,29 @@
         <div class="career-overview-grid">
           <article class="career-invite-card" data-interior-reveal>
             <div class="career-portraits" aria-hidden="true">
-              <img src="./assets/equipo-referencial/retrato-01.jpg" width="152" height="202" alt="" loading="lazy" decoding="async">
-              <img src="./assets/equipo-referencial/retrato-02.jpg" width="161" height="214" alt="" loading="lazy" decoding="async">
-              <img src="./assets/equipo-referencial/retrato-03.jpg" width="177" height="236" alt="" loading="lazy" decoding="async">
+              <img src="./assets/equipo-inicio/retrato-1.jpg" width="900" height="1170" alt="" loading="lazy" decoding="async">
+              <img src="./assets/equipo-inicio/retrato-3.jpg" width="900" height="1170" alt="" loading="lazy" decoding="async">
+              <img src="./assets/equipo-inicio/retrato-2.jpg" width="900" height="1170" alt="" loading="lazy" decoding="async">
             </div>
             <h2 id="career-intro-title">Diseño, obra y ventas en un solo equipo.</h2>
-            <a class="career-text-link" href="#oportunidades">Ver oportunidades <span aria-hidden="true">↗</span></a>
+            <a class="career-text-link" href="./equipo.html#equipo">Ver a nuestro equipo</a>
           </article>
           <section class="career-slider" aria-label="Cómo trabajamos" aria-roledescription="carrusel" data-career-slider data-interior-reveal>
+            <p class="career-slider-label">Cómo trabajamos</p>
             <div class="career-slides">
-              <article class="career-slide is-active" data-career-slide aria-label="Diseño y coordinación">
+              <article class="career-slide is-active" data-career-slide>
+                <h3>Diseño y coordinación</h3>
                 <p class="career-slide-message">Cada proyecto reúne a quienes lo diseñan, a quienes lo construyen y a quienes orientan a sus futuros propietarios.</p>
-                <p class="career-slide-byline"><span aria-hidden="true">CML</span>Constructora Moreno Linch</p>
               </article>
-              <article class="career-slide" data-career-slide aria-label="Trabajo en obra" aria-hidden="true">
+              <article class="career-slide" data-career-slide aria-hidden="true">
+                <h3>Trabajo en obra</h3>
                 <p class="career-slide-message">La coordinación en obra nos permite cuidar los detalles desde el primer plano hasta la entrega.</p>
-                <p class="career-slide-byline"><span aria-hidden="true">CML</span>Constructora Moreno Linch</p>
               </article>
             </div>
             <div class="career-slider-controls" role="group" aria-label="Controles del carrusel" data-career-controls hidden>
               <button type="button" data-career-step="-1" aria-label="Diapositiva anterior"><span aria-hidden="true">←</span></button>
               <button type="button" data-career-step="1" aria-label="Diapositiva siguiente"><span aria-hidden="true">→</span></button>
-              <button type="button" data-career-pause aria-label="Pausa automática" aria-pressed="false" hidden></button>
+              <button type="button" data-career-pause aria-label="Pausa automática" aria-pressed="false" hidden>Pausa</button>
             </div>
             <p class="career-visually-hidden" data-career-status aria-live="polite"></p>
           </section>
@@ -87,15 +91,15 @@
         <div class="career-values-grid" aria-label="Principios de trabajo">
           <article class="career-value-card" data-interior-reveal>
             <span class="career-value-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 39 11v11c0 10-6.3 17-15 21C15.3 39 9 32 9 22V11z"/><path d="m17 24 5 5 10-11"/></svg></span>
-            <div><h3>Calidad en cada detalle</h3><p>Cuidamos cada etapa para entregar espacios funcionales y duraderos.</p><a class="career-text-link" href="./servicios.html">Ver servicios <span aria-hidden="true">↗</span></a></div>
+            <div><h3>Calidad en cada detalle</h3><p>Cuidamos cada etapa para entregar espacios funcionales y duraderos.</p><a class="career-text-link" href="./servicios.html">Ver servicios</a></div>
           </article>
           <article class="career-value-card" data-interior-reveal>
             <span class="career-value-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="7"/><circle cx="32" cy="18" r="6"/><path d="M4 40v-3a13 13 0 0 1 26 0v3m-1-10a11 11 0 0 1 15 10v1"/></svg></span>
-            <div><h3>Trabajo coordinado</h3><p>Sumamos conocimientos y capacidades con un objetivo en común.</p><a class="career-text-link" href="./equipo.html">Conocer al equipo <span aria-hidden="true">↗</span></a></div>
+            <div><h3>Trabajo coordinado</h3><p>Sumamos conocimientos y capacidades con un objetivo en común.</p></div>
           </article>
           <article class="career-value-card" data-interior-reveal>
             <span class="career-value-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 39h32M12 35V18l12-9 12 9v17M18 22h12M18 28h12M18 34h12"/><path d="m20 9 4-5 4 5"/></svg></span>
-            <div><h3>Compromiso con la obra</h3><p>La responsabilidad y el respeto guían nuestro trabajo diario.</p><a class="career-text-link" href="./proyectos-entregados.html">Ver obras entregadas <span aria-hidden="true">↗</span></a></div>
+            <div><h3>Compromiso con la obra</h3><p>La responsabilidad y el respeto guían nuestro trabajo diario.</p><a class="career-text-link" href="./proyectos-entregados.html">Ver obras entregadas</a></div>
           </article>
         </div>
       </div>
@@ -105,40 +109,34 @@
       <div class="career-shell">
         <div class="career-section-heading career-roles-heading" data-interior-reveal>
           <h2 id="career-roles-title">Explora nuestras oportunidades y <em>crece con nosotros.</em></h2>
+          <p class="career-application-note">Adjunta tu CV al correo de postulación. Si postulas como arquitecto, puedes incluir también tu portafolio.</p>
         </div>
         <div class="career-role-list">
           <article class="career-role-card" data-interior-reveal>
+            <p class="career-role-area">Campo y ejecución</p>
             <div class="career-role-copy">
               <h3>Maestro de obras</h3>
               <p>Perfil orientado a la coordinación de actividades y seguimiento de los trabajos en obra.</p>
             </div>
-            <div class="career-role-meta">
-              <p class="career-role-area">Campo y ejecución</p>
-              <a class="career-role-link" href="mailto:torresdelmall@morenolinch.com?subject=Postulaci%C3%B3n%20%7C%20Maestro%20de%20obras&amp;body=Hola%2C%20me%20interesa%20el%20puesto%20de%20Maestro%20de%20obras.%20Adjunto%20mi%20CV.%20Saludos." aria-label="Postular al cargo de maestro de obras">Postular por correo<span aria-hidden="true">›</span></a>
-            </div>
+            <a class="career-role-link" href="mailto:torresdelmall@morenolinch.com?subject=Postulaci%C3%B3n%20%7C%20Maestro%20de%20obras&amp;body=Hola%2C%20me%20interesa%20el%20puesto%20de%20Maestro%20de%20obras.%20Adjunto%20mi%20CV.%20Saludos." aria-label="Postular por correo al cargo de maestro de obras">Postular por correo</a>
           </article>
           <article class="career-role-card" data-interior-reveal>
+            <p class="career-role-area">Asesoría comercial</p>
             <div class="career-role-copy">
               <h3>Asesores de ventas</h3>
               <p>Interés en orientar a las personas que desean conocer nuestros proyectos inmobiliarios.</p>
             </div>
-            <div class="career-role-meta">
-              <p class="career-role-area">Asesoría comercial</p>
-              <a class="career-role-link" href="mailto:torresdelmall@morenolinch.com?subject=Postulaci%C3%B3n%20%7C%20Asesor%20de%20ventas&amp;body=Hola%2C%20me%20interesa%20el%20puesto%20de%20Asesor%20de%20ventas.%20Adjunto%20mi%20CV.%20Saludos." aria-label="Postular al cargo de asesor de ventas">Postular por correo<span aria-hidden="true">›</span></a>
-            </div>
+            <a class="career-role-link" href="mailto:torresdelmall@morenolinch.com?subject=Postulaci%C3%B3n%20%7C%20Asesor%20de%20ventas&amp;body=Hola%2C%20me%20interesa%20el%20puesto%20de%20Asesor%20de%20ventas.%20Adjunto%20mi%20CV.%20Saludos." aria-label="Postular por correo al cargo de asesor de ventas">Postular por correo</a>
           </article>
           <article class="career-role-card" data-interior-reveal>
+            <p class="career-role-area">Diseño y planificación</p>
             <div class="career-role-copy">
               <h3>Arquitectos</h3>
               <p>Interés en el diseño, desarrollo y coordinación de proyectos arquitectónicos.</p>
             </div>
-            <div class="career-role-meta">
-              <p class="career-role-area">Diseño y planificación</p>
-              <a class="career-role-link" href="mailto:torresdelmall@morenolinch.com?subject=Postulaci%C3%B3n%20%7C%20Arquitecto&amp;body=Hola%2C%20me%20interesa%20el%20puesto%20de%20Arquitecto.%20Adjunto%20mi%20CV%20y%20portafolio.%20Saludos." aria-label="Postular al cargo de arquitecto">Postular por correo<span aria-hidden="true">›</span></a>
-            </div>
+            <a class="career-role-link" href="mailto:torresdelmall@morenolinch.com?subject=Postulaci%C3%B3n%20%7C%20Arquitecto&amp;body=Hola%2C%20me%20interesa%20el%20puesto%20de%20Arquitecto.%20Adjunto%20mi%20CV%20y%20portafolio.%20Saludos." aria-label="Postular por correo al cargo de arquitecto">Postular por correo</a>
           </article>
         </div>
-        <p class="career-application-note">Para completar tu postulación, adjunta tu CV al mensaje de correo. Si postulas como arquitecto, puedes incluir también tu portafolio.</p>
       </div>
     </section>
 
