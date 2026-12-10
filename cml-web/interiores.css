@@ -437,12 +437,12 @@
   to { translate: 0 0; }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 992px) {
   .header.header {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     gap: clamp(10px, 1.2vw, 24px);
-    padding-inline: 3%;
+    padding-inline: clamp(16px, calc(4vw - 16px), 80px);
   }
   .header.header .brand-logo { width: clamp(138px, 11.75vw, 188px); }
   .header.header .menu,
@@ -461,14 +461,14 @@
     justify-self: center;
     justify-content: center;
     flex-direction: row;
-    gap: clamp(8px, 1.2vw, 20px);
+    gap: clamp(8px, calc(1.5vw - 4px), 20px);
     overflow: visible;
     padding: clamp(8px, .7vw, 11px) clamp(10px, 1.125vw, 18px);
     border-radius: 999px;
-    background: linear-gradient(110deg, #fffcf28c, #fffcf2a6);
+    background: linear-gradient(110deg, #161412b3, #161412a3);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    color: var(--ink);
+    color: var(--paper);
     font-size: clamp(13px, 1.3vw, 20.8px);
     line-height: 1.2;
     white-space: nowrap;
@@ -478,6 +478,10 @@
     transform: none;
     transition: none;
   }
+  .header.is-past-hero:not(.interior-header) #navegacion,
+  .interior-header-scrolled #navegacion,
+  .project-page .interior-header #navegacion { background: #FFFEF41F; }
+
   .header #navegacion .projects-menu { height: 1.2em; }
   .header #navegacion .projects-menu summary { justify-content: flex-start; }
   .header #navegacion .projects-menu > a {
@@ -485,8 +489,8 @@
     top: 0;
     width: 220px;
     padding: 10px 14px;
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
     font-size: 1rem;
     text-align: start;
   }
@@ -509,7 +513,7 @@
   }
 }
 
-@media not all and (min-width: 1024px) {
+@media not all and (min-width: 992px) {
   body.menu-open .header { z-index: 20; }
   body.menu-open .header > .brand {
     position: fixed;
