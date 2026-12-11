@@ -1,3 +1,17 @@
+.awards-festival {
+  width: min(calc(100% - 36px), 1440px);
+  margin: clamp(24px, 4vw, 64px) auto 0;
+}
+
+.awards-festival video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(12px, 2vw, 24px);
+  background: var(--ink);
+}
+
 .awards-highlights {
   background: #FFFEF4;
   color: var(--ink);
