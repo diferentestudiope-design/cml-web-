@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#161412">
   <title>Constructora Moreno Linch | Vivienda, comercio e infraestructura</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=encabezado-inicio-1">
+  <link rel="stylesheet" href="./styles.css?v=brochure-cml-1">
   <link rel="stylesheet" href="./interiores.css?v=menu-claro-todos-1">
   <script>
     if (["#proyecto", "#experiencia"].includes(location.hash)) {
@@ -18,6 +18,7 @@
   <script src="./proyectos-inicio.js?v=home-projects-1" defer></script>
   <script src="./trayectoria.js?v=trajectory-images-1" defer></script>
   <script src="./main.js?v=menu-claro-todos-1" defer></script>
+  <script src="./brochure.js?v=1" defer></script>
   <script src="./interiores.js?v=encabezado-inicio-1" defer></script>
   <script src="./equipo-inicio.js?v=team-order-speed-1" defer></script>
 </head>
@@ -103,7 +104,7 @@
 
         <div class="portfolio-copy" data-reveal>
           <p>Constructora Moreno Linch (CML S.A.C.) nació en Trujillo en 2003 e inició actividades en 2005. En sus primeros 20 años ejecutó 44 obras en los sectores inmobiliario, comercial y público.</p>
-          <a class="text-link" href="./nosotros.html#equipo">Conoce nuestra historia <span aria-hidden="true">↗</span></a>
+          <button class="text-link brochure-trigger" type="button" data-brochure-open aria-haspopup="dialog" aria-controls="brochure-dialog">Conoce nuestra historia</button>
           <div class="portfolio-contact">
             <p>Sala de ventas de Torres del Mall</p>
             <a href="tel:+51987819822">
@@ -124,6 +125,27 @@
         <source src="./assets/corporativo-cml.mp4?v=corporativo-correcto-1" type="video/mp4">
         Tu navegador no puede reproducir este video.
       </video>
+    </dialog>
+
+    <dialog class="brochure-dialog" id="brochure-dialog" aria-labelledby="brochure-dialog-title">
+      <header class="brochure-dialog-toolbar">
+        <h2 id="brochure-dialog-title">Brochure corporativo</h2>
+        <div class="brochure-page-controls" role="group" aria-label="Navegación del brochure">
+          <button type="button" data-brochure-previous aria-label="Página anterior" disabled>‹</button>
+          <label>Página <select data-brochure-page aria-label="Página del brochure" disabled></select> <span data-brochure-total></span></label>
+          <button type="button" data-brochure-next aria-label="Página siguiente" disabled>›</button>
+          <button class="brochure-zoom" type="button" data-brochure-zoom disabled>Ampliar</button>
+        </div>
+        <form method="dialog">
+          <button class="brochure-dialog-close" type="submit" aria-label="Cerrar brochure" autofocus>×</button>
+        </form>
+      </header>
+      <div class="brochure-dialog-content">
+        <p class="brochure-viewer-status" data-brochure-status role="status"></p>
+        <div class="brochure-page-frame" data-brochure-frame tabindex="0" aria-label="Área de lectura del brochure">
+          <canvas class="brochure-page-canvas" role="img" aria-label="Página del brochure" hidden></canvas>
+        </div>
+      </div>
     </dialog>
 
     <section class="project-collage" id="galeria-cml" aria-labelledby="galeria-cml-titulo">
