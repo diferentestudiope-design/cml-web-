@@ -47,7 +47,7 @@
   padding-bottom: clamp(72px, 6vw, 90px);
 }
 .awards-highlights .wrap { width: min(84vw, 1240px); }
-.awards-highlights .awards-highlight-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.awards-highlights .awards-highlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .awards-highlights .awards-section-heading { margin-bottom: clamp(52px, 6vw, 92px); }
 .awards-section-heading {
   display: flex;
@@ -142,6 +142,7 @@
   transition: transform .6s ease;
 }
 .awards-card-media--ceremonia img { object-position: right center; }
+.awards-card-media--qaro img { object-position: center 42%; }
 .awards-card-media--trofeos {
   padding-bottom: calc(var(--awards-seal-overlap) - 12px);
   background: #fff;
