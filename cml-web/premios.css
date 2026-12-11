@@ -1,4 +1,5 @@
 .awards-festival {
+  position: relative;
   width: min(calc(100% - 36px), 1440px);
   margin: clamp(24px, 4vw, 64px) auto 0;
 }
@@ -12,7 +13,7 @@
   background: var(--ink);
 }
 
-.awards-festival--laq { position: relative; margin-top: clamp(20px, 3vw, 48px); }
+.awards-festival--laq { margin-top: clamp(20px, 3vw, 48px); }
 .awards-video-controls { position: absolute; right: clamp(12px, 2vw, 26px); bottom: clamp(12px, 2vw, 26px); z-index: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; border: 1px solid #ffffff75; border-radius: 999px; padding: 6px 14px 6px 8px; background: #161412c9; color: #fff; backdrop-filter: blur(8px); }
 .awards-video-mute { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
 .awards-video-mute svg { width: 22px; height: 22px; }
