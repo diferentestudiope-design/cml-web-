@@ -344,13 +344,14 @@
   .interior-footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .interior-footer-brand { width: min(82%, 315px); }
   .interior-footer-meta {
-    align-items: flex-start;
+    align-items: center;
     flex-direction: column;
     gap: 8px;
     padding: 14px 18px;
     border-radius: 18px;
   }
-  .interior-footer-credit { justify-content: flex-start; margin-inline-start: 0; text-align: left; }
+  .interior-footer-copyright { width: 100%; text-align: center; }
+  .interior-footer-credit { justify-content: center; margin-inline-start: 0; text-align: center; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
