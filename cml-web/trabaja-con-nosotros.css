@@ -302,6 +302,11 @@
   gap: clamp(14px, 2.1vw, 28px);
 }
 
+.career-role-list-single {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+
 .career-role-card {
   display: flex;
   flex-direction: column;
