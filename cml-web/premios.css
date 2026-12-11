@@ -12,9 +12,14 @@
   background: var(--ink);
 }
 
-.awards-festival--laq {
-  margin-top: clamp(20px, 3vw, 48px);
-}
+.awards-festival--laq { position: relative; margin-top: clamp(20px, 3vw, 48px); }
+.awards-video-controls { position: absolute; right: clamp(12px, 2vw, 26px); bottom: clamp(12px, 2vw, 26px); z-index: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; border: 1px solid #ffffff75; border-radius: 999px; padding: 6px 14px 6px 8px; background: #161412c9; color: #fff; backdrop-filter: blur(8px); }
+.awards-video-mute { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.awards-video-mute svg { width: 22px; height: 22px; }
+.awards-video-mute [hidden] { display: none; }
+.awards-video-volume-label { color: inherit; font-size: .8rem; font-weight: 700; }
+.awards-video-volume { width: clamp(72px, 10vw, 112px); accent-color: #ED6E25; cursor: pointer; }
+.awards-video-mute:focus-visible, .awards-video-volume:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .awards-video-heading {
   width: min(84%, 1440px);
