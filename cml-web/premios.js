@@ -43,35 +43,41 @@ if (awardsCount) {
 }
 
 
-const laqVideo = document.querySelector(".awards-festival--laq video");
-const muteButton = document.querySelector("[data-video-mute]");
-const volumeSlider = document.querySelector("[data-video-volume]");
-if (laqVideo && muteButton && volumeSlider) {
+document.querySelectorAll(".awards-video-controls").forEach((controls) => {
+  const video = controls.closest(".awards-festival")?.querySelector("video");
+  const muteButton = controls.querySelector("[data-video-mute]");
+  const volumeSlider = controls.querySelector("[data-video-volume]");
+  if (!video || !muteButton || !volumeSlider) return;
+
   const volumeWave = muteButton.querySelector("[data-volume-wave]");
   const volumeMuted = muteButton.querySelector("[data-volume-muted]");
+
   function syncVolumeControl() {
-    const isMuted = laqVideo.muted || laqVideo.volume === 0;
+    const isMuted = video.muted || video.volume === 0;
     muteButton.setAttribute("aria-pressed", String(isMuted));
     muteButton.setAttribute("aria-label", isMuted ? "Activar sonido" : "Silenciar video");
     if (volumeWave) volumeWave.hidden = isMuted;
     if (volumeMuted) volumeMuted.hidden = !isMuted;
   }
-  laqVideo.volume = Number(volumeSlider.value);
+
+  video.volume = Number(volumeSlider.value);
   syncVolumeControl();
+
   muteButton.addEventListener("click", () => {
-    laqVideo.muted = !laqVideo.muted;
-    if (!laqVideo.muted && laqVideo.volume === 0) {
-      laqVideo.volume = Number(volumeSlider.value) || 0.8;
-      volumeSlider.value = String(laqVideo.volume);
+    video.muted = !video.muted;
+    if (!video.muted && video.volume === 0) {
+      video.volume = Number(volumeSlider.value) || 0.8;
+      volumeSlider.value = String(video.volume);
     }
     syncVolumeControl();
   });
+
   volumeSlider.addEventListener("input", () => {
-    laqVideo.volume = Number(volumeSlider.value);
-    laqVideo.muted = laqVideo.volume === 0;
+    video.volume = Number(volumeSlider.value);
+    video.muted = video.volume === 0;
     syncVolumeControl();
   });
-}
+});
 
 document.querySelectorAll(".awards-festival video").forEach((video) => {
   const playVideo = () => video.play().catch(() => {});
