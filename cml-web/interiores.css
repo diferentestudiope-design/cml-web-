@@ -56,7 +56,6 @@
 .interior-hero-content {
   width: var(--interior-container);
   margin-inline: auto;
-  border-top: 1px solid #FFFEF466;
   padding: 27px 0 50px;
 }
 
