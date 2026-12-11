@@ -223,9 +223,11 @@ menuInformationTitle.textContent = "Información";
 const menuContacts = document.createElement("div");
 menuContacts.className = "menu-drawer-contacts";
 for (const [href, label] of [
-  ["tel:+51987819822", "987 819 822"],
-  ["tel:+51977893919", "977 893 919"],
-  ["mailto:torresdelmall@morenolinch.com", "torresdelmall@morenolinch.com"],
+  ["tel:+51959287595", "959 287 595 - Proyecto Legend"],
+  ["tel:+51987819822", "987 819 822 - Proyecto Torres del Mall"],
+  ["tel:+51977893919", "977 893 919 - Proyecto Torres del Mall"],
+  ["tel:+51943412626", "943 412 626 - Proyecto MAM 290"],
+  ["tel:+51913866167", "913 866 167 - Atención al Cliente"],
 ]) {
   const link = document.createElement("a");
   link.href = href;
