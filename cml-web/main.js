@@ -227,14 +227,19 @@ for (const [href, label] of [
   ["tel:+51987819822", "987 819 822 - Proyecto Torres del Mall"],
   ["tel:+51977893919", "977 893 919 - Proyecto Torres del Mall"],
   ["tel:+51943412626", "943 412 626 - Proyecto MAM 290"],
-  ["tel:+51913866167", "913 866 167 - Atención al Cliente"],
 ]) {
   const link = document.createElement("a");
   link.href = href;
   link.textContent = label;
   menuContacts.append(link);
 }
-menuInformation.append(menuInformationTitle, menuContacts);
+const menuSupport = document.createElement("div");
+menuSupport.className = "menu-drawer-contacts";
+const menuSupportLink = document.createElement("a");
+menuSupportLink.href = "tel:+51913866167";
+menuSupportLink.textContent = "913 866 167 - Atención al Cliente";
+menuSupport.append(menuSupportLink);
+menuInformation.append(menuInformationTitle, menuContacts, menuSupport);
 
 const footerSocial = document.querySelector(".interior-footer-social");
 if (footerSocial) {
