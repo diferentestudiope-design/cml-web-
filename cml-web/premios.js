@@ -45,6 +45,9 @@ if (awardsCount) {
 
 document.querySelectorAll(".awards-video-controls").forEach((controls) => {
   const video = controls.closest(".awards-festival")?.querySelector("video");
+  const playButton = controls.querySelector("[data-video-toggle]");
+  const pauseIcon = playButton?.querySelector("[data-video-pause]");
+  const playIcon = playButton?.querySelector("[data-video-play]");
   const muteButton = controls.querySelector("[data-video-mute]");
   const volumeSlider = controls.querySelector("[data-video-volume]");
   if (!video || !muteButton || !volumeSlider) return;
@@ -59,6 +62,22 @@ document.querySelectorAll(".awards-video-controls").forEach((controls) => {
     if (volumeWave) volumeWave.hidden = isMuted;
     if (volumeMuted) volumeMuted.hidden = !isMuted;
   }
+
+  function syncPlaybackControl() {
+    const isPlaying = !video.paused && !video.ended;
+    playButton?.setAttribute("aria-pressed", String(isPlaying));
+    playButton?.setAttribute("aria-label", isPlaying ? "Pausar video" : "Reproducir video");
+    if (pauseIcon) pauseIcon.hidden = !isPlaying;
+    if (playIcon) playIcon.hidden = isPlaying;
+  }
+  video.addEventListener("play", syncPlaybackControl);
+  video.addEventListener("pause", syncPlaybackControl);
+  video.addEventListener("ended", syncPlaybackControl);
+  playButton?.addEventListener("click", () => {
+    if (video.paused || video.ended) video.play().catch(() => {});
+    else video.pause();
+  });
+  syncPlaybackControl();
 
   video.volume = Number(volumeSlider.value);
   syncVolumeControl();
