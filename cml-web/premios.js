@@ -41,3 +41,31 @@ if (awardsCount) {
     countUp();
   }
 }
+
+const festivalVideo = document.querySelector(".awards-festival video");
+
+if (festivalVideo) {
+  const playFestivalVideo = () => festivalVideo.play().catch(() => {});
+
+  if ("IntersectionObserver" in window) {
+    let wasVisible = false;
+    let resumeOnEntry = true;
+    const visibleRatio = 0.15;
+    const festivalObserver = new IntersectionObserver(([entry]) => {
+      const isVisible = entry.intersectionRatio >= visibleRatio;
+      if (isVisible === wasVisible) return;
+      wasVisible = isVisible;
+
+      if (isVisible) {
+        if (resumeOnEntry && !festivalVideo.ended) playFestivalVideo();
+      } else {
+        resumeOnEntry = !festivalVideo.paused;
+        festivalVideo.pause();
+      }
+    }, { threshold: visibleRatio });
+
+    festivalObserver.observe(festivalVideo);
+  } else {
+    playFestivalVideo();
+  }
+}
