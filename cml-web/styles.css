@@ -835,30 +835,32 @@ footer.inner-footer { padding-top: 0; }
 }
 .portfolio-heading em { font-family: "Instrument Serif", var(--serif); color: var(--hero-accent); }
 .portfolio-facts {
-  --circle: clamp(112px, 12vw, 180px);
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 560px);
+  gap: 12px;
   margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 54%);
 }
 .portfolio-facts > div {
   display: grid;
-  place-content: center;
-  text-align: center;
-  width: var(--circle);
-  aspect-ratio: 1;
-  border-radius: 50%;
+  align-content: center;
+  min-height: 116px;
+  padding: 18px clamp(14px, 2vw, 24px);
+  border-radius: 14px;
   background: #FFFEF4;
   color: #161412;
 }
 .portfolio-facts > div:first-child {
-  position: relative;
-  margin-inline-end: calc(var(--circle) * -.16);
   background: var(--hero-accent);
   color: #FFFEF4;
 }
-.portfolio-facts > div + div { padding-inline-start: calc(var(--circle) * .16); }
-.portfolio-facts dt { font-size: clamp(.78rem, 1.05vw, 1rem); }
-.portfolio-facts dd { margin: 0; font-size: clamp(1.6rem, 2.55vw, 2.7rem); font-weight: 750; line-height: 1.14; }
+.portfolio-facts dt { color: currentColor; font-size: .82rem; font-weight: 650; letter-spacing: .045em; text-transform: uppercase; }
+.portfolio-facts dd { margin: 8px 0 0; font-size: clamp(1.75rem, 2.7vw, 2.8rem); font-weight: 750; line-height: 1.08; }
+.portfolio-facts > div + div dd { color: var(--hero-accent); font-size: clamp(1.45rem, 2.1vw, 2rem); }
 .portfolio-body {
   width: min(85%, 1600px);
   margin-block-start: clamp(30px, 5vw, 80px);
@@ -1017,7 +1019,7 @@ footer.inner-footer { padding-top: 0; }
 .portfolio-cta:hover { background: #D85D1E; }
 @media (max-width: 800px) {
   .portfolio-heading, .portfolio-body { width: calc(100% - 40px); margin-inline: auto; grid-template-columns: 1fr; }
-  .portfolio-facts > div + div dt { max-width: 9ch; line-height: 1.2; }
+  .portfolio-facts > div { min-height: 104px; }
   .portfolio-feature { min-height: clamp(230px, 65vw, 350px); }
 }
 @media (max-height: 520px) {
